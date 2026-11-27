@@ -7,7 +7,7 @@ export function getKanjiReadingSlug(kanji) {
 
     const reading = kunyomi || onyomi;
     return reading
-        ? toRomaji(String(reading).trim()).toLowerCase().replace(/[^a-z0-9-]/g, '')
+        ? toRomaji(String(reading).trim()).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '') || 'kanji'
         : 'kanji';
 }
 
@@ -21,6 +21,10 @@ function toMeaningSlug(meaning) {
 }
 
 export function getKanjiSlug(kanji) {
+    return getKanjiReadingSlug(kanji);
+}
+
+export function getLegacyMeaningKanjiSlug(kanji) {
     const readingSlug = getKanjiReadingSlug(kanji);
     const meaningSlug = toMeaningSlug(kanji?.meaning);
 
@@ -74,13 +78,29 @@ export const isDatabaseId = (value) =>
  * Mencari kanji berdasarkan routeValue (slug, character, atau UUID),
  * opsional difilter berdasarkan level jika tersedia.
  */
-export async function findKanji(routeValue) {
+export async function findKanji(routeValue, levelNumber = null) {
     if (!routeValue) return null;
     const decodedValue = decodeURIComponent(String(routeValue).trim());
 
     if (isDatabaseId(decodedValue)) {
         return getKanjiDetail(decodedValue);
     }
+
+    const matchInList = (list) => {
+        const scoped = levelNumber
+            ? list.filter(k => !k.jlpt_level || Number(k.jlpt_level) === Number(levelNumber))
+            : list;
+        const candidates = scoped.length ? scoped : list;
+
+        return (
+            candidates.find(kanji => getKanjiSlug(kanji) === decodedValue)
+            || candidates.find(kanji => getLegacyMeaningKanjiSlug(kanji) === decodedValue)
+            || candidates.find(kanji => kanji.character === decodedValue)
+            || candidates.find(kanji => getLegacyKanjiSlug(kanji) === decodedValue)
+            || candidates.find(kanji => getCharacterKanjiSlug(kanji) === decodedValue)
+            || null
+        );
+    };
 
     let matchingKanji = null;
 
@@ -90,29 +110,7 @@ export async function findKanji(routeValue) {
         });
         if (response.ok) {
             const kanjiIndex = await response.json();
-            // 1. Cocokkan exact slug (misal: 'hi-matahari-hari')
-            matchingKanji = kanjiIndex.find(kanji => getKanjiSlug(kanji) === decodedValue);
-
-            // 2. Cocokkan langsung karakter kanji (misal: '日')
-            if (!matchingKanji) {
-                matchingKanji = kanjiIndex.find(kanji => kanji.character === decodedValue);
-            }
-
-            // 3. Cocokkan legacy slug dengan kode heksadesimal unicode
-            if (!matchingKanji) {
-                matchingKanji = kanjiIndex.find(kanji => getLegacyKanjiSlug(kanji) === decodedValue);
-            }
-
-            // 4. Cocokkan character slug (misal: 'hi-日')
-            if (!matchingKanji) {
-                matchingKanji = kanjiIndex.find(kanji => getCharacterKanjiSlug(kanji) === decodedValue);
-            }
-
-            // 5. Cocokkan reading saja jika unik
-            if (!matchingKanji) {
-                const legacyMatches = kanjiIndex.filter(kanji => getKanjiReadingSlug(kanji) === decodedValue);
-                if (legacyMatches.length === 1) matchingKanji = legacyMatches[0];
-            }
+            matchingKanji = matchInList(kanjiIndex);
         }
     } catch (error) {
         console.warn('[kanji-route] Sitemap lookup failed; trying list search.', error);
@@ -122,23 +120,8 @@ export async function findKanji(routeValue) {
     if (!matchingKanji) {
         try {
             const searchTerm = getKanjiSearchTerm(decodedValue) || decodedValue;
-            const { items = [] } = await getKanjiList({ search: searchTerm, limit: 300 });
-
-            matchingKanji = items.find(kanji => getKanjiSlug(kanji) === decodedValue);
-
-            if (!matchingKanji) {
-                matchingKanji = items.find(kanji => kanji.character === decodedValue);
-            }
-            if (!matchingKanji) {
-                matchingKanji = items.find(kanji => getLegacyKanjiSlug(kanji) === decodedValue);
-            }
-            if (!matchingKanji) {
-                matchingKanji = items.find(kanji => getCharacterKanjiSlug(kanji) === decodedValue);
-            }
-            if (!matchingKanji) {
-                const legacyMatches = items.filter(kanji => getKanjiReadingSlug(kanji) === decodedValue);
-                if (legacyMatches.length === 1) matchingKanji = legacyMatches[0];
-            }
+            const { items = [] } = await getKanjiList({ search: searchTerm, level: levelNumber || undefined, limit: 300 });
+            matchingKanji = matchInList(items);
         } catch (err) {
             console.warn('[kanji-route] List fallback search failed.', err);
         }
