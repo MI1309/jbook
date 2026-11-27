@@ -646,6 +646,18 @@ def list_kanji(request,
             if v_tilde:
                 k.word_type = v_tilde.word_type
         
+        # Fallback 1 contoh vocab jika Kanji.examples kosong (tanpa menyimpan ke DB)
+        has_example = any(isinstance(ex, dict) and ex.get("word") for ex in (k.examples or []))
+        if not has_example:
+            vocab_ex = Vocab.objects.filter(word__contains=k.character).first()
+            if vocab_ex:
+                k.examples = [{
+                    "word": vocab_ex.word,
+                    "reading": to_kana(vocab_ex.reading.lower()) if vocab_ex.reading else "",
+                    "meaning": vocab_ex.meaning,
+                    "type": vocab_ex.word_type,
+                }]
+
         # Format onyomi/kunyomi to Katakana/Hiragana (defensive: data can contain nulls)
         k.onyomi = [to_katakana(r.lower()) for r in (k.onyomi or []) if isinstance(r, str) and r]
         k.kunyomi = [to_kana(r.lower()) for r in (k.kunyomi or []) if isinstance(r, str) and r]

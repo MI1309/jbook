@@ -37,7 +37,7 @@ const quickSearches = ['水', 'たべる', 'ている', 'belajar'];
 const trustPoints = ['Gratis', 'Penjelasan bahasa Indonesia', 'Bisa diinstal di HP'];
 
 const levels = [5, 4, 3, 2, 1];
-const HERO_KANJI_CACHE_KEY = 'jbook:hero-kanji-pool:v1';
+const HERO_KANJI_CACHE_KEY = 'jbook:hero-kanji-pool:v2';
 const HERO_KANJI_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
 let heroKanjiPoolRequest = null;
 
