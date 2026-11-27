@@ -64,3 +64,15 @@ class AnalyticsModuleTests(TestCase):
         self.assertEqual(result["kakitori_stats"]["correct"], 1)
         self.assertEqual(result["kakitori_stats"]["level_breakdown"][0]["level"], 5)
         self.assertEqual(len(result["kakitori_stats"]["recent_details"]), 2)
+
+    def test_high_accuracy_item_excluded_from_wrong_stats_but_history_kept(self):
+        item = Kanji.objects.create(character="山", meaning="gunung", strokes=3, jlpt_level=5)
+        QuizAttempt.objects.create(user=self.user, kanji=item, is_correct=False)
+        for _ in range(4):
+            QuizAttempt.objects.create(user=self.user, kanji=item, is_correct=True)
+
+        result = compute_analytics(self.user)
+
+        self.assertEqual(result["total_attempts"], 5)
+        self.assertEqual(result["accuracy"], 80.0)
+        self.assertEqual(result["wrong_stats"], [])

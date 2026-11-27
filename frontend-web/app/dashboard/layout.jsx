@@ -1,14 +1,35 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
-import { usePathname } from 'next/navigation';
+import { useFurigana } from '@/context/FuriganaContext';
+import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 export default function DashboardLayout({ children }) {
     const { theme, mounted } = useTheme();
-    const { user } = useAuth();
+    const { user, loading } = useAuth();
+    const { showFurigana, toggleFurigana } = useFurigana();
     const pathname = usePathname();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!loading && !user) {
+            router.replace('/');
+        }
+    }, [loading, user, router]);
+
+    if (loading || !user) {
+        return (
+            <div className={`flex items-center justify-center min-h-[50vh] ${!mounted ? 'bg-white' : (theme === 'dark' ? 'bg-black' : 'bg-white')}`}>
+                <svg className="animate-spin h-10 w-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                </svg>
+            </div>
+        );
+    }
 
     const tc = (dark, light) => !mounted ? light : (theme === 'dark' ? dark : light);
     const textPrimary = tc('text-white', 'text-gray-900');
@@ -17,7 +38,6 @@ export default function DashboardLayout({ children }) {
 
     const navigationItems = [
         { name: 'Ringkasan', path: '/dashboard' },
-        { name: 'Akurasi Level', path: '/dashboard/levels' },
         { name: 'Analisis Dikte', path: '/dashboard/kakitori' },
         { name: 'Daftar Kesalahan', path: '/dashboard/mistakes' },
         { name: 'Riwayat', path: '/dashboard/history' },
@@ -26,10 +46,36 @@ export default function DashboardLayout({ children }) {
 
     return (
         <div className="container mx-auto px-4 py-8 max-w-5xl">
-            <h1 className={`text-3xl font-black mb-2 transition-colors ${textPrimary}`}>Dashboard</h1>
-            <p className={`mb-6 transition-colors ${textSecondary}`}>
-                Statistik, analisis, dan manajemen data dari latihan kamu.
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                <div>
+                    <h1 className={`text-3xl font-black mb-2 transition-colors ${textPrimary}`}>Dashboard</h1>
+                    <p className={`transition-colors ${textSecondary}`}>
+                        Statistik, analisis, dan manajemen data dari latihan kamu.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    onClick={toggleFurigana}
+                    aria-pressed={showFurigana}
+                    aria-label={`Furigana: ${showFurigana ? 'ON' : 'OFF'}`}
+                    title={`Furigana: ${showFurigana ? 'Tampil (Klik untuk sembunyikan)' : 'Tersembunyi (Klik untuk tampilkan)'}`}
+                    className={`self-start sm:self-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border-2 text-xs font-black transition-all ${
+                        showFurigana
+                            ? tc(
+                                  'bg-blue-600/15 border-blue-500/40 text-blue-300 hover:bg-blue-600/25',
+                                  'bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100'
+                              )
+                            : tc(
+                                  'bg-amber-500/10 border-amber-500/30 text-amber-400 hover:bg-amber-500/20',
+                                  'bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100'
+                              )
+                    }`}
+                >
+                    <span className="font-japanese text-base leading-none font-black" aria-hidden="true">振</span>
+                    <span>Furigana: {showFurigana ? 'ON' : 'OFF'}</span>
+                </button>
+            </div>
 
             {/* Sub-navigation Tabs */}
             <div className={`flex flex-wrap gap-2 pb-4 mb-8 border-b-2 transition-colors ${borderStyle}`}>

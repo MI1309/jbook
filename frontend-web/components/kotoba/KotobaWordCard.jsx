@@ -9,7 +9,7 @@ export default function KotobaWordCard({ word }) {
                 <h2 className="min-w-0 break-words font-japanese text-2xl font-bold leading-tight text-foreground group-hover:text-accent-blue">{word.word}</h2>
                 <span className="shrink-0 rounded border border-[var(--border-color)] px-2 py-1 text-[10px] font-bold text-gray-600 dark:text-gray-300">N{word.jlpt_level}</span>
             </div>
-            <p className="mt-2 min-w-0 break-words font-japanese text-sm text-gray-500 dark:text-gray-400">{word.reading || '—'}</p>
+            <p className="furigana-text mt-2 min-w-0 break-words font-japanese text-sm text-gray-500 dark:text-gray-400">{word.reading || '—'}</p>
             <p className="mt-3 min-w-0 flex-1 break-words text-sm leading-relaxed text-gray-700 dark:text-gray-200">{word.meaning}</p>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <WordTypeBadge type={word.word_type} />

@@ -171,7 +171,7 @@ export default function BunpoDetailUI({
                                 key: 'examples', title: 'Contoh Kalimat · 例文',
                                 content: (items) => <div className="space-y-3">{items.map((example, index) => <div key={index} className={`min-w-0 break-words rounded-xl border-l-4 p-4 ${sentenceBg}`}>
                                     <p className={`break-words text-lg font-bold ${textColor}`}>{example.jp}</p>
-                                    {example.reading && <p className={`mt-1 break-words text-sm ${subTextColor}`}>{example.reading}</p>}
+                                    {example.reading && <p className={`furigana-text mt-1 break-words text-sm ${subTextColor}`}>{example.reading}</p>}
                                     <p className={`mt-2 break-words font-semibold ${textColor}`}>{example.id}</p>
                                     {example.expressions?.length > 0 && <div className="mt-3 flex min-w-0 flex-wrap gap-2">{example.expressions.map((expression, expressionIndex) => {
                                         const label = `${expression.word}${expression.meaning ? ` · ${expression.meaning}` : ''}`;

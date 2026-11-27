@@ -16,6 +16,12 @@
   --admin-muted: #59616d;
   --admin-divider: #e5e5db;
   --admin-hover: #f1f3f5;
+  --admin-danger: #e43b35;
+  --admin-danger-bg: color-mix(in srgb, #e43b35 10%, transparent);
+  --admin-danger-border: color-mix(in srgb, #e43b35 35%, transparent);
+  --admin-success: #2d5a27;
+  --admin-success-bg: color-mix(in srgb, #2d5a27 10%, transparent);
+  --admin-success-border: color-mix(in srgb, #2d5a27 30%, transparent);
   --auth-background: #f0f2f8;
   --auth-accent: #263b91;
   --auth-accent-hover: #1d2d7a;
@@ -41,6 +47,12 @@
   --admin-muted: #a1a1aa;
   --admin-divider: #29292f;
   --admin-hover: #1c1c22;
+  --admin-danger: #ff746d;
+  --admin-danger-bg: color-mix(in srgb, #ff746d 12%, transparent);
+  --admin-danger-border: color-mix(in srgb, #ff746d 35%, transparent);
+  --admin-success: #34d399;
+  --admin-success-bg: color-mix(in srgb, #34d399 12%, transparent);
+  --admin-success-border: color-mix(in srgb, #34d399 30%, transparent);
   --auth-background: #0d0f1a;
   --auth-accent: #9aabff;
   --auth-accent-hover: #b0beff;

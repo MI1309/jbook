@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { usePractice } from '@/context/PracticeContext';
 import { useTheme } from '@/context/ThemeContext';
-import { useFurigana } from '@/context/FuriganaContext';
 import { appToast as toast } from '@/components/common/AppMessage';
 import ConfirmationModal from '@/components/common/ConfirmationModal';
 import Image from 'next/image';
@@ -104,7 +103,6 @@ export default function Navbar() {
     const { user, logout, loading } = useAuth();
     const { isPracticing } = usePractice();
     const { theme, toggleTheme, mounted } = useTheme();
-    const { showFurigana, toggleFurigana } = useFurigana();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [hasNewChangelog, setHasNewChangelog] = useState(false);
     const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
@@ -265,21 +263,6 @@ export default function Navbar() {
                         <div className="hidden shrink-0 items-center gap-1.5 xl:flex">
                             <button
                                 type="button"
-                                onClick={toggleFurigana}
-                                className={`inline-flex h-10 px-2.5 items-center justify-center gap-1 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${
-                                    !showFurigana 
-                                        ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30' 
-                                        : 'text-accent-blue hover:bg-black/5 dark:hover:bg-white/10'
-                                }`}
-                                aria-label={`Furigana: ${showFurigana ? 'Tampil' : 'Tersembunyi'}`}
-                                title={`Furigana: ${showFurigana ? 'Tampil (Klik untuk sembunyikan)' : 'Tersembunyi (Klik untuk tampilkan)'}`}
-                            >
-                                <span className="font-japanese text-sm leading-none font-black" aria-hidden="true">振</span>
-                                <span className="text-[11px] font-semibold">{showFurigana ? 'Furi ON' : 'Furi OFF'}</span>
-                            </button>
-
-                            <button
-                                type="button"
                                 onClick={toggleTheme}
                                 className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${theme === 'dark' ? 'text-amber-200 hover:bg-white/10' : 'text-accent-blue hover:bg-black/5'}`}
                                 aria-label={`Aktifkan tema ${theme === 'dark' ? 'terang' : 'gelap'}`}
@@ -375,21 +358,6 @@ export default function Navbar() {
 
                         {/* Mobile navigation toggle */}
                         <div className="flex items-center gap-1 xl:hidden">
-                            <button
-                                type="button"
-                                onClick={toggleFurigana}
-                                className={`inline-flex h-10 px-2 items-center justify-center gap-1 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${
-                                    !showFurigana 
-                                        ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30' 
-                                        : 'text-accent-blue hover:bg-black/5 dark:hover:bg-white/10'
-                                }`}
-                                aria-label={`Furigana: ${showFurigana ? 'Tampil' : 'Tersembunyi'}`}
-                                title={`Furigana: ${showFurigana ? 'Tampil (Klik untuk sembunyikan)' : 'Tersembunyi (Klik untuk tampilkan)'}`}
-                            >
-                                <span className="font-japanese text-sm leading-none font-black" aria-hidden="true">振</span>
-                                <span className="text-[10px] font-semibold">{showFurigana ? 'ON' : 'OFF'}</span>
-                            </button>
-
                             <button
                                 type="button"
                                 onClick={toggleTheme}

@@ -314,42 +314,16 @@ def submit_quiz(request, payload: SubmissionSchema):
             "mode": res.mode or 'choice',
         }
         
-        filter_kwargs = {"user": user}
         if res.type == 'kanji':
             attempt_data["kanji_id"] = res.question_id
-            filter_kwargs["kanji_id"] = res.question_id
         elif res.type == 'vocab':
             attempt_data["vocab_id"] = res.question_id
-            filter_kwargs["vocab_id"] = res.question_id
         elif res.type in ['grammar', 'bunpo']:
             attempt_data["grammar_id"] = res.question_id
-            filter_kwargs["grammar_id"] = res.question_id
         elif res.type == 'particle':
             attempt_data["particle_id"] = res.question_id
-            filter_kwargs["particle_id"] = res.question_id
         elif res.type == 'minna':
             attempt_data["minna_question_id"] = res.question_id
-            filter_kwargs["minna_question_id"] = res.question_id
-            
-        if res.is_correct:
-            # Get past attempts for this specific question
-            past_attempts = QuizAttempt.objects.filter(**filter_kwargs)
-            try:
-                total_past = past_attempts.count()
-                correct_past = past_attempts.filter(is_correct=True).count()
-                
-                # Add current attempt to calculation
-                total_attempts = total_past + 1
-                correct_attempts = correct_past + 1
-                
-                # Calculate accuracy
-                accuracy = (correct_attempts / total_attempts) * 100
-                
-                # If accuracy is 80% or more, delete the wrong attempts
-                if accuracy >= 80.0:
-                    past_attempts.filter(is_correct=False).delete()
-            except Exception:
-                pass
             
         try:
             attempts.append(QuizAttempt(**attempt_data))

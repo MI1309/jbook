@@ -168,15 +168,32 @@ export default function ChangelogPage() {
                           </div>
 
                           <ul className="space-y-2 pl-1">
-                            {category.items.map((item, itemIdx) => (
-                              <li
-                                key={itemIdx}
-                                className="flex items-start gap-2.5 text-sm text-foreground/90 leading-relaxed"
-                              >
-                                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-muted-foreground/50 shrink-0" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
+                            {category.items.map((item, itemIdx) => {
+                              const isObj = typeof item === "object" && item !== null;
+                              const text = isObj ? item.text : item;
+                              const href = isObj ? item.href : null;
+                              const linkLabel = isObj ? (item.linkLabel || "Lihat Fitur →") : null;
+
+                              return (
+                                <li
+                                  key={itemIdx}
+                                  className="flex items-start gap-2.5 text-sm text-foreground/90 leading-relaxed"
+                                >
+                                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-muted-foreground/50 shrink-0" />
+                                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                    <span>{text}</span>
+                                    {href && (
+                                      <Link
+                                        href={href}
+                                        className="inline-flex items-center text-xs font-semibold text-primary hover:underline"
+                                      >
+                                        {linkLabel}
+                                      </Link>
+                                    )}
+                                  </span>
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       );

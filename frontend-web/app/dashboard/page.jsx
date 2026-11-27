@@ -145,6 +145,60 @@ export default function DashboardOverviewPage() {
                 </div>
             </div>
 
+            {/* Akurasi per Level JLPT */}
+            <div className={`p-6 rounded-2xl border-2 transition-colors ${cardBase}`}>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                    <h2 className={`text-xl font-black flex items-center gap-2.5 transition-colors ${textPrimary}`}>
+                        <span className="bg-blue-600 text-white p-1.5 rounded-xl shadow-sm shadow-blue-500/20">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+                            </svg>
+                        </span>
+                        Akurasi per Level JLPT
+                    </h2>
+                    <Link href="/practice" className="text-xs font-black text-blue-600 hover:underline">
+                        Latihan Sekarang →
+                    </Link>
+                </div>
+
+                {levelStats.length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                        {levelStats.map((stat) => (
+                            <div
+                                key={stat.level}
+                                className={`p-4 rounded-2xl border transition-all flex flex-col ${tc('bg-black/20 border-blue-900/20', 'bg-gray-50/70 border-gray-100')}`}
+                            >
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className={`text-xs font-black uppercase tracking-widest ${textMuted}`}>
+                                        N{stat.level}
+                                    </span>
+                                    <span className={`text-[11px] font-bold ${textMuted}`}>{stat.total} soal</span>
+                                </div>
+                                <div className={`text-2xl font-black mb-2 ${stat.accuracy >= 80 ? 'text-green-500' : stat.accuracy >= 50 ? 'text-yellow-500' : 'text-blue-500'}`}>
+                                    {Math.round(stat.accuracy)}%
+                                </div>
+                                <div className={`w-full rounded-full h-1.5 mb-3 ${tc('bg-gray-800', 'bg-gray-200')}`}>
+                                    <div
+                                        className={`h-1.5 rounded-full ${stat.accuracy >= 80 ? 'bg-green-500' : stat.accuracy >= 50 ? 'bg-yellow-500' : 'bg-blue-500'}`}
+                                        style={{ width: `${Math.min(Math.max(stat.accuracy, 0), 100)}%` }}
+                                    />
+                                </div>
+                                <Link
+                                    href={`/practice?level=${stat.level}`}
+                                    className="mt-auto text-[11px] font-black text-blue-600 hover:underline"
+                                >
+                                    Latih N{stat.level} →
+                                </Link>
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <p className={`text-sm ${textSecondary}`}>
+                        Belum ada data level. Selesaikan beberapa soal latihan untuk melihat akurasi per level JLPT kamu.
+                    </p>
+                )}
+            </div>
+
             {/* Insights & Learning Recommendations */}
             <div className="space-y-6">
                 <h2 className={`text-2xl font-black flex items-center gap-3 transition-colors ${textPrimary}`}>
@@ -189,14 +243,14 @@ export default function DashboardOverviewPage() {
             <div className={`p-6 rounded-2xl border-2 transition-colors ${cardBase}`}>
                 <h3 className={`font-black text-lg mb-4 transition-colors ${textPrimary}`}>Menu Detail Analisis</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <Link href="/dashboard/levels" className="p-4 rounded-xl border border-gray-200 dark:border-blue-900/30 text-center hover:bg-blue-600/10 transition-colors">
-                        📊 Akurasi Level
-                    </Link>
                     <Link href="/dashboard/kakitori" className="p-4 rounded-xl border border-gray-200 dark:border-blue-900/30 text-center hover:bg-blue-600/10 transition-colors">
                         🎧 Analisis Dikte
                     </Link>
                     <Link href="/dashboard/mistakes" className="p-4 rounded-xl border border-gray-200 dark:border-blue-900/30 text-center hover:bg-blue-600/10 transition-colors">
                         ⚠️ Daftar Kesalahan
+                    </Link>
+                    <Link href="/dashboard/history" className="p-4 rounded-xl border border-gray-200 dark:border-blue-900/30 text-center hover:bg-blue-600/10 transition-colors">
+                        📜 Riwayat Latihan
                     </Link>
                     {!user ? (
                         <button

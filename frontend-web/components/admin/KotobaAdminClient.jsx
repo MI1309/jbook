@@ -17,11 +17,11 @@ import { WORD_TYPE_OPTIONS } from '@/components/kotoba/wordTypes';
 
 const PAGE_SIZE = 30;
 const levelClasses = {
-    5: 'border-accent-green/25 bg-accent-green/10 text-accent-green',
-    4: 'border-accent-blue/25 bg-accent-blue/10 text-accent-blue',
-    3: 'border-accent-gold/30 bg-accent-gold/15 text-[var(--foreground)]',
-    2: 'border-[var(--brand-red)]/25 bg-[var(--brand-red)]/10 text-[var(--brand-red)]',
-    1: 'border-[var(--border-color)] bg-[var(--background)] text-[var(--foreground)]/75',
+    5: 'border-[var(--admin-success-border)] bg-[var(--admin-success-bg)] text-[var(--admin-success)]',
+    4: 'border-[var(--accent-blue)]/25 bg-[var(--accent-blue)]/10 text-[var(--accent-blue)]',
+    3: 'border-[var(--accent-gold)]/30 bg-[var(--accent-gold)]/15 text-[var(--foreground)]',
+    2: 'border-[var(--admin-danger-border)] bg-[var(--admin-danger-bg)] text-[var(--admin-danger)]',
+    1: 'border-[var(--admin-divider)] bg-[var(--admin-control)] text-[var(--admin-muted)]',
 };
 
 export default function KotobaAdminClient() {
@@ -185,12 +185,12 @@ export default function KotobaAdminClient() {
         <div className="space-y-5">
             <AdminPageHeader title="Manajemen Kotoba" description="Kelola kosakata berdasarkan tipe dan level JLPT." breadcrumbs={[{ label: 'Kotoba' }]} action={<Link href="/admin/kotoba/new" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--brand-red)] px-4 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]"><Plus size={17} /> Tambah Kotoba</Link>} />
 
-            <section aria-label="Visibilitas kosakata publik" className="flex flex-col gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 sm:flex-row sm:items-center sm:justify-between">
-                <div><h2 className="text-sm font-semibold">Visibilitas publik</h2><p className="mt-1 text-xs text-[var(--foreground)]/60">Atur level JLPT yang tampil di halaman publik dan latihan.</p></div>
+            <section aria-label="Visibilitas kosakata publik" className="admin-surface flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div><h2 className="text-sm font-semibold">Visibilitas publik</h2><p className="mt-1 text-xs text-[var(--admin-muted)]">Atur level JLPT yang tampil di halaman publik dan latihan.</p></div>
                 <div className="flex flex-wrap gap-2">
                     {[5, 4, 3, 2, 1].map((targetLevel) => {
                         const disabled = disabledLevels.includes(targetLevel);
-                        return <button key={targetLevel} type="button" disabled={savingVisibility} aria-pressed={!disabled} onClick={() => toggleVisibility(targetLevel)} className={`min-h-11 rounded-lg border px-3 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-blue disabled:opacity-50 ${disabled ? 'border-[var(--border-color)] text-[var(--foreground)]/60' : 'border-accent-green/30 bg-accent-green/10 text-accent-green'}`}>N{targetLevel} {disabled ? 'Off' : 'On'}</button>;
+                        return <button key={targetLevel} type="button" disabled={savingVisibility} aria-pressed={!disabled} onClick={() => toggleVisibility(targetLevel)} className={`min-h-11 rounded-lg border px-3 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-blue)] disabled:opacity-50 ${disabled ? 'border-[var(--admin-divider)] text-[var(--admin-muted)]' : 'border-[var(--admin-success-border)] bg-[var(--admin-success-bg)] text-[var(--admin-success)]'}`}>N{targetLevel} {disabled ? 'Off' : 'On'}</button>;
                     })}
                 </div>
             </section>

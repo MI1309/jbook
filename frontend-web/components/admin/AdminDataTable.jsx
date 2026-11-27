@@ -1,18 +1,162 @@
 import Link from 'next/link';
-import { Pencil, Trash2, Eye } from 'lucide-react';
+import { Pencil, Trash2, Eye, ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react';
 import { AdminEmptyState, AdminSkeleton } from '@/components/admin/AdminFeedback';
 
-export default function AdminDataTable({ columns, rows, getRowId, loading, emptyTitle = 'Belum ada data', emptyMessage, onView, onEdit, onDelete, page, pages, onPageChange }) {
-    if (loading) return <div className="overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)]"><AdminSkeleton rows={5} /></div>;
-    if (!rows.length) return <div className="rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)]"><AdminEmptyState title={emptyTitle} message={emptyMessage} /></div>;
+export default function AdminDataTable({
+    columns,
+    rows,
+    getRowId,
+    loading,
+    emptyTitle = 'Belum ada data',
+    emptyMessage,
+    onView,
+    onEdit,
+    onDelete,
+    page,
+    pages,
+    onPageChange,
+    sortKey,
+    sortDir,
+    onSort,
+    caption,
+}) {
+    if (loading) return <div className="admin-surface overflow-hidden rounded-xl border"><AdminSkeleton rows={5} /></div>;
+    if (!rows.length) return <div className="admin-surface rounded-xl border"><AdminEmptyState title={emptyTitle} message={emptyMessage} /></div>;
 
-    return <div className="overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)]">
-        <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[var(--border-color)]">
-                <thead><tr>{columns.map(column => <th key={column.key} scope="col" className="px-4 py-3 text-left text-xs font-semibold text-[var(--foreground)]/60">{column.label}</th>)}{(onView || onEdit || onDelete) && <th scope="col" className="px-4 py-3 text-right text-xs font-semibold text-[var(--foreground)]/60">Aksi</th>}</tr></thead>
-                <tbody className="divide-y divide-[var(--border-color)]">{rows.map(row => <tr key={getRowId(row)} className="hover:bg-[var(--background)]">{columns.map(column => <td key={column.key} className="max-w-xs px-4 py-3 text-sm text-[var(--foreground)]">{column.render ? column.render(row) : row[column.key]}</td>)}{(onView || onEdit || onDelete) && <td className="px-4 py-3"><div className="flex justify-end gap-1">{onView && <Link href={onView(row)} aria-label={`Lihat ${row.label || getRowId(row)}`} className="rounded-lg p-2 text-[var(--foreground)]/65 hover:bg-[var(--background)]"><Eye size={16} /></Link>}{onEdit && <Link href={onEdit(row)} aria-label={`Edit ${row.label || getRowId(row)}`} className="rounded-lg p-2 text-[var(--accent-blue)] hover:bg-[var(--accent-blue)]/10"><Pencil size={16} /></Link>}{onDelete && <button type="button" onClick={() => onDelete(row)} aria-label={`Hapus ${row.label || getRowId(row)}`} className="rounded-lg p-2 text-[var(--brand-red)] hover:bg-[var(--brand-red)]/10"><Trash2 size={16} /></button>}</div></td>}</tr>)}</tbody>
-            </table>
+    const handleSort = (key) => {
+        if (!onSort) return;
+        if (sortKey === key) {
+            onSort(key, sortDir === 'asc' ? 'desc' : 'asc');
+        } else {
+            onSort(key, 'asc');
+        }
+    };
+
+    const actionFocusClass = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)]';
+
+    return (
+        <div className="admin-surface overflow-hidden rounded-xl border">
+            <div className="overflow-x-auto">
+                <table className="admin-table min-w-full divide-y divide-[var(--admin-divider)]">
+                    {caption && <caption className="sr-only">{caption}</caption>}
+                    <thead className="admin-table-head">
+                        <tr>
+                            {columns.map((column) => {
+                                const sortable = Boolean(column.sortable && onSort);
+                                const isSorted = sortKey === column.key;
+                                return (
+                                    <th
+                                        key={column.key}
+                                        scope="col"
+                                        aria-sort={isSorted ? (sortDir === 'asc' ? 'ascending' : 'descending') : undefined}
+                                        className="admin-table-heading px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide"
+                                    >
+                                        {sortable ? (
+                                            <button
+                                                type="button"
+                                                onClick={() => handleSort(column.key)}
+                                                className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-left transition-colors hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)]"
+                                            >
+                                                <span>{column.label}</span>
+                                                {isSorted ? (
+                                                    sortDir === 'asc' ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />
+                                                ) : (
+                                                    <ChevronsUpDown size={14} className="opacity-45" aria-hidden="true" />
+                                                )}
+                                            </button>
+                                        ) : (
+                                            column.label
+                                        )}
+                                    </th>
+                                );
+                            })}
+                            {(onView || onEdit || onDelete) && (
+                                <th scope="col" className="admin-table-heading px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide">
+                                    Aksi
+                                </th>
+                            )}
+                        </tr>
+                    </thead>
+                    <tbody className="admin-table-body divide-y" role="rowgroup">
+                        {rows.map((row) => (
+                            <tr key={getRowId(row)} className="admin-table-row">
+                                {columns.map((column, colIndex) => {
+                                    const cellContent = column.render ? column.render(row) : row[column.key];
+                                    if (colIndex === 0) {
+                                        return (
+                                            <th key={column.key} scope="row" className="max-w-xs px-4 py-3 text-left text-sm font-medium text-[var(--foreground)]">
+                                                {cellContent}
+                                            </th>
+                                        );
+                                    }
+                                    return (
+                                        <td key={column.key} className="max-w-xs px-4 py-3 text-sm text-[var(--foreground)]">
+                                            {cellContent}
+                                        </td>
+                                    );
+                                })}
+                                {(onView || onEdit || onDelete) && (
+                                    <td className="px-4 py-3">
+                                        <div className="flex justify-end gap-1">
+                                            {onView && (
+                                                <Link
+                                                    href={onView(row)}
+                                                    aria-label={`Lihat ${row.label || getRowId(row)}`}
+                                                    className={`rounded-lg p-2 text-[var(--admin-muted)] transition-colors hover:bg-[var(--admin-hover)] hover:text-[var(--foreground)] ${actionFocusClass}`}
+                                                >
+                                                    <Eye size={16} aria-hidden="true" />
+                                                </Link>
+                                            )}
+                                            {onEdit && (
+                                                <Link
+                                                    href={onEdit(row)}
+                                                    aria-label={`Edit ${row.label || getRowId(row)}`}
+                                                    className={`rounded-lg p-2 text-[var(--accent-blue)] transition-colors hover:bg-[var(--accent-blue)]/10 ${actionFocusClass}`}
+                                                >
+                                                    <Pencil size={16} aria-hidden="true" />
+                                                </Link>
+                                            )}
+                                            {onDelete && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => onDelete(row)}
+                                                    aria-label={`Hapus ${row.label || getRowId(row)}`}
+                                                    className="rounded-lg p-2 text-[var(--admin-danger)] transition-colors hover:bg-[var(--admin-danger-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--admin-danger)]"
+                                                >
+                                                    <Trash2 size={16} aria-hidden="true" />
+                                                </button>
+                                            )}
+                                        </div>
+                                    </td>
+                                )}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            {pages > 1 && (
+                <div className="flex items-center justify-between border-t border-[var(--admin-divider)] px-4 py-3 text-sm">
+                    <span className="text-[var(--admin-muted)]">Halaman {page} dari {pages}</span>
+                    <div className="flex gap-2">
+                        <button
+                            type="button"
+                            disabled={page <= 1}
+                            onClick={() => onPageChange(page - 1)}
+                            className="rounded-lg border border-[var(--admin-divider)] px-3 py-1.5 transition-colors hover:bg-[var(--admin-hover)] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)]"
+                        >
+                            Sebelumnya
+                        </button>
+                        <button
+                            type="button"
+                            disabled={page >= pages}
+                            onClick={() => onPageChange(page + 1)}
+                            className="rounded-lg border border-[var(--admin-divider)] px-3 py-1.5 transition-colors hover:bg-[var(--admin-hover)] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)]"
+                        >
+                            Berikutnya
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
-        {pages > 1 && <div className="flex items-center justify-between border-t border-[var(--border-color)] px-4 py-3 text-sm"><span>Halaman {page} dari {pages}</span><div className="flex gap-2"><button type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)} className="rounded-lg border border-[var(--border-color)] px-3 py-1.5 disabled:opacity-40">Sebelumnya</button><button type="button" disabled={page >= pages} onClick={() => onPageChange(page + 1)} className="rounded-lg border border-[var(--border-color)] px-3 py-1.5 disabled:opacity-40">Berikutnya</button></div></div>}
-    </div>;
+    );
 }

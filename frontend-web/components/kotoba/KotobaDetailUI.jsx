@@ -649,7 +649,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                                     </h1>
                                     
                                     {vocab.reading && (
-                                        <p className="text-xl sm:text-2xl font-black font-japanese text-blue-600 dark:text-blue-400 mb-4 tracking-wide">
+                                        <p className="furigana-text text-xl sm:text-2xl font-black font-japanese text-blue-600 dark:text-blue-400 mb-4 tracking-wide">
                                             {vocab.reading}
                                         </p>
                                     )}

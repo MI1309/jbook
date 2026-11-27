@@ -821,6 +821,61 @@ def admin_delete_vocab(request, id: str):
     vocab.delete()
     return {"success": True}
 
+class ParticleSchema(BaseModel):
+    id: UUID
+    character: str
+    meaning: str
+    explanation: str
+    jlpt_level: int
+    sentences: List[dict] = Field(default_factory=list)
+
+    class Config:
+        from_attributes = True
+
+
+class ParticleCreateSchema(BaseModel):
+    character: str = Field(..., min_length=1, max_length=10)
+    meaning: str = Field(..., min_length=1, max_length=255)
+    explanation: str = Field(..., min_length=1, max_length=10000)
+    jlpt_level: int = Field(5, ge=1, le=5)
+    sentences: List[dict] = Field(default_factory=list)
+
+
+class ParticlePageSchema(BaseModel):
+    items: List[ParticleSchema]
+    total: int
+    page: int
+    pages: int
+    limit: int
+
+
+@router.get("/particle", auth=AdminAuth(), response=Union[List[ParticleSchema], ParticlePageSchema])
+def admin_list_particles(request, level: int = None, search: str = None, page: int = None, limit: int = 200):
+    query = Particle.objects.all().order_by('jlpt_level', 'character')
+
+    if level is not None:
+        query = query.filter(jlpt_level=level)
+
+    if search:
+        query = query.filter(
+            Q(character__icontains=search) |
+            Q(meaning__icontains=search) |
+            Q(explanation__icontains=search)
+        )
+
+    if page is not None:
+        return _admin_page(query, page, limit)
+
+    limit = min(max(int(limit), 1), 300)
+    return list(query[:limit])
+
+
+@router.post("/particle", auth=AdminAuth(), response=ParticleSchema)
+@rate_limit(key='user', rate='30/m')
+def admin_create_particle(request, payload: ParticleCreateSchema):
+    return Particle.objects.create(**payload.dict())
+
+
 @router.get("/particle/export/csv", auth=AdminAuth())
 def admin_export_particle_csv(request, level: int = None):
     query = Particle.objects.all().order_by('jlpt_level', 'character')
@@ -836,6 +891,29 @@ def admin_export_particle_csv(request, level: int = None):
         sentences_str = json.dumps(obj.sentences)
         writer.writerow([obj.character, obj.meaning, obj.explanation, obj.jlpt_level, sentences_str])
     return response
+
+
+@router.get("/particle/{id}", auth=AdminAuth(), response=ParticleSchema)
+def admin_get_particle(request, id: str):
+    return get_object_or_404(Particle, id=id)
+
+
+@router.put("/particle/{id}", auth=AdminAuth(), response=ParticleSchema)
+@rate_limit(key='user', rate='30/m')
+def admin_update_particle(request, id: str, payload: ParticleCreateSchema):
+    particle = get_object_or_404(Particle, id=id)
+    for attr, value in payload.dict().items():
+        setattr(particle, attr, value)
+    particle.save()
+    return particle
+
+
+@router.delete("/particle/{id}", auth=AdminAuth())
+@rate_limit(key='user', rate='10/m')
+def admin_delete_particle(request, id: str):
+    particle = get_object_or_404(Particle, id=id)
+    particle.delete()
+    return {"success": True}
 
 # Announcement Schemas
 class AnnouncementCreateSchema(BaseModel):

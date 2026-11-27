@@ -68,7 +68,16 @@ export function middleware(request) {
         });
     }
 
-    // 3. Normal Route Logic: Bunpo Legacy UUID Redirect
+    // 3. Guard /dashboard routes: unauthenticated visitors are redirected to home
+    if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
+        const hasAccessToken = Boolean(request.cookies.get('access_token')?.value);
+        const hasRefreshToken = Boolean(request.cookies.get('refresh_token')?.value);
+        if (!hasAccessToken && !hasRefreshToken) {
+            return NextResponse.redirect(new URL('/', request.url));
+        }
+    }
+
+    // 4. Normal Route Logic: Bunpo Legacy UUID Redirect
     if (pathname.startsWith('/bunpo/')) {
         const match = pathname.match(
             /^\/bunpo\/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i

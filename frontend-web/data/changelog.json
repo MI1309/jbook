@@ -1,8 +1,58 @@
 [
   {
+    "version": "v1.3.0",
+    "date": "27 November 2026",
+    "badge": "Terbaru",
+    "title": "Seksi Choukai JLPT, Penyempurnaan Dashboard, & Akurasi Riwayat",
+    "description": "Menambahkan seksi listening (Choukai) pada simulasi ujian JLPT, merapikan Dashboard pengguna, serta menjaga keakuratan riwayat latihan.",
+    "categories": [
+      {
+        "type": "feature",
+        "label": "Fitur Baru",
+        "color": "emerald",
+        "items": [
+          {
+            "text": "Menambahkan seksi Choukai (聴解 / Listening) pada Simulasi Ujian JLPT (N5–N1) lengkap dengan pemutar audio (maks. 2 kali putar) dan transkrip pembahasan.",
+            "href": "/practice",
+            "linkLabel": "Coba Simulasi JLPT →"
+          }
+        ]
+      },
+      {
+        "type": "improvement",
+        "label": "Peningkatan",
+        "color": "sky",
+        "items": [
+          {
+            "text": "Memindahkan tombol Furigana ON/OFF ke header Dashboard agar navigasi utama lebih ringkas dan mudah diakses.",
+            "href": "/dashboard",
+            "linkLabel": "Buka Dashboard →"
+          },
+          {
+            "text": "Meleburkan Akurasi per Level JLPT langsung ke halaman Ringkasan Dashboard lengkap dengan tombol latihan cepat per level.",
+            "href": "/dashboard",
+            "linkLabel": "Lihat Ringkasan →"
+          }
+        ]
+      },
+      {
+        "type": "fix",
+        "label": "Perbaikan Bug",
+        "color": "rose",
+        "items": [
+          {
+            "text": "Menjaga riwayat percobaan salah tetap utuh untuk akurasi historis, sambil menyembunyikan item yang sudah dikuasai (≥ 80%) dari Daftar Kesalahan Aktif.",
+            "href": "/dashboard/mistakes",
+            "linkLabel": "Cek Daftar Kesalahan →"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "v1.2.0",
     "date": "26 November 2026",
-    "badge": "Terbaru",
+    "badge": "Rilis Stabil",
     "title": "Perbaikan Tampilan, Dark Mode, & Navigasi Komunitas",
     "description": "Pembaruan ini berfokus pada stabilitas frontend, perbaikan error rendering icon, pembaruan layout footer, dan rilis halaman catatan pembaruan resmi.",
     "categories": [
@@ -41,15 +91,14 @@
     "version": "v1.1.0",
     "date": "10 November 2026",
     "badge": "Rilis Stabil",
-    "title": "Penyempurnaan Latihan & Sistem Pengumuman",
-    "description": "Menghadirkan fitur popup pengumuman sistem dan optimasi modul latihan interaktif.",
+    "title": "Penyempurnaan Modul Latihan",
+    "description": "Optimasi modul latihan interaktif dan peningkatan responsivitas tampilan.",
     "categories": [
       {
         "type": "feature",
         "label": "Fitur Baru",
         "color": "emerald",
         "items": [
-          "Sistem pengumuman cerdas (Announcement Popup) untuk notifikasi event dan informasi platform.",
           "Dukungan latihan audio dengan responsifitas yang ditingkatkan."
         ]
       },

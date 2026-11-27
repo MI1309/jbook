@@ -15,7 +15,13 @@ export default function CustomModuleForm({ isNew = false }) {
     const { id } = useParams();
     const router = useRouter();
     const [data, setData] = useState(initialData);
+    const [isDirty, setIsDirty] = useState(false);
     const [loading, setLoading] = useState(!isNew);
+
+    const updateData = (patch) => {
+        setIsDirty(true);
+        setData(current => ({ ...current, ...patch }));
+    };
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
 
@@ -54,12 +60,12 @@ export default function CustomModuleForm({ isNew = false }) {
     };
 
     if (loading) return <AdminSkeleton rows={5} />;
-    return <AdminFormShell title={isNew ? 'Buat modul kustom' : 'Edit modul kustom'} breadcrumbs={[{ label: 'Modul Kustom', href: '/admin/custom-modules' }, { label: isNew ? 'Baru' : `Edit #${id}` }]} backHref={isNew ? '/admin/custom-modules' : `/admin/custom-modules/${id}`} onSubmit={handleSubmit} saving={saving} error={error} submitLabel={isNew ? 'Buat modul' : 'Simpan perubahan'}>
-        <label className="block space-y-1.5"><span className="text-sm font-medium">Judul modul *</span><input required className={fieldClass} value={data.title} onChange={event => setData({ ...data, title: event.target.value })} /></label>
-        <label className="block space-y-1.5"><span className="text-sm font-medium">Deskripsi</span><textarea rows={3} className={fieldClass} value={data.description} onChange={event => setData({ ...data, description: event.target.value })} /></label>
-        <label className="block max-w-sm space-y-1.5"><span className="text-sm font-medium">Tipe modul</span><select className={fieldClass} value={data.module_type} onChange={event => setData({ ...data, module_type: event.target.value })}><option value="general">Umum</option><option value="dokkai">Dokkai</option><option value="choukai">Choukai</option></select></label>
-        {data.module_type === 'dokkai' && <label className="block space-y-1.5"><span className="text-sm font-medium">Teks bacaan</span><textarea rows={6} className={fieldClass} value={data.passage} onChange={event => setData({ ...data, passage: event.target.value })} /></label>}
-        {data.module_type === 'choukai' && <AudioUploadWidget value={data.audio_url} onChange={audio_url => setData({ ...data, audio_url })} folder="choukai" />}
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={data.is_published} onChange={event => setData({ ...data, is_published: event.target.checked })} />Publikasikan modul</label>
+    return <AdminFormShell title={isNew ? 'Buat modul kustom' : 'Edit modul kustom'} breadcrumbs={[{ label: 'Modul Kustom', href: '/admin/custom-modules' }, { label: isNew ? 'Baru' : `Edit #${id}` }]} backHref={isNew ? '/admin/custom-modules' : `/admin/custom-modules/${id}`} onSubmit={handleSubmit} saving={saving} error={error} isDirty={isDirty} submitLabel={isNew ? 'Buat modul' : 'Simpan perubahan'}>
+        <label className="block space-y-1.5"><span className="text-sm font-medium">Judul modul *</span><input required className={fieldClass} value={data.title} onChange={event => updateData({ title: event.target.value })} /></label>
+        <label className="block space-y-1.5"><span className="text-sm font-medium">Deskripsi</span><textarea rows={3} className={fieldClass} value={data.description} onChange={event => updateData({ description: event.target.value })} /></label>
+        <label className="block max-w-sm space-y-1.5"><span className="text-sm font-medium">Tipe modul</span><select className={fieldClass} value={data.module_type} onChange={event => updateData({ module_type: event.target.value })}><option value="general">Umum</option><option value="dokkai">Dokkai</option><option value="choukai">Choukai</option></select></label>
+        {data.module_type === 'dokkai' && <label className="block space-y-1.5"><span className="text-sm font-medium">Teks bacaan</span><textarea rows={6} className={fieldClass} value={data.passage} onChange={event => updateData({ passage: event.target.value })} /></label>}
+        {data.module_type === 'choukai' && <AudioUploadWidget value={data.audio_url} onChange={audio_url => updateData({ audio_url })} folder="choukai" />}
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={data.is_published} onChange={event => updateData({ is_published: event.target.checked })} />Publikasikan modul</label>
     </AdminFormShell>;
 }

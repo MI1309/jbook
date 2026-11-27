@@ -25,12 +25,12 @@ const LEVEL_STYLES = {
 };
 
 const inputClass =
-    'rounded-xl border border-[var(--border-color)] bg-[var(--background)] px-4 py-2.5 text-sm text-[var(--foreground)] ' +
-    'placeholder:text-[var(--foreground)]/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-blue)]';
+    'rounded-xl border border-[var(--admin-divider)] bg-[var(--admin-control)] px-4 py-2.5 text-sm text-[var(--foreground)] ' +
+    'placeholder:text-[var(--admin-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-blue)]';
 
 const secondaryButtonClass =
-    'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-color)] px-4 py-2.5 text-sm font-medium ' +
-    'text-[var(--foreground)] transition-colors hover:bg-[var(--background)] disabled:cursor-not-allowed disabled:opacity-50 ' +
+    'inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--admin-divider)] px-4 py-2.5 text-sm font-medium ' +
+    'text-[var(--foreground)] transition-colors hover:bg-[var(--admin-hover)] disabled:cursor-not-allowed disabled:opacity-50 ' +
     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-red)]';
 
 const primaryButtonClass =
@@ -363,13 +363,13 @@ export default function BunpoAdmin() {
                                     onClick={() => toggleVisibility(level)}
                                     className={`inline-flex min-w-[5.5rem] items-center justify-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-blue)] ${
                                         isOff
-                                            ? 'border-red-500/40 bg-red-600/10 text-red-400'
-                                            : 'border-emerald-500/40 bg-emerald-600/10 text-emerald-400'
+                                            ? 'border-[var(--admin-danger-border)] bg-[var(--admin-danger-bg)] text-[var(--admin-danger)]'
+                                            : 'border-[var(--admin-success-border)] bg-[var(--admin-success-bg)] text-[var(--admin-success)]'
                                     }`}
                                 >
                                     <span
                                         aria-hidden="true"
-                                        className={`h-2 w-2 rounded-full ${isOff ? 'bg-red-400' : 'bg-emerald-400'} ${
+                                        className={`h-2 w-2 rounded-full ${isOff ? 'bg-[var(--admin-danger)]' : 'bg-[var(--admin-success)]'} ${
                                             isSaving ? 'animate-pulse' : ''
                                         }`}
                                     />
@@ -383,7 +383,8 @@ export default function BunpoAdmin() {
 
             {/* Filter */}
             <AdminFilterBar
-                className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 sm:p-5"
+                className="rounded-2xl p-4 sm:p-5"
+                activeCount={(search ? 1 : 0) + (filterLevel ? 1 : 0)}
                 onReset={resetFilters}
             >
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

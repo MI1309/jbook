@@ -27,16 +27,23 @@ def compute_source_stats(user, relation, label_field, question_type, date_range=
 
     wrong_stats = []
     for row in rows:
-        if row["wrong"] <= 0:
+        wrong = row["wrong"]
+        right = row["right"]
+        total = wrong + right
+        if wrong <= 0:
+            continue
+        # Sembunyikan item dari daftar kesalahan aktif jika akurasi >= 80%,
+        # tanpa menghapus riwayat QuizAttempt historis.
+        if total > 0 and (right / total) >= 0.8:
             continue
         character = row[label_key]
         if label_limit is not None and character:
             character = character[:label_limit]
         wrong_stats.append({
             "character": character,
-            "count": row["wrong"],
+            "count": wrong,
             "type": question_type,
-            "status": get_status_label(row["wrong"], row["right"]),
+            "status": get_status_label(wrong, right),
             "level": row[level_key],
         })
     return {"wrong_stats": wrong_stats}

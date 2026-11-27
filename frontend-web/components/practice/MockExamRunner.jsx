@@ -26,8 +26,40 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
     const [results, setResults] = useState(null);
     const [showSubmitConfirm, setShowSubmitConfirm] = useState(false);
     const [showReviewExplanations, setShowReviewExplanations] = useState(false);
+    const [audioPlayCounts, setAudioPlayCounts] = useState({}); // { [qId]: number }
+    const [isSpeaking, setIsSpeaking] = useState(false);
 
     const timerRef = useRef(null);
+
+    const stopChoukaiAudio = useCallback(() => {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        setIsSpeaking(false);
+    }, []);
+
+    const playChoukaiAudio = useCallback((question) => {
+        if (!question?.audioScript) return;
+        const maxPlays = question.maxPlays || 2;
+        const played = audioPlayCounts[question.id] || 0;
+        if (played >= maxPlays || isSpeaking) return;
+
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(question.audioScript);
+        utterance.lang = 'ja-JP';
+        utterance.rate = 0.85;
+        utterance.onend = () => setIsSpeaking(false);
+        utterance.onerror = () => setIsSpeaking(false);
+
+        setAudioPlayCounts((prev) => ({
+            ...prev,
+            [question.id]: (prev[question.id] || 0) + 1,
+        }));
+        setIsSpeaking(true);
+        window.speechSynthesis.speak(utterance);
+    }, [audioPlayCounts, isSpeaking]);
 
     // Memulai sesi ujian
     const startExam = async () => {
@@ -42,6 +74,8 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
             setCurrentIdx(0);
             setUserAnswers({});
             setFlaggedQuestions({});
+            setAudioPlayCounts({});
+            stopChoukaiAudio();
             setExamFinished(false);
             setResults(null);
             setExamStarted(true);
@@ -58,11 +92,20 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
             clearInterval(timerRef.current);
             timerRef.current = null;
         }
+        stopChoukaiAudio();
         setShowSubmitConfirm(false);
         const evalResult = evaluateMockExamResults(userAnswers, questions, spec || JLPT_LEVEL_SPECS[selectedLevel]);
         setResults(evalResult);
         setExamFinished(true);
-    }, [userAnswers, questions, spec, selectedLevel]);
+    }, [userAnswers, questions, spec, selectedLevel, stopChoukaiAudio]);
+
+    useEffect(() => {
+        stopChoukaiAudio();
+    }, [currentIdx, stopChoukaiAudio]);
+
+    useEffect(() => {
+        return () => stopChoukaiAudio();
+    }, [stopChoukaiAudio]);
 
     // Timer Countdown
     useEffect(() => {
@@ -147,7 +190,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                     </div>
 
                     <p className={`text-sm leading-relaxed mb-6 ${subTextColor}`}>
-                        Uji kemampuan bahasa Jepangmu dengan batas waktu nyata, seksi berstandar (Moji-Goi, Bunpo, Dokkai), dan sistem penilaian ambang kelulusan (Pass/Fail) resmi JLPT.
+                        Uji kemampuan bahasa Jepangmu dengan batas waktu nyata, seksi berstandar (Moji-Goi, Bunpo, Dokkai, Choukai), dan sistem penilaian ambang kelulusan (Pass/Fail) resmi JLPT.
                     </p>
 
                     {/* Level Selector */}
@@ -213,7 +256,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                         <ul className={`list-disc pl-4 space-y-1 ${subTextColor}`}>
                             <li>Total Nilai Maksimal: 180 Poin</li>
                             <li>Ambang Kelulusan Total: Min. {JLPT_LEVEL_SPECS[selectedLevel]?.passScore || 80} / 180</li>
-                            <li>Ambang Minimal Seksi: Min. 19 / 60 di tiap seksi (Moji-Goi, Bunpo, Dokkai)</li>
+                            <li>Ambang Minimal Seksi: Min. {JLPT_LEVEL_SPECS[selectedLevel]?.sectionMinScore || 19} di tiap seksi (Moji-Goi, Bunpo, Dokkai, Choukai)</li>
                             <li>Timer akan berjalan terus tanpa jeda selama simulasi berlangsung.</li>
                         </ul>
                     </div>
@@ -353,6 +396,11 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                                 {q.passage}
                                             </p>
                                         )}
+                                        {q.audioScript && (
+                                            <p className="font-japanese bg-blue-500/5 border border-blue-500/20 p-2 rounded mb-2 leading-relaxed">
+                                                🎧 Transkrip Audio: {q.audioScript}
+                                            </p>
+                                        )}
                                         <p className="font-japanese font-bold text-sm mb-2">{q.question}</p>
                                         <div className="grid grid-cols-2 gap-1 mb-2">
                                             {q.options.map((opt) => (
@@ -473,6 +521,45 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                 📖 Teks Bacaan:
                             </div>
                             {currentQ.passage}
+                        </div>
+                    )}
+
+                    {/* Choukai Audio Player if exists */}
+                    {currentQ.audioScript && (
+                        <div className={`p-4 rounded-2xl border mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
+                            isDark ? 'bg-blue-950/20 border-blue-900/50' : 'bg-blue-50/70 border-blue-200'
+                        }`}>
+                            <div>
+                                <div className="text-[10px] font-black uppercase tracking-widest text-blue-500 mb-1">
+                                    🎧 Audio Choukai (Listening)
+                                </div>
+                                <div className={`text-xs ${subTextColor}`}>
+                                    Sisa pemutaran: {Math.max(0, (currentQ.maxPlays || 2) - (audioPlayCounts[currentQ.id] || 0))} dari {currentQ.maxPlays || 2} kali
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => (isSpeaking ? stopChoukaiAudio() : playChoukaiAudio(currentQ))}
+                                    disabled={!isSpeaking && (audioPlayCounts[currentQ.id] || 0) >= (currentQ.maxPlays || 2)}
+                                    className={`px-4 py-2.5 rounded-xl font-bold text-xs transition flex items-center gap-2 ${
+                                        isSpeaking
+                                            ? 'bg-red-600 hover:bg-red-700 text-white'
+                                            : (audioPlayCounts[currentQ.id] || 0) >= (currentQ.maxPlays || 2)
+                                            ? 'bg-gray-300 dark:bg-zinc-800 text-gray-500 cursor-not-allowed'
+                                            : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+                                    }`}
+                                >
+                                    <span>{isSpeaking ? '⏹️' : '▶️'}</span>
+                                    <span>
+                                        {isSpeaking
+                                            ? 'Hentikan Audio'
+                                            : (audioPlayCounts[currentQ.id] || 0) >= (currentQ.maxPlays || 2)
+                                            ? 'Batas Putar Habis'
+                                            : 'Putar Audio'}
+                                    </span>
+                                </button>
+                            </div>
                         </div>
                     )}
 
