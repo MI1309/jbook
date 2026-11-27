@@ -3,7 +3,6 @@
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
-import { Instagram, Facebook } from 'lucide-react';
 
 // TODO: ganti URL di bawah dengan akun resmi JBook
 const SOCIAL_LINKS = [
@@ -11,7 +10,13 @@ const SOCIAL_LINKS = [
         name: 'Instagram',
         href: 'https://instagram.com/jbook', // TODO: ganti URL
         label: 'Instagram JBook',
-        icon: (props) => <Instagram {...props} />,
+        icon: (props) => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+        ),
     },
     {
         name: 'TikTok',
@@ -47,7 +52,11 @@ const SOCIAL_LINKS = [
         name: 'Facebook',
         href: 'https://facebook.com/jbook', // TODO: ganti URL
         label: 'Facebook JBook',
-        icon: (props) => <Facebook {...props} />,
+        icon: (props) => (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+        ),
     },
     {
         name: 'Medium',
@@ -73,21 +82,21 @@ export default function Footer() {
 
     return (
         <footer className="w-full bg-[var(--card-bg)] border-t border-[var(--border-color)] transition-colors duration-500">
-            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-7 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10 lg:px-8">
+            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-7 px-4 py-8 md:grid-cols-[1fr_auto_1fr] md:gap-8 px-4 sm:px-6 lg:px-8">
                 {/* Brand Section */}
-                <div className="min-w-0 text-center sm:text-left">
+                <div className="min-w-0 text-center md:text-left md:justify-self-start">
                     <Link href="/" className="inline-flex items-center group">
                         <span className="text-xl font-black text-foreground font-japanese">
                             J<span className="text-accent-blue">BOOK</span>
                         </span>
                     </Link>
                     <p className="mt-2 text-xs font-semibold uppercase text-gray-500 dark:text-gray-400">
-                        Kamus & Latihan Bahasa Jepang
+                        Kamus &amp; Latihan Bahasa Jepang
                     </p>
                 </div>
 
-                {/* Links Section */}
-                <nav aria-label="Navigasi footer" className="grid grid-cols-2 justify-items-center gap-x-6 gap-y-4 text-sm font-bold uppercase text-gray-500 dark:text-gray-400 font-japanese sm:col-span-2 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-3 lg:col-span-1">
+                {/* Links Section (Pas di Tengah) */}
+                <nav aria-label="Navigasi footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-bold uppercase text-gray-500 dark:text-gray-400 font-japanese md:justify-self-center">
                     <Link href="/kanji" className="hover:text-accent-blue transition-colors">Kanji</Link>
                     <Link href="/kotoba" className="hover:text-accent-blue transition-colors">Kotoba</Link>
                     <Link href="/bunpo" className="hover:text-accent-blue transition-colors">Bunpo</Link>
@@ -96,21 +105,12 @@ export default function Footer() {
                     </Link>
                 </nav>
 
-                {/* Copyright Section */}
-                <div className="text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:col-span-2 lg:col-span-1 lg:text-right">
-                    <p>
-                        &copy; {currentYear} JBOOK.
+                {/* Komunitas Section (Agak ke Kiri mendekati navbar tengah) */}
+                <div className="flex flex-col items-center md:items-start md:justify-self-center lg:justify-self-start lg:pl-8 xl:pl-12 gap-2.5">
+                    <p className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400 text-left">
+                        Komunitas
                     </p>
-                </div>
-            </div>
-
-            {/* Social Media Section */}
-            <div className="border-t border-[var(--border-color)]">
-                <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:px-8">
-                    <p className="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                        Ikuti Kami
-                    </p>
-                    <ul className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                    <ul className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-2.5">
                         {SOCIAL_LINKS.map(({ name, href, label, icon: Icon }) => (
                             <li key={name}>
                                 <a
@@ -126,6 +126,15 @@ export default function Footer() {
                             </li>
                         ))}
                     </ul>
+                </div>
+            </div>
+
+            {/* Copyright Section (Paling Bawah) */}
+            <div className="border-t border-[var(--border-color)] py-4">
+                <div className="mx-auto max-w-7xl px-4 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:px-6 lg:px-8">
+                    <p>
+                        &copy; 2025 - {currentYear} JBOOK.
+                    </p>
                 </div>
             </div>
         </footer>

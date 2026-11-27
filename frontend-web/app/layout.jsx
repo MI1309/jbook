@@ -3,6 +3,7 @@ import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { PracticeProvider } from "@/context/PracticeContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { FuriganaProvider } from "@/context/FuriganaContext";
 import ClientShell from "@/components/common/ClientShell";
 import AnnouncementPopup from "@/components/common/AnnouncementPopup";
 import { ToastContainer } from 'react-toastify';
@@ -116,7 +117,7 @@ export default function RootLayout({ children }) {
             <head>
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: "try { if (localStorage.getItem('jbook-theme') === 'dark') document.documentElement.classList.add('dark'); } catch {}",
+                        __html: "try { if (localStorage.getItem('jbook-theme') === 'dark') document.documentElement.classList.add('dark'); if (localStorage.getItem('jbook-show-furigana') === 'false') document.documentElement.classList.add('hide-furigana'); } catch {}",
                     }}
                 />
                 <link rel="icon" href="/favicon.ico" />
@@ -128,27 +129,29 @@ export default function RootLayout({ children }) {
                 className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen flex flex-col transition-colors duration-300`}
             >
                 <ThemeProvider>
-                    <AuthProvider>
-                        <PracticeProvider>
-                            <ClientShell>
-                                {children}
-                            </ClientShell>
-                            <AnnouncementPopup />
-                            <ToastContainer 
-                                position="bottom-right"
-                                autoClose={3000}
-                                hideProgressBar={false}
-                                closeButton={false}
-                                newestOnTop
-                                closeOnClick
-                                rtl={false}
-                                pauseOnFocusLoss
-                                draggable
-                                pauseOnHover
-                                theme="colored"
-                            />
-                        </PracticeProvider>
-                    </AuthProvider>
+                    <FuriganaProvider>
+                        <AuthProvider>
+                            <PracticeProvider>
+                                <ClientShell>
+                                    {children}
+                                </ClientShell>
+                                <AnnouncementPopup />
+                                <ToastContainer 
+                                    position="bottom-right"
+                                    autoClose={3000}
+                                    hideProgressBar={false}
+                                    closeButton={false}
+                                    newestOnTop
+                                    closeOnClick
+                                    rtl={false}
+                                    pauseOnFocusLoss
+                                    draggable
+                                    pauseOnHover
+                                    theme="colored"
+                                />
+                            </PracticeProvider>
+                        </AuthProvider>
+                    </FuriganaProvider>
                 </ThemeProvider>
             </body>
         </html>

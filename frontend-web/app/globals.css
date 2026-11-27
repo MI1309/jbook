@@ -16,14 +16,14 @@
   --admin-muted: #59616d;
   --admin-divider: #e5e5db;
   --admin-hover: #f1f3f5;
-  --auth-background: #f3f5f1;
-  --auth-accent: #245a47;
-  --auth-accent-hover: #1c493a;
+  --auth-background: #f0f2f8;
+  --auth-accent: #263b91;
+  --auth-accent-hover: #1d2d7a;
   --auth-accent-contrast: #ffffff;
-  --auth-illustration: #173d35;
-  --auth-illustration-copy: #b8d5be;
-  --auth-muted: #5f6b65;
-  --auth-shadow: rgba(19, 47, 38, 0.35);
+  --auth-illustration: #1a2a7a;
+  --auth-illustration-copy: #a8b8f0;
+  --auth-muted: #5a6080;
+  --auth-shadow: rgba(26, 42, 122, 0.25);
 }
 
 .dark {
@@ -41,13 +41,13 @@
   --admin-muted: #a1a1aa;
   --admin-divider: #29292f;
   --admin-hover: #1c1c22;
-  --auth-background: #101614;
-  --auth-accent: #8ec6a5;
-  --auth-accent-hover: #a4d8b7;
-  --auth-accent-contrast: #10271d;
-  --auth-illustration: #173d35;
-  --auth-illustration-copy: #b8d5be;
-  --auth-muted: #a6b0aa;
+  --auth-background: #0d0f1a;
+  --auth-accent: #9aabff;
+  --auth-accent-hover: #b0beff;
+  --auth-accent-contrast: #0d1245;
+  --auth-illustration: #131a4a;
+  --auth-illustration-copy: #a8b8f0;
+  --auth-muted: #8890b0;
   --auth-shadow: rgba(0, 0, 0, 0);
 }
 
@@ -69,6 +69,17 @@
   --color-accent-blue: var(--accent-blue);
   --color-accent-green: var(--accent-green);
   --color-accent-gold: var(--accent-gold);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card-bg);
+  --color-card-bg: var(--card-bg);
+  --color-border: var(--border-color);
+  --color-border-color: var(--border-color);
+  --color-admin-surface: var(--admin-surface);
+  --color-admin-control: var(--admin-control);
+  --color-admin-muted: var(--admin-muted);
+  --color-admin-divider: var(--admin-divider);
+  --color-admin-hover: var(--admin-hover);
   --font-serif: "Kaisei Tokumin", serif;
   --font-sans: "Outfit", sans-serif;
 }
@@ -300,5 +311,23 @@ html.preload *::after {
 .dark .bg-gray-50 {
   background-color: var(--background) !important;
 }
+
+/* ── Global Furigana Toggle ── */
+html.hide-furigana rt,
+body.hide-furigana rt,
+html.hide-furigana .furigana-text,
+body.hide-furigana .furigana-text {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  line-height: 0 !important;
+}
+
+html.hide-furigana ruby {
+  ruby-position: unset !important;
+}
+
 
 

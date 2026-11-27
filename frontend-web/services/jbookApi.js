@@ -1,6 +1,12 @@
 import Cookies from 'js-cookie';
 
-const base_url = process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api';
+const getBaseUrl = () => {
+    if (typeof window === 'undefined') {
+        return (process.env.INTERNAL_API_URL || process.env.API_PROXY_TARGET || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
+    }
+    return (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
+};
+const base_url = getBaseUrl();
 const API_BASE = base_url.endsWith('/') ? base_url.slice(0, -1) : base_url;
 
 class JBookAPI {

@@ -1,23 +1,28 @@
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
 import { getUserAnalytics, resolveContentId } from '@/lib/api';
 import { getGuestAnalytics } from '@/lib/local-analytics';
 import PracticeConfig from '@/components/practice/PracticeConfig';
 import PracticeRunner from '@/components/practice/PracticeRunner';
+import SRSReviewer from '@/components/practice/SRSReviewer';
+import MockExamRunner from '@/components/practice/MockExamRunner';
 import KanjiDetailModal from '@/components/kanji/KanjiDetailModal';
 import KotobaDetailModal from '@/components/kotoba/KotobaDetailModal';
 import BunpoDetailModal from '@/components/bunpo/BunpoDetailModal';
 import { appToast as toast } from '@/components/common/AppMessage';
 
 function PracticePageContent() {
+    const router = useRouter();
     const { theme, mounted } = useTheme();
     const { user } = useAuth();
     const searchParams = useSearchParams();
     const isPlaying = searchParams.get('play') === 'true';
+    const mode = searchParams.get('mode');
+    const level = searchParams.get('level') ? parseInt(searchParams.get('level'), 10) : 5;
 
     const [analytics, setAnalytics] = useState(null);
     const [detailView, setDetailView] = useState(null); // { id, type }
@@ -82,7 +87,15 @@ function PracticePageContent() {
 
             {/* Configuration Section */}
             <div className="mb-8 sm:mb-12">
-                {isPlaying ? <PracticeRunner /> : (
+                {isPlaying ? (
+                    mode === 'srs' ? (
+                        <SRSReviewer onBack={() => router.push('/practice')} />
+                    ) : mode === 'mock-exam' ? (
+                        <MockExamRunner onBack={() => router.push('/practice')} initialLevel={level} />
+                    ) : (
+                        <PracticeRunner />
+                    )
+                ) : (
                     <div className="space-y-8 sm:space-y-12">
                         <PracticeConfig />
                     </div>

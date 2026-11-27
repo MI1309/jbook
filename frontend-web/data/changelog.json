@@ -1,0 +1,86 @@
+[
+  {
+    "version": "v1.2.0",
+    "date": "26 November 2026",
+    "badge": "Terbaru",
+    "title": "Perbaikan Tampilan, Dark Mode, & Navigasi Komunitas",
+    "description": "Pembaruan ini berfokus pada stabilitas frontend, perbaikan error rendering icon, pembaruan layout footer, dan rilis halaman catatan pembaruan resmi.",
+    "categories": [
+      {
+        "type": "fix",
+        "label": "Perbaikan Bug",
+        "color": "rose",
+        "items": [
+          "Memperbaiki Minified React Error #130 pada icon sosial media (Instagram & Facebook).",
+          "Memperbaiki token CSS Tailwind v4 (background, foreground, card) agar tampilan tidak blank.",
+          "Memperbaiki koneksi SSR dan build time agar tidak terjadi ECONNREFUSED saat pre-rendering.",
+          "Memperbaiki duplikasi prefix /api pada pemutar audio latihan soal."
+        ]
+      },
+      {
+        "type": "feature",
+        "label": "Fitur Baru",
+        "color": "emerald",
+        "items": [
+          "Menambahkan halaman resmi Catatan Rilis (Changelog) dengan linimasa terstruktur dan rapi.",
+          "Menambahkan filter kategori perbaikan, fitur, dan peningkatan pada halaman rilis."
+        ]
+      },
+      {
+        "type": "improvement",
+        "label": "Peningkatan UI/UX",
+        "color": "sky",
+        "items": [
+          "Merapikan tata letak footer: teks Komunitas kini rata kiri dan navbar footer terpusat seimbang.",
+          "Memperbarui teks hak cipta dinamis menjadi format rentang tahun 2025 - tahun saat ini."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "v1.1.0",
+    "date": "10 November 2026",
+    "badge": "Rilis Stabil",
+    "title": "Penyempurnaan Latihan & Sistem Pengumuman",
+    "description": "Menghadirkan fitur popup pengumuman sistem dan optimasi modul latihan interaktif.",
+    "categories": [
+      {
+        "type": "feature",
+        "label": "Fitur Baru",
+        "color": "emerald",
+        "items": [
+          "Sistem pengumuman cerdas (Announcement Popup) untuk notifikasi event dan informasi platform.",
+          "Dukungan latihan audio dengan responsifitas yang ditingkatkan."
+        ]
+      },
+      {
+        "type": "improvement",
+        "label": "Peningkatan",
+        "color": "sky",
+        "items": [
+          "Optimalisasi performa navigasi antar bab pembelajaran bahasa Jepang.",
+          "Peningkatan responsivitas tampilan mobile pada panel latihan."
+        ]
+      }
+    ]
+  },
+  {
+    "version": "v1.0.0",
+    "date": "01 Oktober 2025",
+    "badge": "Peluncuran",
+    "title": "Peluncuran Publik JBook Platform",
+    "description": "Rilis perdana JBook sebagai platform pembelajaran bahasa Jepang terintegrasi.",
+    "categories": [
+      {
+        "type": "feature",
+        "label": "Fitur Awal",
+        "color": "emerald",
+        "items": [
+          "Modul pembelajaran Hiragana, Katakana, dan Kanji dasar.",
+          "Sistem kuis interaktif dengan skor real-time.",
+          "Otentikasi akun pengguna dan pelacakan progres belajar."
+        ]
+      }
+    ]
+  }
+]

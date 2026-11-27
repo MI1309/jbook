@@ -7,6 +7,7 @@ import { toHiragana, toKatakana } from 'wanakana';
 import { hasKanji } from '@/lib/utils';
 import { resolveContentId } from '@/lib/api';
 import KanjiStrokeViewer from './KanjiStrokeViewer';
+import InteractiveStrokeCanvas from './InteractiveStrokeCanvas';
 import { useAuth } from '@/context/AuthContext';
 import { Edit2, Check, X, Trash, ArrowLeft, BookOpen, Layers, Sparkles } from 'lucide-react';
 import Cookies from 'js-cookie';
@@ -17,6 +18,7 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
     const router = useRouter();
     const { user } = useAuth();
     const [kanji, setKanji] = useState(initialKanji);
+    const [viewMode, setViewMode] = useState('static'); // 'static' | 'animate' | 'write'
     const [isStrokeAnimating, setIsStrokeAnimating] = useState(false);
     const [fetchedSvg, setFetchedSvg] = useState(null);
 
@@ -197,47 +199,90 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
                     <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
                         {/* Huge Character Card & Stroke Animation Interactive */}
                         <div className="flex flex-col items-center gap-3 shrink-0">
-                            <div
-                                onClick={() => kanjiSvg && setIsStrokeAnimating(!isStrokeAnimating)}
-                                className={`relative flex items-center justify-center rounded-3xl border-2 border-[var(--border-color)] bg-[var(--background)] p-6 shadow-md transition-all duration-300 w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 select-none ${
-                                    kanjiSvg ? 'cursor-pointer hover:border-accent-blue/50 hover:shadow-xl' : ''
-                                }`}
-                                title={kanjiSvg ? 'Klik untuk memutar animasi coretan' : ''}
-                            >
-                                {isStrokeAnimating && kanjiSvg ? (
-                                    <div className="w-full h-full flex items-center justify-center animate-in fade-in zoom-in-95 duration-200">
-                                        <KanjiStrokeViewer svgContent={kanjiSvg} size={180} isAnimating={true} />
-                                    </div>
-                                ) : (
-                                    <span className="font-japanese text-7xl sm:text-8xl lg:text-9xl font-black text-[var(--foreground)] break-words">
-                                        {kanji?.character}
-                                    </span>
-                                )}
-
-                                {/* Stroke Count Badge */}
-                                <div className="absolute bottom-3 right-3 rounded-full bg-accent-blue px-3 py-1 text-[10px] font-black uppercase text-white shadow-sm">
-                                    {isEditing ? (
-                                        <input
-                                            type="number"
-                                            value={editData.strokes}
-                                            onChange={(e) => setEditData({ ...editData, strokes: parseInt(e.target.value, 10) || 0 })}
-                                            className="w-8 bg-transparent text-center outline-none border-b border-white"
-                                        />
-                                    ) : (
-                                        `${kanji?.strokes || 0} Coretan`
-                                    )}
+                            {viewMode === 'write' && kanjiSvg ? (
+                                <div className="p-3 rounded-3xl border-2 border-[var(--border-color)] bg-[var(--background)] shadow-xl animate-in fade-in zoom-in-95 duration-200">
+                                    <InteractiveStrokeCanvas
+                                        svgContent={kanjiSvg}
+                                        character={kanji?.character}
+                                        size={250}
+                                        onClose={() => setViewMode('static')}
+                                    />
                                 </div>
-                            </div>
-
-                            {kanjiSvg && (
-                                <button
-                                    type="button"
-                                    onClick={() => setIsStrokeAnimating(!isStrokeAnimating)}
-                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-accent-blue hover:underline cursor-pointer"
+                            ) : (
+                                <div
+                                    onClick={() => {
+                                        if (!kanjiSvg) return;
+                                        setViewMode(prev => prev === 'animate' ? 'static' : 'animate');
+                                    }}
+                                    className={`relative flex items-center justify-center rounded-3xl border-2 border-[var(--border-color)] bg-[var(--background)] p-6 shadow-md transition-all duration-300 w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 select-none ${
+                                        kanjiSvg ? 'cursor-pointer hover:border-accent-blue/50 hover:shadow-xl' : ''
+                                    }`}
+                                    title={kanjiSvg ? 'Klik untuk memutar animasi coretan' : ''}
                                 >
-                                    <Sparkles className="h-3.5 w-3.5" />
-                                    <span>{isStrokeAnimating ? 'Tampilkan Karakter Statis' : 'Putar Animasi Coretan'}</span>
-                                </button>
+                                    {viewMode === 'animate' && kanjiSvg ? (
+                                        <div className="w-full h-full flex items-center justify-center animate-in fade-in zoom-in-95 duration-200">
+                                            <KanjiStrokeViewer svgContent={kanjiSvg} size={180} isAnimating={true} />
+                                        </div>
+                                    ) : (
+                                        <span className="font-japanese text-7xl sm:text-8xl lg:text-9xl font-black text-[var(--foreground)] break-words">
+                                            {kanji?.character}
+                                        </span>
+                                    )}
+
+                                    {/* Stroke Count Badge */}
+                                    <div className="absolute bottom-3 right-3 rounded-full bg-accent-blue px-3 py-1 text-[10px] font-black uppercase text-white shadow-sm">
+                                        {isEditing ? (
+                                            <input
+                                                type="number"
+                                                value={editData.strokes}
+                                                onChange={(e) => setEditData({ ...editData, strokes: parseInt(e.target.value, 10) || 0 })}
+                                                className="w-8 bg-transparent text-center outline-none border-b border-white"
+                                            />
+                                        ) : (
+                                            `${kanji?.strokes || 0} Coretan`
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* View Mode Switcher Pills */}
+                            {kanjiSvg && (
+                                <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--border-color)]">
+                                    <button
+                                        type="button"
+                                        onClick={() => setViewMode('static')}
+                                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                                            viewMode === 'static'
+                                                ? 'bg-blue-600 text-white shadow-sm'
+                                                : 'text-gray-500 hover:text-foreground'
+                                        }`}
+                                    >
+                                        Statis
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setViewMode('animate')}
+                                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
+                                            viewMode === 'animate'
+                                                ? 'bg-blue-600 text-white shadow-sm'
+                                                : 'text-gray-500 hover:text-foreground'
+                                        }`}
+                                    >
+                                        <Sparkles className="h-3 w-3" />
+                                        Animasi
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setViewMode('write')}
+                                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
+                                            viewMode === 'write'
+                                                ? 'bg-blue-600 text-white shadow-sm'
+                                                : 'text-gray-500 hover:text-foreground'
+                                        }`}
+                                    >
+                                        ✍️ Latihan Tulis
+                                    </button>
+                                </div>
                             )}
                         </div>
 

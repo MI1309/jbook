@@ -6,9 +6,11 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { usePractice } from '@/context/PracticeContext';
 import { useTheme } from '@/context/ThemeContext';
+import { useFurigana } from '@/context/FuriganaContext';
 import { appToast as toast } from '@/components/common/AppMessage';
 import ConfirmationModal from '@/components/common/ConfirmationModal';
 import Image from 'next/image';
+import changelogData from '@/data/changelog.json';
 
 // --- INLINE SVG COMPONENTS (ANTI ERROR #130) ---
 const IconChevronDown = (props) => (
@@ -102,7 +104,9 @@ export default function Navbar() {
     const { user, logout, loading } = useAuth();
     const { isPracticing } = usePractice();
     const { theme, toggleTheme, mounted } = useTheme();
+    const { showFurigana, toggleFurigana } = useFurigana();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [hasNewChangelog, setHasNewChangelog] = useState(false);
     const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [pendingNav, setPendingNav] = useState(null);
@@ -118,6 +122,26 @@ export default function Navbar() {
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    // Check if there is an unread changelog
+    useEffect(() => {
+        if (!changelogData || changelogData.length === 0) return;
+        const latestVersion = changelogData[0]?.version;
+        if (pathname === '/changelog') {
+            setHasNewChangelog(false);
+            return;
+        }
+        try {
+            const lastSeen = localStorage.getItem('jbook_last_seen_changelog_version');
+            if (lastSeen !== latestVersion) {
+                setHasNewChangelog(true);
+            } else {
+                setHasNewChangelog(false);
+            }
+        } catch (e) {
+            // Ignore
+        }
+    }, [pathname]);
 
     useEffect(() => {
         if (!isProfileMenuOpen) return undefined;
@@ -234,10 +258,26 @@ export default function Navbar() {
                                     />
                                 </Link>
                             ))}
+
                         </div>
 
                         {/* Desktop Auth */}
                         <div className="hidden shrink-0 items-center gap-1.5 xl:flex">
+                            <button
+                                type="button"
+                                onClick={toggleFurigana}
+                                className={`inline-flex h-10 px-2.5 items-center justify-center gap-1 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${
+                                    !showFurigana 
+                                        ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30' 
+                                        : 'text-accent-blue hover:bg-black/5 dark:hover:bg-white/10'
+                                }`}
+                                aria-label={`Furigana: ${showFurigana ? 'Tampil' : 'Tersembunyi'}`}
+                                title={`Furigana: ${showFurigana ? 'Tampil (Klik untuk sembunyikan)' : 'Tersembunyi (Klik untuk tampilkan)'}`}
+                            >
+                                <span className="font-japanese text-sm leading-none font-black" aria-hidden="true">振</span>
+                                <span className="text-[11px] font-semibold">{showFurigana ? 'Furi ON' : 'Furi OFF'}</span>
+                            </button>
+
                             <button
                                 type="button"
                                 onClick={toggleTheme}
@@ -337,6 +377,21 @@ export default function Navbar() {
                         <div className="flex items-center gap-1 xl:hidden">
                             <button
                                 type="button"
+                                onClick={toggleFurigana}
+                                className={`inline-flex h-10 px-2 items-center justify-center gap-1 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${
+                                    !showFurigana 
+                                        ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30' 
+                                        : 'text-accent-blue hover:bg-black/5 dark:hover:bg-white/10'
+                                }`}
+                                aria-label={`Furigana: ${showFurigana ? 'Tampil' : 'Tersembunyi'}`}
+                                title={`Furigana: ${showFurigana ? 'Tampil (Klik untuk sembunyikan)' : 'Tersembunyi (Klik untuk tampilkan)'}`}
+                            >
+                                <span className="font-japanese text-sm leading-none font-black" aria-hidden="true">振</span>
+                                <span className="text-[10px] font-semibold">{showFurigana ? 'ON' : 'OFF'}</span>
+                            </button>
+
+                            <button
+                                type="button"
                                 onClick={toggleTheme}
                                 className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${theme === 'dark' ? 'text-amber-200 hover:bg-white/10' : 'text-accent-blue hover:bg-black/5'}`}
                                 aria-label={`Aktifkan tema ${theme === 'dark' ? 'terang' : 'gelap'}`}
@@ -353,7 +408,7 @@ export default function Navbar() {
                                 aria-controls="mobile-navigation"
                                 title={isMenuOpen ? 'Tutup menu' : 'Buka menu'}
                             >
-                                <IconMenu
+                                    <IconMenu
                                     className={`h-[21px] w-[21px] absolute transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isMenuOpen ? 'rotate-[-90deg] scale-50 opacity-0' : 'rotate-0 scale-100 opacity-100'}`}
                                     aria-hidden="true"
                                 />
@@ -392,6 +447,7 @@ export default function Navbar() {
                                 {label}
                             </Link>
                         ))}
+
                     </div>
 
                     {!loading && user && (

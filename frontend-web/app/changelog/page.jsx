@@ -1,0 +1,205 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { 
+  ArrowLeft, 
+  Sparkles, 
+  Bug, 
+  Zap, 
+  Calendar, 
+  Tag, 
+  CheckCircle2,
+  Filter
+} from "lucide-react";
+import changelogData from "@/data/changelog.json";
+
+export default function ChangelogPage() {
+  const [selectedFilter, setSelectedFilter] = useState("all");
+
+  const filterOptions = [
+    { id: "all", label: "Semua Catatan", icon: Tag },
+    { id: "feature", label: "Fitur Baru", icon: Sparkles, color: "text-emerald-500" },
+    { id: "fix", label: "Perbaikan Bug", icon: Bug, color: "text-rose-500" },
+    { id: "improvement", label: "Peningkatan", icon: Zap, color: "text-sky-500" },
+  ];
+
+  const getCategoryTheme = (color) => {
+    switch (color) {
+      case "emerald":
+        return {
+          bg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+          dot: "bg-emerald-500",
+          icon: Sparkles
+        };
+      case "rose":
+        return {
+          bg: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
+          dot: "bg-rose-500",
+          icon: Bug
+        };
+      case "sky":
+      default:
+        return {
+          bg: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
+          dot: "bg-sky-500",
+          icon: Zap
+        };
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+      <div className="max-w-4xl mx-auto">
+        {/* Navigation & Header */}
+        <div className="mb-10">
+          <Link
+            href="/"
+            className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors mb-6 group"
+          >
+            <ArrowLeft className="w-4 h-4 mr-1.5 transition-transform group-hover:-translate-x-1" />
+            Kembali ke Beranda
+          </Link>
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-8">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20 mb-3">
+                <Sparkles className="w-3.5 h-3.5" />
+                Catatan Rilis & Pembaruan
+              </div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+                Changelog JBook
+              </h1>
+              <p className="mt-2 text-base text-muted-foreground">
+                Ikuti seluruh pembaruan fitur, perbaikan performa, dan stabilitas platform JBook.
+              </p>
+            </div>
+
+            {/* Filter Buttons */}
+            <div className="flex items-center gap-1.5 p-1 bg-muted/60 dark:bg-muted/40 rounded-xl border border-border overflow-x-auto max-w-full">
+              {filterOptions.map((opt) => {
+                const Icon = opt.icon;
+                const isActive = selectedFilter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    onClick={() => setSelectedFilter(opt.id)}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-all ${
+                      isActive
+                        ? "bg-background text-foreground shadow-sm font-semibold"
+                        : "text-muted-foreground hover:text-foreground hover:bg-background/50"
+                    }`}
+                  >
+                    <Icon className={`w-3.5 h-3.5 ${opt.color || ""}`} />
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Timeline Container */}
+        <div className="relative border-l-2 border-border/80 ml-3 sm:ml-6 pl-6 sm:pl-8 space-y-12">
+          {changelogData.map((release, relIdx) => {
+            // Filter categories based on selection
+            const visibleCategories = release.categories.filter((cat) => {
+              if (selectedFilter === "all") return true;
+              return cat.type === selectedFilter;
+            });
+
+            if (visibleCategories.length === 0) return null;
+
+            return (
+              <div key={release.version} className="relative group">
+                {/* Timeline Node Point */}
+                <div
+                  className={`absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full border-4 border-background transition-all ${
+                    relIdx === 0
+                      ? "bg-primary ring-4 ring-primary/20"
+                      : "bg-muted-foreground/60 group-hover:bg-primary"
+                  }`}
+                />
+
+                {/* Release Header */}
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
+                  <span className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+                    {release.version}
+                  </span>
+
+                  {release.badge && (
+                    <span
+                      className={`text-xs px-2.5 py-0.5 rounded-full font-medium border ${
+                        relIdx === 0
+                          ? "bg-primary/10 text-primary border-primary/20 font-semibold"
+                          : "bg-muted text-muted-foreground border-border"
+                      }`}
+                    >
+                      {release.badge}
+                    </span>
+                  )}
+
+                  <div className="flex items-center text-xs text-muted-foreground gap-1 ml-auto">
+                    <Calendar className="w-3.5 h-3.5" />
+                    <time>{release.date}</time>
+                  </div>
+                </div>
+
+                {/* Main Content Card */}
+                <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow">
+                  <h2 className="text-lg font-bold text-card-foreground mb-1">
+                    {release.title}
+                  </h2>
+                  <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                    {release.description}
+                  </p>
+
+                  {/* Categories Breakdown */}
+                  <div className="space-y-6">
+                    {visibleCategories.map((category, catIdx) => {
+                      const theme = getCategoryTheme(category.color);
+                      const CategoryIcon = theme.icon;
+
+                      return (
+                        <div key={catIdx} className="space-y-2.5">
+                          <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border ${theme.bg}`}>
+                            <CategoryIcon className="w-3.5 h-3.5" />
+                            <span>{category.label}</span>
+                          </div>
+
+                          <ul className="space-y-2 pl-1">
+                            {category.items.map((item, itemIdx) => (
+                              <li
+                                key={itemIdx}
+                                className="flex items-start gap-2.5 text-sm text-foreground/90 leading-relaxed"
+                              >
+                                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-muted-foreground/50 shrink-0" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Footer Note */}
+        <div className="mt-16 text-center border-t border-border pt-8 text-sm text-muted-foreground">
+          Punya masukan atau menemukan kendala?{" "}
+          <Link
+            href="/komunitas"
+            className="text-primary font-medium hover:underline"
+          >
+            Sampaikan di Komunitas JBook
+          </Link>
+          .
+        </div>
+      </div>
+    </div>
+  );
+}

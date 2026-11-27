@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
 import { getBunpoLevelVisibility, getKanjiLevelVisibility, getVocabLevelVisibility } from '@/lib/api';
+import { getSRSStats, seedSRSFromAnalytics } from '@/lib/srs';
 import AppMessage from '@/components/common/AppMessage';
 
 export default function PracticeConfig() {
@@ -30,6 +31,7 @@ export default function PracticeConfig() {
     });
     const [selectedLevels, setSelectedLevels] = useState([]); // Default semua level
     const [selectionWarning, setSelectionWarning] = useState(false);
+    const [srsStats, setSrsStats] = useState(null);
 
     const [kanjiEnabledLevels, setKanjiEnabledLevels] = useState([4, 5]);
     const [vocabEnabledLevels, setVocabEnabledLevels] = useState([1, 2, 3, 4, 5]);
@@ -106,11 +108,22 @@ export default function PracticeConfig() {
     useEffect(() => {
         syncVisibility();
 
+        seedSRSFromAnalytics();
+        setSrsStats(getSRSStats());
+
         const handleVisibilityUpdated = () => {
             syncVisibility();
         };
+        const handleSRSUpdated = () => {
+            setSrsStats(getSRSStats());
+        };
+
         window.addEventListener('jbook:visibility-updated', handleVisibilityUpdated);
-        return () => window.removeEventListener('jbook:visibility-updated', handleVisibilityUpdated);
+        window.addEventListener('jbook:srs_updated', handleSRSUpdated);
+        return () => {
+            window.removeEventListener('jbook:visibility-updated', handleVisibilityUpdated);
+            window.removeEventListener('jbook:srs_updated', handleSRSUpdated);
+        };
     }, []);
 
     const types = [
@@ -144,6 +157,16 @@ export default function PracticeConfig() {
     };
 
     const handleStart = () => {
+        if (mode === 'srs') {
+            router.push('/practice?play=true&mode=srs');
+            return;
+        }
+        if (mode === 'mock-exam') {
+            const targetLevel = selectedLevels.length > 0 ? selectedLevels[0] : 5;
+            router.push(`/practice?play=true&mode=mock-exam&level=${targetLevel}`);
+            return;
+        }
+
         if (selectedTypes.length === 0) {
             setSelectionWarning(true);
             return;
@@ -206,6 +229,43 @@ export default function PracticeConfig() {
                     Atur <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">Latihanmu</span>
                 </h2>
                 <p className={`mb-6 sm:mb-10 text-sm sm:text-base md:text-lg transition-colors ${subTextColor}`}>Pilih materi, level, dan target waktu kuis hari ini.</p>
+
+                {/* SRS Quick Banner */}
+                <div className={`mb-6 sm:mb-8 p-5 rounded-3xl border-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all ${
+                    (srsStats?.dueCount || 0) > 0
+                        ? 'bg-gradient-to-r from-amber-500/10 via-blue-500/10 to-transparent border-amber-500/40 shadow-lg shadow-amber-500/5'
+                        : 'bg-black/5 dark:bg-white/5 border-[var(--border-color)]'
+                }`}>
+                    <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl font-bold shadow-md shadow-blue-500/20 shrink-0">
+                            🧠
+                        </div>
+                        <div>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-black text-sm text-foreground">Sistem Pengulangan Berjarak (Anki SM-2)</span>
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-blue-500/15 text-blue-500 border border-blue-500/20">SRS Active</span>
+                            </div>
+                            <p className={`text-xs mt-0.5 ${subTextColor}`}>
+                                {(srsStats?.dueCount || 0) > 0
+                                    ? `🔥 Ada ${srsStats.dueCount} kartu Kanji & Kotoba jatuh tempo untuk di-review hari ini!`
+                                    : 'Semua kartu terjadwal sudah kamu review hari ini. Hebat!'}
+                            </p>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={() => router.push('/practice?play=true&mode=srs')}
+                        className={`px-5 py-2.5 rounded-xl text-xs transition-all flex items-center gap-2 shrink-0 ${
+                            (srsStats?.dueCount || 0) > 0
+                                ? 'bg-amber-500 hover:bg-amber-600 text-black shadow-lg shadow-amber-500/25 font-black'
+                                : 'bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md'
+                        }`}
+                    >
+                        <span>{(srsStats?.dueCount || 0) > 0 ? `Review Sekarang (${srsStats.dueCount} Kartu)` : 'Buka Flashcard SRS'}</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
 
                 <div className="space-y-6 sm:space-y-10">
                     {/* JLPT Specific Fields */}
@@ -309,6 +369,44 @@ export default function PracticeConfig() {
                                             </span>
                                             <span className={`text-[10px] uppercase font-medium transition-colors ${subTextColor}`}>
                                                 {!vocabAvailable ? 'Dinonaktifkan oleh admin' : 'Dengar audio & tulis dalam Kana'}
+                                            </span>
+                                        </div>
+                                    </button>
+
+                                    <button
+                                        onClick={() => setMode('srs')}
+                                        className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] cursor-pointer ${
+                                            mode === 'srs'
+                                                ? 'bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/30 dark:to-sky-950/10 border-blue-500 shadow-lg shadow-blue-500/20'
+                                                : `${cardBg} ${borderStyle} hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-md`
+                                        }`}
+                                    >
+                                        <span className="text-3xl">🧠</span>
+                                        <div className="text-left">
+                                            <span className={`block font-bold transition-colors ${mode === 'srs' ? 'text-blue-700 dark:text-blue-400' : textColor}`}>
+                                                Review SRS (Anki SM-2)
+                                            </span>
+                                            <span className={`text-[10px] uppercase font-medium transition-colors ${subTextColor}`}>
+                                                Pengulangan berjarak otomatis (1 hr, 3 hr, 1 mgg)
+                                            </span>
+                                        </div>
+                                    </button>
+
+                                    <button
+                                        onClick={() => setMode('mock-exam')}
+                                        className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] cursor-pointer ${
+                                            mode === 'mock-exam'
+                                                ? 'bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/30 dark:to-sky-950/10 border-blue-500 shadow-lg shadow-blue-500/20'
+                                                : `${cardBg} ${borderStyle} hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-md`
+                                        }`}
+                                    >
+                                        <span className="text-3xl">⏱️</span>
+                                        <div className="text-left">
+                                            <span className={`block font-bold transition-colors ${mode === 'mock-exam' ? 'text-blue-700 dark:text-blue-400' : textColor}`}>
+                                                Simulasi Ujian JLPT
+                                            </span>
+                                            <span className={`text-[10px] uppercase font-medium transition-colors ${subTextColor}`}>
+                                                Format ujian resmi berwaktu & ambang kelulusan
                                             </span>
                                         </div>
                                     </button>

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Navbar from '@/components/common/Navbar';
 import Footer from '@/components/common/Footer';
 import SakuraBackground from '@/components/common/SakuraBackground';
+import ChangelogNotification from '@/components/common/ChangelogNotification';
 
 export default function ClientShell({ children }) {
     const pathname = usePathname();
@@ -57,6 +58,7 @@ export default function ClientShell({ children }) {
                 {children}
             </main>
             {!isAdminRoute && !isAuthRoute && <Footer />}
+            {!isAdminRoute && !isAuthRoute && <ChangelogNotification />}
         </>
     );
 }

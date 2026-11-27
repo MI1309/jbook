@@ -8,7 +8,8 @@ import { useAuth } from '@/context/AuthContext';
 import { usePractice } from '@/context/PracticeContext';
 import { useTheme } from '@/context/ThemeContext';
 import { saveGuestResults } from '@/lib/local-analytics';
-import { submitPracticeResults, getPracticeQuestions, getMinnaQuestions } from '@/lib/api';
+import { recordPracticeAttemptSRS } from '@/lib/srs';
+import { submitPracticeResults, getPracticeQuestions, getMinnaQuestions, API_URL } from '@/lib/api';
 import KanjiDetailModal from '@/components/kanji/KanjiDetailModal';
 import KotobaDetailModal from '@/components/kotoba/KotobaDetailModal';
 import BunpoDetailModal from '@/components/bunpo/BunpoDetailModal';
@@ -109,8 +110,7 @@ function PracticeContent() {
         const vocabId = currentQ.id;
 
         if (!isKana && vocabId && !vocabId.startsWith('kana-')) {
-            const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-            const audioUrl = `${baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl}/api/content/vocab/${vocabId}/audio`;
+            const audioUrl = `${API_URL}/content/vocab/${vocabId}/audio`;
 
             const audio = new Audio(audioUrl);
             audio.onended = () => setAudioPlayingState(false);
@@ -373,6 +373,13 @@ function PracticeContent() {
         const newResults = [...results, attempt];
         setResults(newResults);
 
+        // Otomatis sinkronisasi ke sistem SRS (Spaced Repetition System Anki SM-2)
+        try {
+            recordPracticeAttemptSRS(attempt);
+        } catch (e) {
+            console.error('Failed to record SRS attempt:', e);
+        }
+
         const delay = 1000;
         nextTimeoutRef.current = setTimeout(() => {
             if (currentIndex < questions.length - 1) {
@@ -440,6 +447,13 @@ function PracticeContent() {
 
         const newResults = [...results, attempt];
         setResults(newResults);
+
+        // Otomatis sinkronisasi ke sistem SRS (Spaced Repetition System Anki SM-2)
+        try {
+            recordPracticeAttemptSRS(attempt);
+        } catch (e) {
+            console.error('Failed to record SRS attempt:', e);
+        }
 
         const delay = 1000;
         nextTimeoutRef.current = setTimeout(() => {

@@ -513,7 +513,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                                                         >
                                                             {/* Furigana di atas */}
                                                             <span 
-                                                                className="text-gray-500 dark:text-gray-400 font-bold leading-tight h-5 flex items-center justify-center select-none"
+                                                                className="furigana-text text-gray-500 dark:text-gray-400 font-bold leading-tight h-5 flex items-center justify-center select-none"
                                                                 style={{ fontSize: '0.42em', letterSpacing: 'normal' }}
                                                             >
                                                                 {seg || ''}
