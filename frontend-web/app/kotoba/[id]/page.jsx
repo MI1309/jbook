@@ -4,6 +4,7 @@ import { getVocabDetail } from '@/lib/api';
 import Link from 'next/link';
 import { getKotobaCategory } from '@/components/kotoba/kotobaCategories';
 import KotobaDetailUI from '@/components/kotoba/KotobaDetailUI';
+import { getKotobaHref } from '@/lib/kotoba-route';
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://jbook-five.vercel.app';
 

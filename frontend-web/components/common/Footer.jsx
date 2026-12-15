@@ -130,7 +130,7 @@ export default function Footer() {
             </div>
 
             {/* Copyright Section (Paling Bawah) */}
-            <div className="border-t border-[var(--border-color)] py-4">
+ ini           <div className="border-t border-[var(--border-color)] py-4">
                 <div className="mx-auto max-w-7xl px-4 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:px-6 lg:px-8">
                     <p>
                         &copy; 2025 - {currentYear} JBOOK.

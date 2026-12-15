@@ -50,7 +50,7 @@ const sections = [
         id: 'kontak',
         title: '6. Kontak',
         paragraphs: [
-            'Untuk pertanyaan atau masukan tentang ketentuan penggunaan, silakan hubungi tim JBook melalui kanal kontak resmi yang tersedia di situs.',
+            'Untuk pertanyaan atau masukan tentang ketentuan penggunaan, silakan hubungi tim JBook melalui kanal kontak resmi yang tersedia di situs. Email dukungan: jbooksupport@gmail.com',
         ],
     },
 ];

@@ -43,7 +43,7 @@ export default function KotobaLanding({ total, categories: initialCategories }) 
     const categoryCount = useMemo(() => categories.filter((category) => category.count > 0).length, [categories]);
 
     const submit = (event) => {
-        event.preventDefault();
+        event.preventEvent();
         const firstResult = suggestions[0];
         if (!firstResult) return;
         const category = getKotobaCategoryByType(firstResult.word_type);

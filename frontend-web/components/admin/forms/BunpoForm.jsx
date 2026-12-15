@@ -10,6 +10,7 @@ import { ArrowLeft, Eye, Save, X } from 'lucide-react';
 import DynamicStringList from '@/components/admin/form/DynamicStringList';
 import DynamicObjectList from '@/components/admin/form/DynamicObjectList';
 import BunpoDetailUI from '@/components/bunpo/BunpoDetailUI';
+import ExpressionPicker from '@/components/bunpo/ExpressionPicker';
 
 function objectOrEmpty(value) {
     return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
@@ -363,8 +364,87 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                             </div>
                         </details>
 
+                        <details hidden={activeTab !== 'examples'} open className="rounded-xl border border-[var(--border-color)]">
+                            <summary className="cursor-pointer list-none px-4 py-3.5 text-sm font-semibold text-[var(--foreground)]">3. Contoh Kalimat & Expression</summary>
+                            <div className="space-y-3 border-t border-[var(--border-color)] p-4">
+                                {formData.sentences.map((sentence, index) => (
+                                    <fieldset key={index} className="space-y-3 rounded-lg border border-[var(--border-color)] p-3 sm:p-4">
+                                        <legend className="px-1 text-xs font-semibold text-[var(--foreground)]/60">Contoh kalimat {index + 1}</legend>
+                                        <div className="grid gap-3 md:grid-cols-2">
+                                            <label className="space-y-1.5 text-xs font-medium text-[var(--foreground)]/70">
+                                                <span>Kalimat Jepang</span>
+                                                <input
+                                                    type="text"
+                                                    className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--foreground)]"
+                                                    value={sentence.jp ?? ''}
+                                                    onChange={(event) => setFormData((current) => ({
+                                                        ...current,
+                                                        sentences: current.sentences.map((item, itemIndex) => itemIndex === index ? { ...item, jp: event.target.value } : item),
+                                                    }))}
+                                                />
+                                            </label>
+                                            <label className="space-y-1.5 text-xs font-medium text-[var(--foreground)]/70">
+                                                <span>Cara Baca</span>
+                                                <input
+                                                    type="text"
+                                                    className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--foreground)]"
+                                                    value={sentence.reading ?? ''}
+                                                    onChange={(event) => setFormData((current) => ({
+                                                        ...current,
+                                                        sentences: current.sentences.map((item, itemIndex) => itemIndex === index ? { ...item, reading: event.target.value } : item),
+                                                    }))}
+                                                />
+                                            </label>
+                                            <label className="space-y-1.5 text-xs font-medium text-[var(--foreground)]/70 md:col-span-2">
+                                                <span>Terjemahan Indonesia</span>
+                                                <textarea
+                                                    rows={2}
+                                                    className="w-full resize-y rounded-lg border border-[var(--border-color)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--foreground)]"
+                                                    value={sentence.id ?? ''}
+                                                    onChange={(event) => setFormData((current) => ({
+                                                        ...current,
+                                                        sentences: current.sentences.map((item, itemIndex) => itemIndex === index ? { ...item, id: event.target.value } : item),
+                                                    }))}
+                                                />
+                                            </label>
+                                        </div>
+                                        <ExpressionPicker
+                                            selected={sentence.expressions || []}
+                                            onChange={(expressions) => setFormData((current) => ({
+                                                ...current,
+                                                sentences: current.sentences.map((item, itemIndex) => itemIndex === index ? { ...item, expressions } : item),
+                                            }))}
+                                        />
+                                        <div className="flex justify-end">
+                                            <button
+                                                type="button"
+                                                aria-label={`Hapus contoh kalimat ${index + 1}`}
+                                                onClick={() => setFormData((current) => ({
+                                                    ...current,
+                                                    sentences: current.sentences.filter((_, itemIndex) => itemIndex !== index),
+                                                }))}
+                                                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium text-[var(--brand-red)] hover:bg-[var(--brand-red)]/10"
+                                            >
+                                                <X size={14} /> Hapus
+                                            </button>
+                                        </div>
+                                    </fieldset>
+                                ))}
+                                <button
+                                    type="button"
+                                    onClick={() => setFormData((current) => ({
+                                        ...current,
+                                        sentences: [...current.sentences, { jp: '', reading: '', id: '', level: '', expressions: [] }],
+                                    }))}
+                                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--background)]"
+                                >
+                                    + Tambah Contoh Kalimat
+                                </button>
+                            </div>
+                        </details>
+
                         <details hidden={activeTab !== 'examples'} className="rounded-xl border border-[var(--border-color)]">
-                            <summary className="cursor-pointer list-none px-4 py-3.5 text-sm font-semibold text-[var(--foreground)]">3. Contoh Kalimat</summary>
+                            <summary className="cursor-pointer list-none px-4 py-3.5 text-sm font-semibold text-[var(--foreground)]">Contoh Tambahan (Materi Terstruktur)</summary>
                             <div className="border-t border-[var(--border-color)] p-4">
                                 <DynamicObjectList label="Contoh" addLabel="Tambah Contoh" fields={[field('jp', 'Kalimat Jepang'), field('reading', 'Cara Baca'), field('id', 'Terjemahan Indonesia', 'textarea'), field('level', 'Level')]} value={formData.sections.examples} onChange={(examples) => setFormData((current) => ({ ...current, sections: { ...current.sections, examples } }))} />
                             </div>

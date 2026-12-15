@@ -19,6 +19,7 @@ backend/django_cache/
 # Node Root
 node_modules/
 .vercel
+graphify-out/
 
 # Environment variables — NEVER commit real secrets
 # (Keep .env.example files as templates)

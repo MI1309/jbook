@@ -50,41 +50,41 @@ export const CluePanel = () => {
     const activeWord = gameState.grid?.words.find(word => word.id === activeWordId);
 
     return (
-      <div className="w-full p-4 sm:p-6 bg-[var(--card-bg)] rounded-[1.5rem] shadow-sm border border-[var(--border-color)] mt-4 lg:mt-0">
-        <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3 mb-4">
+      <div className="mt-4 w-full rounded-[1.5rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50/70 to-sky-100/60 p-4 shadow-lg shadow-blue-950/5 sm:p-6 lg:mt-0 dark:border-blue-800/70 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/50">
+        <div className="mb-4 flex items-center justify-between border-b border-blue-200/80 pb-3 dark:border-blue-800/60">
           <div>
-            <h3 className="text-lg font-bold text-accent-blue">Pilihan Jawaban</h3>
-            <p className="text-xs text-gray-500 font-medium">Pilih satu kanji untuk mengisi kotak aktif</p>
+            <h3 className="text-lg font-black text-blue-800 dark:text-sky-300">Pilihan Jawaban</h3>
+            <p className="mt-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Pilih satu kanji untuk mengisi kotak aktif</p>
           </div>
           {activeWordId && (
-            <span className="text-[11px] font-bold text-accent-blue bg-accent-blue/10 px-2.5 py-1 rounded-full uppercase tracking-wider">
+            <span className="rounded-full border border-blue-200 bg-blue-600 px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-white shadow-sm dark:border-sky-700 dark:bg-sky-500">
               {gameState.selectedDirection === 'across' ? 'Mendatar' : 'Menurun'}
             </span>
           )}
         </div>
 
         {activeWord && (
-          <div className="hidden lg:block mb-4 p-3 rounded-xl bg-accent-blue/10 border border-accent-blue/20">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="font-bold text-accent-blue text-[10px] uppercase tracking-wider">
+          <div className="mb-4 hidden rounded-xl border border-blue-200 bg-blue-600/[0.08] p-3 lg:block dark:border-blue-800/70 dark:bg-blue-500/10">
+            <div className="mb-1 flex items-center gap-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 dark:text-sky-300">
                 {gameState.selectedDirection === 'across' ? 'Mendatar' : 'Menurun'}
               </span>
-              <span className="text-[10px] text-gray-500 font-medium">({activeWord.text.length} kotak)</span>
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">({activeWord.text.length} kotak)</span>
             </div>
-            <div className="font-bold text-foreground text-sm leading-snug">
+            <div className="text-sm font-bold leading-snug text-slate-900 dark:text-slate-100">
               {activeWord.clue}
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 sm:gap-3 lg:grid-cols-4">
           {kanjiChoices.map(char => (
             <button
               key={char}
               type="button"
               onClick={() => inputChar(char)}
               disabled={gameState.isCompleted || isSelectedCellCorrect}
-              className="h-14 sm:h-16 rounded-2xl border-2 border-[var(--border-color)] bg-[var(--background)] text-2xl font-japanese font-bold text-foreground hover:border-accent-blue hover:text-accent-blue hover:bg-accent-blue/5 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm flex items-center justify-center"
+              className="flex h-14 items-center justify-center rounded-xl border-2 border-blue-200 bg-white text-2xl font-japanese font-black text-blue-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-600 hover:text-white hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-16 dark:border-blue-800/80 dark:bg-slate-900 dark:text-sky-100 dark:hover:border-sky-400 dark:hover:bg-sky-500 dark:hover:text-white"
               aria-label={`Pilih kanji ${char}`}
             >
               {char}
