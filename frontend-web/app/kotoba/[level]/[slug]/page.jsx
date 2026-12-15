@@ -1,9 +1,36 @@
 import { Suspense } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import KotobaDetailUI from '@/components/kotoba/KotobaDetailUI';
-import { findKotoba, getKotobaHref } from '@/lib/kotoba-route';
+import { findKotoba, getKotobaHref, getKotobaSlug } from '@/lib/kotoba-route';
+import { getKotobaCategory } from '@/components/kotoba/kotobaCategories';
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://jbook-five.vercel.app';
+
+function resolveReturnContext(value) {
+    if (typeof value !== 'string' || value.length > 500) return null;
+
+    try {
+        const url = new URL(value, BASE_URL);
+        if (url.origin !== new URL(BASE_URL).origin) return null;
+
+        const match = url.pathname.match(/^\/kotoba\/type\/([a-z-]+)$/);
+        const category = match ? getKotobaCategory(match[1]) : null;
+        if (!category) return null;
+
+        const query = new URLSearchParams();
+        const level = url.searchParams.get('level');
+        const page = Number.parseInt(url.searchParams.get('page'), 10);
+        const search = url.searchParams.get('search')?.trim().slice(0, 100);
+        if (level && /^[1-5]$/.test(level)) query.set('level', level);
+        if (search) query.set('search', search);
+        if (page > 1 && page < 10000) query.set('page', String(page));
+
+        const href = `/kotoba/type/${category.slug}${query.size ? `?${query}` : ''}`;
+        return { href, label: `${category.name}${level ? ` · N${level}` : ''}` };
+    } catch {
+        return null;
+    }
+}
 
 export async function generateMetadata({ params }) {
     const { level, slug } = await params;
@@ -25,8 +52,8 @@ export async function generateMetadata({ params }) {
     };
 }
 
-export default async function KotobaSlugDetailPage({ params }) {
-    const { level, slug } = await params;
+export default async function KotobaSlugDetailPage({ params, searchParams }) {
+    const [{ level, slug }, resolvedSearchParams] = await Promise.all([params, searchParams]);
     const levelNumber = /^n([1-5])$/i.test(level) ? Number(level.slice(1)) : null;
     if (!levelNumber) notFound();
 
@@ -35,6 +62,8 @@ export default async function KotobaSlugDetailPage({ params }) {
 
     const canonicalHref = getKotobaHref(vocab);
     if (Number(vocab.jlpt_level) !== levelNumber) notFound();
+    if (decodeURIComponent(slug) !== getKotobaSlug(vocab)) permanentRedirect(canonicalHref);
+    const returnContext = resolveReturnContext(resolvedSearchParams?.from);
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -52,7 +81,11 @@ export default async function KotobaSlugDetailPage({ params }) {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <Suspense fallback={<div className="flex min-h-screen items-center justify-center font-bold text-gray-400">🏮 Memuat...</div>}>
-                <KotobaDetailUI vocab={vocab} />
+                <KotobaDetailUI
+                    vocab={vocab}
+                    backHref={returnContext?.href}
+                    backLabel={returnContext?.label}
+                />
             </Suspense>
         </>
     );

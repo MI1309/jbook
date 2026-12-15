@@ -41,7 +41,7 @@ const WORD_TYPES = [
 // Kalau word_type kosong / noun / i_adj / na_adj / dll -> section tidak pernah dihitung ataupun dirender.
 const VERB_WORD_TYPES = new Set(['godan', 'ichidan', 'suru', 'intransitive', 'transitive']);
 
-export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
+export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref, backLabel }) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const { theme, mounted } = useTheme();
@@ -59,7 +59,9 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
             onClose();
             return;
         }
-        if (typeof window !== 'undefined' && window.history.length > 1) {
+        if (backHref) {
+            router.push(backHref);
+        } else if (typeof window !== 'undefined' && window.history.length > 1) {
             router.back();
         } else {
             const query = searchParams?.toString();
@@ -403,28 +405,36 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
         }
     };
 
-    const textColor = !mounted ? 'text-black' : (theme === 'dark' ? 'text-white' : 'text-black');
-    const subTextColor = !mounted ? 'text-gray-400' : (theme === 'dark' ? 'text-gray-500' : 'text-gray-400');
-    const cardBg = !mounted ? 'bg-white' : (theme === 'dark' ? 'bg-[#0a0a0a]' : 'bg-white');
-    const sectionBg = !mounted ? 'bg-blue-50' : (theme === 'dark' ? 'bg-blue-950/10' : 'bg-blue-50');
-    const borderStyle = !mounted ? 'border-gray-100' : (theme === 'dark' ? 'border-blue-950/20' : 'border-gray-100');
+    const textColor = 'text-[var(--foreground)]';
+    const subTextColor = !mounted ? 'text-slate-600' : (theme === 'dark' ? 'text-slate-300' : 'text-slate-600');
+    const cardBg = 'bg-[var(--card-bg)]';
+    const sectionBg = !mounted ? 'bg-blue-50' : (theme === 'dark' ? 'bg-blue-950/30' : 'bg-blue-50');
+    const borderStyle = 'border-[var(--border-color)]';
+    const wordTypeLabel = WORD_TYPES.find(({ value }) => value === vocab.word_type)?.label || 'Kosakata';
 
     return (
         <div className={`${cardBg} min-h-screen transition-colors duration-300`}>
             {/* Premium Header / Hero Section (matches KanjiDetailUI layout) */}
-            <div className={`bg-gradient-to-b ${theme === 'dark' ? 'from-black to-[#0a0a0a]' : 'from-gray-50 to-white'} pt-12 pb-16 border-b ${borderStyle}`}>
-                <div className="container mx-auto px-6 max-w-5xl">
+            <div className={`border-b ${borderStyle} bg-gradient-to-b ${theme === 'dark' ? 'from-slate-950 via-slate-950/80 to-[var(--background)]' : 'from-blue-50 via-white to-[var(--background)]'} py-8 sm:py-12`}>
+                <div className="container mx-auto max-w-6xl px-4 sm:px-6">
+                    <nav aria-label="Breadcrumb" className={`mb-4 flex flex-wrap items-center gap-y-1 text-xs sm:text-sm ${subTextColor}`}>
+                        <Link href="/" className="font-semibold hover:text-blue-600 hover:underline">Beranda</Link>
+                        <span aria-hidden="true" className="px-2">/</span>
+                        <Link href={backHref || `/kotoba?level=${vocab.jlpt_level}`} className="font-semibold hover:text-blue-600 hover:underline">{backLabel || `Kotoba N${vocab.jlpt_level}`}</Link>
+                        <span aria-hidden="true" className="px-2">/</span>
+                        <span aria-current="page" className={`max-w-full break-words font-bold ${textColor}`}>{vocab.word}</span>
+                    </nav>
                     <button
                         type="button"
                         onClick={handleBack}
-                        className={`inline-flex items-center gap-2 text-sm font-black transition-all mb-10 group active:scale-95 ${subTextColor} hover:text-blue-600 cursor-pointer`}
+                        className={`mb-7 inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-bold transition-colors group active:scale-95 ${subTextColor} hover:bg-blue-600/10 hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer`}
                     >
                         <span className="group-hover:-translate-x-1 transition-transform">←</span> Kembali ke Daftar
                     </button>
 
-                    <div className="flex flex-col md:flex-row items-center md:items-start gap-10 lg:gap-16">
+                    <div className="flex min-w-0 flex-col items-center gap-8 md:flex-row md:items-start lg:gap-12">
                         {/* Left: Main Kotoba Hero Card */}
-                        <div className="relative group flex flex-col items-center gap-4 w-full max-w-[340px] md:w-[320px] lg:w-[360px]">
+                        <div className="relative group flex w-full max-w-[340px] flex-col items-center gap-4 md:w-[300px] md:shrink-0 lg:w-[340px]">
                             {/* Admin Edit & Delete Buttons */}
                             {isAdmin && (
                                 <div className="absolute -top-4 right-0 sm:-right-4 md:top-0 md:right-auto md:-left-20 z-30 flex gap-2">
@@ -454,7 +464,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                             <div className="absolute inset-x-0 bottom-0 top-12 bg-blue-600 rounded-[3rem] blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
                             
                             {/* Word Card */}
-                            <div className={`relative ${cardBg} border-4 ${borderStyle} rounded-[3rem] shadow-2xl p-8 w-full min-h-[260px] lg:min-h-[300px] flex flex-col items-center justify-center select-none overflow-hidden transition-all duration-300 ${textColor}`}>
+                            <div className={`relative ${cardBg} border ${borderStyle} rounded-3xl p-7 sm:p-8 w-full min-h-[250px] lg:min-h-[280px] flex flex-col items-center justify-center select-none overflow-hidden shadow-xl shadow-blue-950/10 transition-all duration-300 ${textColor}`}>
                                 {/* Watermark */}
                                 <div className="absolute top-2 right-4 opacity-5 text-8xl font-serif select-none pointer-events-none text-blue-900 leading-none">
                                     言
@@ -495,7 +505,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                                     </div>
                                 ) : (
                                     <div className="z-10 text-center w-full px-2 py-4">
-                                        <div className="flex flex-wrap items-end justify-center font-japanese font-black text-3xl sm:text-4xl lg:text-5xl" style={{ lineHeight: '1.2' }}>
+                                        <div className="flex max-w-full flex-wrap items-end justify-center break-words font-japanese font-black text-4xl sm:text-5xl lg:text-6xl" style={{ lineHeight: '1.2' }}>
                                             {characters.map((char, index) => {
                                                 const isK = hasKanji(char);
                                                 const seg = furiganaMap[index] || '';
@@ -540,7 +550,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                                                             ) : (
                                                                 <span 
                                                                     style={{ minWidth: strokeCharSize * 0.75, minHeight: strokeCharSize }}
-                                                                    className="inline-flex items-center justify-center text-blue-600 dark:text-blue-400 group-hover/char:text-blue-700 dark:group-hover/char:text-white transition-colors group-hover/char:scale-105 group-hover/char:underline underline-offset-8"
+                                                                    className="inline-flex items-center justify-center rounded-lg px-1 text-blue-700 transition-all group-hover/char:scale-105 group-hover/char:bg-blue-100 group-hover/char:text-blue-800 group-hover/char:underline group-hover/char:underline-offset-4 group-focus-within/char:bg-blue-100 group-focus-within/char:text-blue-800 dark:text-sky-300 dark:group-hover/char:bg-blue-950/70 dark:group-hover/char:text-sky-200 dark:group-focus-within/char:bg-blue-950/70 dark:group-focus-within/char:text-sky-200"
                                                                 >
                                                                     {char}
                                                                 </span>
@@ -600,8 +610,8 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                         </div>
 
                         {/* Right: Title & Core Info */}
-                        <div className="flex-1 text-center md:text-left py-2 w-full">
-                            <div className="flex items-center gap-2.5 mb-6 justify-center md:justify-start flex-wrap">
+                        <div className="w-full min-w-0 flex-1 py-2 text-center md:text-left">
+                            <div className="mb-5 flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
                                 <span className="bg-blue-600 text-white text-xs font-black px-4 py-1.5 rounded-full shadow-lg shadow-blue-500/10">
                                     {isEditing ? (
                                         <select
@@ -615,7 +625,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                                 </span>
                                 {vocab.word_type && (
                                     <span className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider">
-                                        {vocab.word_type.replace(/_/g, ' ')}
+                                        {wordTypeLabel}
                                     </span>
                                 )}
                             </div>
@@ -644,8 +654,9 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                                 </div>
                             ) : (
                                 <>
-                                    <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-3 tracking-tight leading-tight transition-colors ${textColor}`}>
-                                        {vocab.meaning || 'Tidak ada arti'}
+                                    <p className="mb-2 text-xs font-black uppercase tracking-wider text-blue-700 dark:text-sky-300">Arti / Makna</p>
+                                    <h1 className={`mb-4 max-w-3xl break-words text-2xl font-black leading-tight transition-colors sm:text-3xl lg:text-4xl ${textColor}`}>
+                                        {vocab.meaning || 'Arti belum tersedia'}
                                     </h1>
                                     
                                     {vocab.reading && (
@@ -654,8 +665,8 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose }) {
                                         </p>
                                     )}
 
-                                    <p className={`${subTextColor} text-sm sm:text-base font-bold max-w-lg transition-colors`}>
-                                        Kosakata penting untuk level N{vocab.jlpt_level}. Pelajari kanji penyusun dan perubahan bentuknya di bawah.
+                                    <p className={`${subTextColor} max-w-2xl text-sm font-medium leading-relaxed transition-colors sm:text-base`}>
+                                        {wordTypeLabel} level JLPT N{vocab.jlpt_level}. Pelajari bacaan, penggunaan, dan contoh kalimatnya di bawah.
                                     </p>
                                 </>
                             )}

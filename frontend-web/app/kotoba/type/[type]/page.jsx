@@ -60,6 +60,13 @@ export default async function KotobaTypePage({ params, searchParams }) {
         query.set('page', String(Math.min(totalPages, Math.max(1, targetPage))));
         return `/kotoba/type/${category.slug}?${query}`;
     };
+    const returnHref = (() => {
+        const query = new URLSearchParams();
+        if (search) query.set('search', search);
+        if (level) query.set('level', level);
+        if (requestedPage > 1) query.set('page', String(requestedPage));
+        return `/kotoba/type/${category.slug}${query.size ? `?${query}` : ''}`;
+    })();
     const levelHref = (targetLevel) => {
         const query = new URLSearchParams();
         if (search) query.set('search', search);
@@ -74,6 +81,7 @@ export default async function KotobaTypePage({ params, searchParams }) {
                     <Link href="/kotoba" className="min-h-11 inline-flex items-center font-semibold hover:text-accent-blue hover:underline">Kotoba</Link>
                     <span aria-hidden="true" className="px-2">/</span>
                     <span aria-current="page" className="font-bold text-foreground">{category.name}</span>
+                    {level && <><span aria-hidden="true" className="px-2">/</span><span aria-current="page" className="font-bold text-foreground">N{level}</span></>}
                 </nav>
                 <KotobaCategoryHeader category={category} count={categoryTotal} initialSearch={search} initialLevel={level} initialSuggestions={items.slice(0, 8)} />
 
@@ -99,7 +107,7 @@ export default async function KotobaTypePage({ params, searchParams }) {
                 ) : items.length ? (
                     <>
                         <div className="grid min-w-0 grid-cols-1 gap-3 py-6 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
-                            {items.map((word) => <KotobaWordCard key={word.id} word={word} />)}
+                            {items.map((word) => <KotobaWordCard key={word.id} word={word} returnHref={returnHref} />)}
                         </div>
                         <div className="flex flex-col items-center gap-3 border-t border-[var(--border-color)] py-5 sm:flex-row sm:justify-between">
                             <p className="text-sm text-gray-600 dark:text-gray-300">Menampilkan {(requestedPage - 1) * 48 + 1}–{Math.min(requestedPage * 48, Number(data.total) || 0)} dari {Number(data.total || 0).toLocaleString('id-ID')} kata</p>

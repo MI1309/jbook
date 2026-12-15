@@ -110,8 +110,10 @@ File pendukung Home:
 | `/kana` | [frontend-web/app/kana/page.jsx](../../frontend-web/app/kana/page.jsx) | Referensi hiragana/katakana. |
 | `/kanji` | [frontend-web/app/kanji/page.jsx](../../frontend-web/app/kanji/page.jsx) | Daftar, filter, dan kartu Kanji. |
 | `/kanji/[level]/[slug]` | [frontend-web/app/kanji/[level]/[slug]/page.jsx](../../frontend-web/app/kanji/%5Blevel%5D/%5Bslug%5D/page.jsx) | Detail Kanji berdasarkan level dan slug. |
-| `/kotoba` | [frontend-web/app/kotoba/page.jsx](../../frontend-web/app/kotoba/page.jsx) | Daftar dan filter kosakata. |
-| `/kotoba/[id]` | [frontend-web/app/kotoba/[id]/page.jsx](../../frontend-web/app/kotoba/%5Bid%5D/page.jsx) | Detail kosakata dan relasi Kanji. |
+| `/kotoba` | [frontend-web/app/kotoba/page.jsx](../../frontend-web/app/kotoba/page.jsx) | Landing, pencarian, dan kategori kosakata. |
+| `/kotoba/type/[type]` | [frontend-web/app/kotoba/type/[type]/page.jsx](../../frontend-web/app/kotoba/type/%5Btype%5D/page.jsx) | Daftar kosakata per tipe kata, filter level/pencarian/paginasi, dan konteks kembali. |
+| `/kotoba/[level]` | [frontend-web/app/kotoba/[level]/page.jsx](../../frontend-web/app/kotoba/%5Blevel%5D/page.jsx) | Redirect legacy kategori maupun ID kosakata ke route canonical. |
+| `/kotoba/[level]/[slug]` | [frontend-web/app/kotoba/[level]/[slug]/page.jsx](../../frontend-web/app/kotoba/%5Blevel%5D/%5Bslug%5D/page.jsx) | Detail kosakata dan relasi Kanji dengan URL canonical berdasarkan level dan reading slug. |
 | `/bunpo` | [frontend-web/app/bunpo/page.jsx](../../frontend-web/app/bunpo/page.jsx) | Daftar tata bahasa. |
 | `/bunpo/[id]` | `frontend-web/app/bunpo/[id]/page.jsx` <!-- TODO: verifikasi path --> | Rute legacy yang disebut di dokumen sumber; file implementasi tidak ditemukan pada audit. |
 | `/bunpo/[level]/[slug]` | [frontend-web/app/bunpo/[level]/[slug]/page.jsx](../../frontend-web/app/bunpo/%5Blevel%5D/%5Bslug%5D/page.jsx) | Detail grammar berdasarkan level dan slug, termasuk konten editorial pilot. |
@@ -135,6 +137,12 @@ File pendukung Home:
 | `/dashboard/kakitori` | [frontend-web/app/dashboard/kakitori/page.jsx](../../frontend-web/app/dashboard/kakitori/page.jsx) | Analisis dikte. |
 | `/dashboard/levels` | [frontend-web/app/dashboard/levels/page.jsx](../../frontend-web/app/dashboard/levels/page.jsx) | Analisis akurasi level. |
 | `/dashboard/mistakes` | [frontend-web/app/dashboard/mistakes/page.jsx](../../frontend-web/app/dashboard/mistakes/page.jsx) | Daftar kesalahan. |
+
+### Detail Kotoba
+
+Route [frontend-web/app/kotoba/[level]/[slug]/page.jsx](../../frontend-web/app/kotoba/%5Blevel%5D/%5Bslug%5D/page.jsx) menerima level JLPT dan reading slug, lalu mencari materi melalui [frontend-web/lib/kotoba-route.js](../../frontend-web/lib/kotoba-route.js). Helper route mendukung lookup ID legacy, pencarian API, validasi slug, serta pembentukan URL canonical. Jika slug lama atau parameter level tidak cocok, halaman mengarahkan ke URL canonical atau menampilkan 404.
+
+Halaman detail mempertahankan konteks kembali ke `/kotoba/type/[type]` hanya jika `from` berasal dari origin aplikasi dan path kategori valid. UI detail tetap dirender oleh [frontend-web/components/kotoba/KotobaDetailUI.jsx](../../frontend-web/components/kotoba/KotobaDetailUI.jsx), termasuk relasi Kanji, konjugasi, edit staff, dan text-to-speech.
 
 ### Detail Bunpo
 

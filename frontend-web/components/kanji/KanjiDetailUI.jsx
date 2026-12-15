@@ -446,8 +446,8 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
                             </div>
 
                             {kanji?.examples && kanji.examples.length > 0 ? (
-                                <div className="space-y-3">
-                                    {kanji.examples.slice(0, 3).map((ex, i) => (
+                                <div className="max-h-96 space-y-3 overflow-y-auto overscroll-contain pr-2">
+                                    {kanji.examples.map((ex, i) => (
                                         <div
                                             key={i}
                                             onClick={() => handleExampleClick(ex.word)}
@@ -473,14 +473,6 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
                                         </div>
                                     ))}
 
-                                    {kanji.examples.length > 3 && (
-                                        <div
-                                            className="flex items-center justify-center py-1 text-xl font-black tracking-[0.35em] text-gray-400"
-                                            aria-label="Ada contoh kosakata lainnya"
-                                        >
-                                            ...
-                                        </div>
-                                    )}
                                 </div>
                             ) : (
                                 <div className="rounded-2xl border-2 border-dashed border-[var(--border-color)] p-8 text-center">

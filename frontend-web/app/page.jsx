@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { getKanjiHref } from '@/lib/kanji-route';
+import { getKotobaHref } from '@/lib/kotoba-route';
 import { getBunpoSlug } from '@/data/bunpoSlugs';
 import AboutSections, { learners } from '@/components/home/hero';
 import { useDebounce } from 'use-debounce';
@@ -464,7 +465,7 @@ export default function Home() {
                                         {searchResults.vocab.length > 0 && (
                                             <ResultGroup title="語彙 Kotoba" titleClass="text-accent-green">
                                                 {searchResults.vocab.map((item) => (
-                                                    <Link key={item.id} href={`/kotoba/${item.id}`} role="option" className={resultRow}>
+                                                    <Link key={item.id} href={getKotobaHref(item)} role="option" className={resultRow}>
                                                         <div className="flex min-w-0 items-center gap-3">
                                                             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-green/10 font-japanese text-base font-bold text-accent-green">語</span>
                                                             <div className="min-w-0">

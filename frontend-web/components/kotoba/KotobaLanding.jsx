@@ -8,6 +8,7 @@ import { ArrowRight, Search, X } from 'lucide-react';
 import { getKotobaCategoryByType } from '@/components/kotoba/kotobaCategories';
 import KotobaCategoryCard from '@/components/kotoba/KotobaCategoryCard';
 import WordTypeBadge from '@/components/kotoba/WordTypeBadge';
+import { getKotobaHref } from '@/lib/kotoba-route';
 import { searchKotoba } from '@/app/kotoba/actions';
 
 const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue';
@@ -48,7 +49,7 @@ export default function KotobaLanding({ total, categories: initialCategories }) 
         if (!firstResult) return;
         const category = getKotobaCategoryByType(firstResult.word_type);
         if (!category) {
-            router.push(`/kotoba/${firstResult.id}`);
+            router.push(getKotobaHref(firstResult));
         } else {
             router.push(`/kotoba/type/${category.slug}?search=${encodeURIComponent(query.trim())}`);
         }
@@ -90,7 +91,7 @@ export default function KotobaLanding({ total, categories: initialCategories }) 
                         {showSuggestions && debouncedQuery.trim().length >= 2 && (
                             <div id="kotoba-suggestions" role="listbox" aria-label="Saran kosakata" className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 max-h-[min(70vh,28rem)] overflow-x-hidden overflow-y-auto rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] p-2 text-left shadow-2xl">
                                 {suggestions.length ? suggestions.map((word) => (
-                                    <Link key={word.id} href={`/kotoba/${word.id}`} role="option" onClick={() => setShowSuggestions(false)} className={`flex min-h-11 min-w-0 items-start justify-between gap-3 rounded-lg px-3 py-2.5 transition hover:bg-accent-blue/5 focus:bg-accent-blue/5 ${focusRing}`}>
+                                    <Link key={word.id} href={getKotobaHref(word)} role="option" onClick={() => setShowSuggestions(false)} className={`flex min-h-11 min-w-0 items-start justify-between gap-3 rounded-lg px-3 py-2.5 transition hover:bg-accent-blue/5 focus:bg-accent-blue/5 ${focusRing}`}>
                                         <span className="min-w-0"><span className="block break-words font-japanese text-sm font-bold">{word.word} <span className="furigana-text font-sans font-normal text-gray-500">({word.reading})</span></span><span className="mt-0.5 block line-clamp-2 break-words text-xs text-gray-600 dark:text-gray-400">{word.meaning}</span></span>
                                         <span className="flex shrink-0 flex-col items-end gap-1"><WordTypeBadge type={word.word_type} className="text-[10px]" /><span className="rounded border border-[var(--border-color)] px-2 py-0.5 text-[10px] font-bold">N{word.jlpt_level}</span></span>
                                     </Link>
