@@ -29,6 +29,24 @@ class VocabularyReviewSchema(Schema):
     correct: bool
 
 
+class BookmarkCreateSchema(Schema):
+    type: Literal["kanji", "kotoba", "bunpo"]
+    content_id: UUID
+
+
+class BookmarkStatusSchema(Schema):
+    is_bookmarked: bool
+
+
+class BookmarkItemSchema(Schema):
+    type: Literal["kanji", "kotoba", "bunpo"]
+    content_id: UUID
+    title: str
+    meaning: str
+    jlpt_level: int
+    created_at: datetime
+
+
 class UserVocabularySchema(Schema):
     id: int
     vocabulary: VocabularySchema

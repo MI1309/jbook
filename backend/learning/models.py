@@ -70,6 +70,31 @@ class UserVocabulary(models.Model):
         return f"{self.user_id}: {self.vocabulary_id} ({self.status})"
 
 
+class UserBookmark(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="bookmarks",
+    )
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
+    object_id = models.UUIDField()
+    content_object = GenericForeignKey("content_type", "object_id")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "content_type", "object_id"],
+                name="unique_user_content_bookmark",
+            ),
+        ]
+        indexes = [models.Index(fields=["content_type", "object_id"])]
+
+    def __str__(self):
+        return f"{self.user_id}: {self.content_type_id}/{self.object_id}"
+
+
 class LearningPathStage(models.Model):
     class Availability(models.TextChoices):
         AVAILABLE = "available", "Available"

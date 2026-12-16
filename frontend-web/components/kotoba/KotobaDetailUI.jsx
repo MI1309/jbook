@@ -15,6 +15,7 @@ import { appToast as toast } from '@/components/common/AppMessage';
 import Cookies from 'js-cookie';
 import { conjugateVerbComplete } from '@/utils/conjugation';
 import KanjiStrokeViewer from '@/components/kanji/KanjiStrokeViewer';
+import BookmarkButton from '@/components/common/BookmarkButton';
 
 const WORD_TYPES = [
     { value: '', label: '-- Tanpa Tipe --' },
@@ -612,6 +613,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
                         {/* Right: Title & Core Info */}
                         <div className="w-full min-w-0 flex-1 py-2 text-center md:text-left">
                             <div className="mb-5 flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
+                                <BookmarkButton type="kotoba" contentId={vocab?.id} />
                                 <span className="bg-blue-600 text-white text-xs font-black px-4 py-1.5 rounded-full shadow-lg shadow-blue-500/10">
                                     {isEditing ? (
                                         <select

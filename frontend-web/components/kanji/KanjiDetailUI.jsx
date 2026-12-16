@@ -13,6 +13,7 @@ import { Edit2, Check, X, Trash, ArrowLeft, BookOpen, Layers, Sparkles } from 'l
 import Cookies from 'js-cookie';
 import { appToast as toast } from '@/components/common/AppMessage';
 import { getRadicalInfo } from '@/lib/radicals';
+import BookmarkButton from '@/components/common/BookmarkButton';
 
 export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backHref, backLabel }) {
     const router = useRouter();
@@ -290,6 +291,7 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
                         <div className="flex-1 text-center lg:text-left min-w-0 w-full">
                             {/* Badges row */}
                             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
+                                <BookmarkButton type="kanji" contentId={kanji?.id} />
                                 <span className="rounded-full bg-accent-blue/15 border border-accent-blue/30 px-3.5 py-1 text-xs font-bold text-accent-blue">
                                     {isEditing ? (
                                         <select

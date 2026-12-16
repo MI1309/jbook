@@ -40,6 +40,7 @@ export default function DashboardLayout({ children }) {
         { name: 'Ringkasan', path: '/dashboard' },
         { name: 'Analisis Dikte', path: '/dashboard/kakitori' },
         { name: 'Daftar Kesalahan', path: '/dashboard/mistakes' },
+        { name: 'Bookmark', path: '/dashboard/bookmarks' },
         { name: 'Riwayat', path: '/dashboard/history' },
         { name: 'Manajemen Data', path: '/dashboard/data' },
     ];

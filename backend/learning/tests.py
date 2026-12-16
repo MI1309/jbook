@@ -2,13 +2,14 @@ import json
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
+from django.contrib.contenttypes.models import ContentType
 from django.test import TestCase, override_settings
 from django.utils import timezone
 from ninja_jwt.tokens import RefreshToken
 
-from content.models import CurriculumLevel, CurriculumUnit, FeatureSetting, Grammar, Particle, ReferenceBook, Vocab
+from content.models import CurriculumLevel, CurriculumUnit, FeatureSetting, Grammar, Kanji, Particle, ReferenceBook, Vocab
 from users.models import TTSPointSession
-from .models import LearningPathStage, QuizAttempt, StudyLog, StudySession, UserStageProgress, UserVocabulary
+from .models import LearningPathStage, QuizAttempt, StudyLog, StudySession, UserBookmark, UserStageProgress, UserVocabulary
 
 # Create your tests here.
 
@@ -106,6 +107,53 @@ class VocabularySrsApiTests(TestCase):
 		self.assertEqual(response.status_code, 200)
 		self.assertEqual([item["word"] for item in response.json()], ["食べる"])
 
+	def test_bookmarks_save_all_content_types_and_are_user_scoped(self):
+		kanji = Kanji.objects.create(character="日", meaning="hari", strokes=4, jlpt_level=5)
+		grammar = Grammar.objects.create(title="～から", structure="から", explanation="Karena", jlpt_level=5)
+		UserBookmark.objects.create(
+			user=self.other_user,
+			content_type=ContentType.objects.get_for_model(Vocab),
+			object_id=self.vocabulary.id,
+		)
+
+		for content_type, content_id in (
+			("kanji", kanji.id),
+			("kotoba", self.vocabulary.id),
+			("bunpo", grammar.id),
+		):
+			response = self.client.post(
+				"/api/learning/bookmarks",
+				data=json.dumps({"type": content_type, "content_id": str(content_id)}),
+				content_type="application/json",
+				secure=True,
+				**self.auth_headers,
+			)
+			self.assertEqual(response.status_code, 200)
+			self.assertTrue(response.json()["is_bookmarked"])
+
+		list_response = self.client.get("/api/learning/bookmarks", secure=True, **self.auth_headers)
+		self.assertEqual(list_response.status_code, 200)
+		self.assertEqual({item["type"] for item in list_response.json()}, {"kanji", "kotoba", "bunpo"})
+		self.assertEqual(len(list_response.json()), 3)
+
+		filtered = self.client.get(
+			f"/api/learning/bookmarks?type=kanji&content_id={kanji.id}",
+			secure=True,
+			**self.auth_headers,
+		)
+		self.assertEqual(len(filtered.json()), 1)
+		self.assertEqual(filtered.json()[0]["title"], "日")
+
+		delete_response = self.client.delete(
+			f"/api/learning/bookmarks/bunpo/{grammar.id}",
+			secure=True,
+			**self.auth_headers,
+		)
+		self.assertEqual(delete_response.status_code, 200)
+		self.assertFalse(delete_response.json()["is_bookmarked"])
+		self.assertEqual(UserBookmark.objects.filter(user=self.user).count(), 2)
+		self.assertEqual(UserBookmark.objects.filter(user=self.other_user).count(), 1)
+
 	def test_user_can_add_review_and_view_own_vocabulary(self):
 		add_response = self.client.post(
 			"/api/learning/my-vocabulary",
@@ -173,9 +221,11 @@ class VocabularySrsApiTests(TestCase):
 
 	def test_collection_and_dashboard_require_authentication(self):
 		collection_response = self.client.get("/api/learning/my-vocabulary", secure=True)
+		bookmark_response = self.client.get("/api/learning/bookmarks", secure=True)
 		stats_response = self.client.get("/api/learning/dashboard/stats", secure=True)
 
 		self.assertEqual(collection_response.status_code, 401)
+		self.assertEqual(bookmark_response.status_code, 401)
 		self.assertEqual(stats_response.status_code, 401)
 
 	def test_user_cannot_read_or_update_another_users_collection_entry(self):

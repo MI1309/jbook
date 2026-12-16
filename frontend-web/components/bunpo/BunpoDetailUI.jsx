@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTheme } from '@/context/ThemeContext';
 import ConceptMap from './ConceptMap';
+import BookmarkButton from '@/components/common/BookmarkButton';
 
 export default function BunpoDetailUI({
     grammar,
@@ -79,6 +80,7 @@ export default function BunpoDetailUI({
                         )}
                         <div className={`min-w-0 border-b pb-5 ${innerBorder}`}>
                             <div className="mb-4 flex min-w-0 flex-wrap items-center gap-3">
+                                <BookmarkButton type="bunpo" contentId={grammar.id} />
                                 <span className="bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg shadow-blue-500/10 transition-colors">
                                     JLPT N{grammar.jlpt_level}
                                 </span>
@@ -119,6 +121,7 @@ export default function BunpoDetailUI({
                         <div className="mb-5 flex min-w-0 flex-wrap items-center justify-between gap-3">
                             <h1 className={`min-w-0 flex-1 break-words font-japanese text-4xl font-black leading-tight tracking-tight transition-colors md:text-5xl ${textColor}`}>{grammar.title}</h1>
                             <div className="flex shrink-0 flex-row flex-wrap items-center gap-3">
+                                <BookmarkButton type="bunpo" contentId={grammar.id} />
                                 <span className="bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg shadow-blue-500/10 transition-colors">
                                     JLPT N{grammar.jlpt_level}
                                 </span>

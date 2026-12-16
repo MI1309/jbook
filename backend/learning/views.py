@@ -1,6 +1,8 @@
 from datetime import timedelta
 from typing import List, Optional
+from uuid import UUID
 
+from django.contrib.contenttypes.models import ContentType
 from django.db import transaction
 from django.db.models import (
     Count,
@@ -21,9 +23,12 @@ from ninja import Router
 from ninja.errors import HttpError
 from ninja_jwt.authentication import JWTAuth
 
-from content.models import FeatureSetting, Vocab
-from .models import LearningPathStage, QuizAttempt, StudyLog, StudySession, UserStageProgress, UserVocabulary
+from content.models import FeatureSetting, Grammar, Kanji, Vocab
+from .models import LearningPathStage, QuizAttempt, StudyLog, StudySession, UserBookmark, UserStageProgress, UserVocabulary
 from .serializers import (
+    BookmarkCreateSchema,
+    BookmarkItemSchema,
+    BookmarkStatusSchema,
     UserDashboardStatsSchema,
     LearningPathStageSchema,
     UserVocabularyCreateSchema,
@@ -35,6 +40,9 @@ from .serializers import (
 )
 
 router = Router()
+
+
+_BOOKMARK_MODELS = {"kanji": Kanji, "kotoba": Vocab, "bunpo": Grammar}
 
 
 def _public_vocabulary_queryset():
@@ -93,6 +101,69 @@ def list_vocabulary(request, jlpt_level: Optional[int] = None, search: Optional[
                 | Q(meaning__icontains=term)
             )
     return queryset
+
+
+
+@router.get("/bookmarks", response=List[BookmarkItemSchema], auth=JWTAuth())
+def list_bookmarks(request, type: Optional[str] = None, content_id: Optional[UUID] = None):
+    model = _BOOKMARK_MODELS.get(type) if type else None
+    if type and model is None:
+        raise HttpError(422, "Tipe bookmark tidak valid")
+
+    bookmarks = UserBookmark.objects.filter(user=request.auth).select_related("content_type")
+    if model:
+        bookmarks = bookmarks.filter(content_type=ContentType.objects.get_for_model(model))
+    if content_id:
+        bookmarks = bookmarks.filter(object_id=content_id)
+
+    items = []
+    for bookmark in bookmarks:
+        content = bookmark.content_object
+        if content is None:
+            continue
+        content_type = bookmark.content_type.model
+        if content_type == "kanji":
+            item_type, title, meaning, level = "kanji", content.character, content.meaning, content.jlpt_level
+        elif content_type == "vocab":
+            item_type, title, meaning, level = "kotoba", content.word, content.meaning, content.jlpt_level
+        elif content_type == "grammar":
+            item_type, title, meaning, level = "bunpo", content.title, content.structure, content.jlpt_level
+        else:
+            continue
+        items.append({
+            "type": item_type,
+            "content_id": bookmark.object_id,
+            "title": title,
+            "meaning": meaning,
+            "jlpt_level": level,
+            "created_at": bookmark.created_at,
+        })
+    return items
+
+
+@router.post("/bookmarks", response=BookmarkStatusSchema, auth=JWTAuth())
+def create_bookmark(request, payload: BookmarkCreateSchema):
+    model = _BOOKMARK_MODELS[payload.type]
+    content = get_object_or_404(model, pk=payload.content_id)
+    UserBookmark.objects.get_or_create(
+        user=request.auth,
+        content_type=ContentType.objects.get_for_model(model),
+        object_id=content.pk,
+    )
+    return {"is_bookmarked": True}
+
+
+@router.delete("/bookmarks/{type}/{content_id}", response=BookmarkStatusSchema, auth=JWTAuth())
+def delete_bookmark(request, type: str, content_id: UUID):
+    model = _BOOKMARK_MODELS.get(type)
+    if model is None:
+        raise HttpError(422, "Tipe bookmark tidak valid")
+    UserBookmark.objects.filter(
+        user=request.auth,
+        content_type=ContentType.objects.get_for_model(model),
+        object_id=content_id,
+    ).delete()
+    return {"is_bookmarked": False}
 
 
 @router.get("/my-vocabulary", response=List[UserVocabularySchema], auth=JWTAuth())
