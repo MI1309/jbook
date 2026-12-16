@@ -48,14 +48,6 @@ export async function POST(request) {
             return NextResponse.json({ error: 'Isi file tidak sesuai dengan format gambar.' }, { status: 415 });
         }
 
-        if (!process.env.BLOB_READ_WRITE_TOKEN) {
-            console.error('[profile-avatar] BLOB_READ_WRITE_TOKEN is not configured.');
-            return NextResponse.json(
-                { error: 'Penyimpanan foto belum dikonfigurasi. Hubungkan Vercel Blob ke project, lalu deploy ulang.' },
-                { status: 503 }
-            );
-        }
-
         stage = 'blob_upload';
         const blob = await put(`avatars/${user.id}-${crypto.randomUUID()}.${imageType.extension}`, file, {
             access: 'public',
@@ -68,7 +60,7 @@ export async function POST(request) {
         console.error(`[profile-avatar] Failed during ${stage}:`, error);
         if (stage === 'blob_upload') {
             return NextResponse.json(
-                { error: 'Upload ke Vercel Blob gagal. Periksa Blob Store dan BLOB_READ_WRITE_TOKEN di project Vercel.' },
+                { error: 'Upload ke Vercel Blob gagal. Pastikan Blob Store terhubung ke project Vercel untuk environment deployment ini.' },
                 { status: 502 }
             );
         }

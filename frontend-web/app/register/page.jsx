@@ -90,7 +90,7 @@ export default function RegisterPage() {
                     <AppMessage variant="warning" className="text-sm">{error}</AppMessage>
                 )}
 
-                <div className="space-y-5">
+                <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 sm:gap-y-5">
                     <div>
                         <label htmlFor="username" className={authLabelClass}>Username</label>
                         <input

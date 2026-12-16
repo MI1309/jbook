@@ -103,8 +103,8 @@ File pendukung Home:
 |---|---|---|
 | `/` | [frontend-web/app/page.jsx](../../frontend-web/app/page.jsx) | Home, pencarian lintas konten, kotoba acak, dan informasi JBook. |
 | `/privacy-security` | [frontend-web/app/privacy-security/page.jsx](../../frontend-web/app/privacy-security/page.jsx) | Privasi, keamanan akun, dan kontrol pengguna. |
-| `/login` | [frontend-web/app/login/page.jsx](../../frontend-web/app/login/page.jsx) | Login dan link privasi. |
-| `/register` | [frontend-web/app/register/page.jsx](../../frontend-web/app/register/page.jsx) | Registrasi dan link privasi. |
+| `/login` | [frontend-web/app/login/page.jsx](../../frontend-web/app/login/page.jsx) | Login, manfaat bookmark akun, dan link privasi. |
+| `/register` | [frontend-web/app/register/page.jsx](../../frontend-web/app/register/page.jsx) | Registrasi, manfaat bookmark akun, dan link privasi. |
 | `/forgot-password` | [frontend-web/app/forgot-password/page.jsx](../../frontend-web/app/forgot-password/page.jsx) | Permintaan reset password. |
 | `/reset-password` | [frontend-web/app/reset-password/page.jsx](../../frontend-web/app/reset-password/page.jsx) | Konfirmasi password baru. |
 | `/kana` | [frontend-web/app/kana/page.jsx](../../frontend-web/app/kana/page.jsx) | Referensi hiragana/katakana. |
@@ -132,6 +132,7 @@ File pendukung Home:
 | `/practice/custom/[id]` | [frontend-web/app/practice/custom/[id]/page.jsx](../../frontend-web/app/practice/custom/%5Bid%5D/page.jsx) | Mengerjakan modul custom. |
 | `/tts` | [frontend-web/app/tts/page.jsx](../../frontend-web/app/tts/page.jsx) | Crossword Kanji/Hiragana. |
 | `/dashboard` | [frontend-web/app/dashboard/page.jsx](../../frontend-web/app/dashboard/page.jsx) | Ringkasan progres. |
+| `/dashboard/bookmarks` | [frontend-web/app/dashboard/bookmarks/page.jsx](../../frontend-web/app/dashboard/bookmarks/page.jsx) | Daftar bookmark Kanji, Kotoba, dan Bunpo untuk dipelajari kembali; hanya tersedia bagi pengguna masuk. |
 | `/dashboard/data` | [frontend-web/app/dashboard/data/page.jsx](../../frontend-web/app/dashboard/data/page.jsx) | Export/import data lokal. |
 | `/dashboard/history` | [frontend-web/app/dashboard/history/page.jsx](../../frontend-web/app/dashboard/history/page.jsx) | Riwayat latihan. |
 | `/dashboard/kakitori` | [frontend-web/app/dashboard/kakitori/page.jsx](../../frontend-web/app/dashboard/kakitori/page.jsx) | Analisis dikte. |
@@ -299,11 +300,14 @@ sequenceDiagram
 File pemilik:
 
 - [frontend-web/context/AuthContext.js](../../frontend-web/context/AuthContext.js): state sesi dan refresh token.
+- [frontend-web/components/auth/AuthLayout.jsx](../../frontend-web/components/auth/AuthLayout.jsx): layout responsif bersama untuk login, registrasi, dan pemulihan password; menampilkan manfaat akun, memberi penekanan visual khusus pada label `ようこそ`, serta menjaga form/footer tetap proporsional di berbagai ukuran viewport.
 - [frontend-web/app/login/page.jsx](../../frontend-web/app/login/page.jsx): form login.
-- [frontend-web/app/register/page.jsx](../../frontend-web/app/register/page.jsx): form register.
+- [frontend-web/app/register/page.jsx](../../frontend-web/app/register/page.jsx): form register dengan dua kolom pada layar lebar dan satu kolom pada layar kecil.
 - [frontend-web/app/forgot-password/page.jsx](../../frontend-web/app/forgot-password/page.jsx): request reset.
 - [frontend-web/app/reset-password/page.jsx](../../frontend-web/app/reset-password/page.jsx): konfirmasi reset.
 - [backend/users/api.py](../../backend/users/api.py): endpoint auth.
+
+Tombol bookmark pada detail materi hanya dirender setelah status autentikasi selesai dimuat dan pengguna teridentifikasi.
 
 ## 9. Admin dan Proteksi Navigasi
 
