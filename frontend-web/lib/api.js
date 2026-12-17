@@ -1,11 +1,6 @@
-const getBaseUrl = () => {
-    if (typeof window === 'undefined') {
-        return (process.env.INTERNAL_API_URL || process.env.API_PROXY_TARGET || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
-    }
-    return (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
-};
-const base_url = getBaseUrl();
-export const API_URL = base_url.endsWith('/') ? base_url.slice(0, -1) : base_url;
+import { API_URL } from '@/lib/api-config';
+
+export { API_URL } from '@/lib/api-config';
 
 let kanjiVisibilityCache = null;
 let kanjiVisibilityExpiresAt = 0;
@@ -980,6 +975,5 @@ export async function importPracticeData(rawData) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
     return { imported: data.attempts?.length || 0, skipped: 0 };
 }
-
 
 

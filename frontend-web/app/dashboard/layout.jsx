@@ -38,6 +38,7 @@ export default function DashboardLayout({ children }) {
 
     const navigationItems = [
         { name: 'Ringkasan', path: '/dashboard' },
+        { name: 'Review Hari Ini', path: '/dashboard/review' },
         { name: 'Analisis Dikte', path: '/dashboard/kakitori' },
         { name: 'Daftar Kesalahan', path: '/dashboard/mistakes' },
         { name: 'Bookmark', path: '/dashboard/bookmarks' },
@@ -79,7 +80,8 @@ export default function DashboardLayout({ children }) {
             </div>
 
             {/* Sub-navigation Tabs */}
-            <div className={`flex flex-wrap gap-2 pb-4 mb-8 border-b-2 transition-colors ${borderStyle}`}>
+            <nav aria-label="Navigasi dashboard" className={`-mx-4 mb-8 overflow-x-auto border-b-2 px-4 transition-colors sm:mx-0 sm:overflow-visible sm:px-0 ${borderStyle}`}>
+                <div className="flex w-max min-w-full gap-2 pb-4 sm:w-auto sm:flex-wrap">
                 {navigationItems.map((item) => {
                     const isActive = pathname === item.path;
                     const isDataAccessDisabled = item.path === '/dashboard/data' && !user;
@@ -93,7 +95,7 @@ export default function DashboardLayout({ children }) {
                                 aria-disabled="true"
                                 aria-label="Login untuk mengelola data"
                                 title="Login untuk mengelola data"
-                                className={`cursor-not-allowed px-4 py-2 rounded-xl text-sm font-black transition-all opacity-60 ${
+                                className={`min-h-11 shrink-0 cursor-not-allowed rounded-xl px-4 py-2 text-sm font-black transition-all opacity-60 ${
                                     isActive
                                         ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20 scale-[1.02]'
                                         : tc(
@@ -111,7 +113,8 @@ export default function DashboardLayout({ children }) {
                         <Link
                             key={item.path}
                             href={item.path}
-                            className={`px-4 py-2 rounded-xl text-sm font-black transition-all ${
+                            aria-current={isActive ? 'page' : undefined}
+                            className={`min-h-11 shrink-0 rounded-xl px-4 py-2 text-sm font-black transition-all ${
                                 isActive
                                     ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20 scale-[1.02]'
                                     : tc(
@@ -124,7 +127,8 @@ export default function DashboardLayout({ children }) {
                         </Link>
                     );
                 })}
-            </div>
+                </div>
+            </nav>
 
             {/* Main Content Area */}
             <div>{children}</div>

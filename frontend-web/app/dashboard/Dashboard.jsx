@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { API_URL } from '@/lib/api';
 
 // --- INLINE SVG COMPONENTS (HARDCODED) ---
@@ -218,6 +219,19 @@ export default function Dashboard() {
                             </div>
                         </div>
                     </header>
+
+                    <section aria-label="Review hari ini" className="flex flex-col gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center sm:justify-between dark:border-emerald-900/50 dark:bg-emerald-950/20">
+                        <div>
+                            <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-200">Review Hari Ini</p>
+                            <p className="mt-1 text-sm text-emerald-900/80 dark:text-emerald-100/80">
+                                {loading ? 'Menyiapkan antrean belajarmu…' : `${(stats?.due_today ?? 0).toLocaleString('id-ID')} kosakata jatuh tempo di koleksi.`}
+                                {' '}Antrean juga mempertimbangkan kesalahan dan bookmark.
+                            </p>
+                        </div>
+                        <Link href="/dashboard/review" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-emerald-800 px-4 text-sm font-semibold text-white hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500">
+                            Buka antrean review
+                        </Link>
+                    </section>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                         <Metric

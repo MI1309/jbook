@@ -3,17 +3,19 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Cookies from 'js-cookie';
+import {
+    claimTtsPoints as claimTtsPointsRequest,
+    confirmPasswordReset,
+    deductTtsPoints as deductTtsPointsRequest,
+    getCurrentUser,
+    login as loginRequest,
+    refreshToken as refreshAuthToken,
+    register as registerRequest,
+    requestPasswordReset,
+    updateProfile as updateProfileRequest,
+} from '@/lib/auth-api';
 
 const AuthContext = createContext();
-
-const getBaseUrl = () => {
-    if (typeof window === 'undefined') {
-        return (process.env.INTERNAL_API_URL || process.env.API_PROXY_TARGET || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
-    }
-    return (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
-};
-const base_url = getBaseUrl();
-const API_URL = base_url.endsWith('/') ? base_url.slice(0, -1) : base_url;
 
 // Keep auth cookies aligned with the backend's 30-day refresh token lifetime.
 const COOKIE_EXPIRES_DAYS = Number(process.env.NEXT_PUBLIC_COOKIE_DAYS || 30);
@@ -52,21 +54,13 @@ export function AuthProvider({ children }) {
      * Returns new access token string or null if failed.
      */
     const refreshAccessToken = useCallback(async () => {
-        const refreshToken = Cookies.get('refresh_token');
-        if (!refreshToken) return null;
+        const storedRefreshToken = Cookies.get('refresh_token');
+        if (!storedRefreshToken) return null;
 
         try {
-            const res = await fetch(`${API_URL}/auth/token/refresh`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ refresh: refreshToken }),
-            });
-
-            if (res.ok) {
-                const data = await res.json();
-                setAuthCookies(data.access, data.refresh || refreshToken);
-                return data.access;
-            }
+            const data = await refreshAuthToken(storedRefreshToken);
+            setAuthCookies(data.access, data.refresh || storedRefreshToken);
+            return data.access;
         } catch (error) {
             console.error("Token refresh failed", error);
         }
@@ -113,38 +107,31 @@ export function AuthProvider({ children }) {
 
     const fetchUserWithToken = async (token) => {
         try {
-            const res = await fetch(`${API_URL}/auth/me`, {
-                headers: { 'Authorization': `Bearer ${token}` },
-            });
-
-            if (res.ok) {
-                const userData = await res.json();
-                setUser(userData);
-            } else if (res.status === 401) {
+            setUser(await getCurrentUser(token));
+        } catch (error) {
+            if (error.status === 401) {
                 // Access token expired — try to refresh silently
                 const newToken = await refreshAccessToken();
                 if (newToken) {
-                    const retryRes = await fetch(`${API_URL}/auth/me`, {
-                        headers: { 'Authorization': `Bearer ${newToken}` },
-                    });
-                    if (retryRes.ok) {
-                        setUser(await retryRes.json());
-                    } else {
-                        doLogout(false); // silent logout, no redirect
+                    try {
+                        setUser(await getCurrentUser(newToken));
+                    } catch (retryError) {
+                        console.error("Auth check retry failed", retryError);
+                        if (!(retryError instanceof TypeError && (retryError.message === 'Failed to fetch' || retryError.message.includes('NetworkError')))) {
+                            doLogout(false); // silent logout, no redirect
+                        }
                     }
                 } else {
                     doLogout(false);
                 }
             } else {
+                console.error("Auth check failed", error);
+                // Preserve the current session when the request fails at the network layer.
+                if (error instanceof TypeError && (error.message === 'Failed to fetch' || error.message.includes('NetworkError'))) {
+                    return;
+                }
                 doLogout(false);
             }
-        } catch (error) {
-            console.error("Auth check failed", error);
-            // Preserve the current session when the request fails at the network layer.
-            if (error instanceof TypeError && (error.message === 'Failed to fetch' || error.message.includes('NetworkError'))) {
-                return;
-            }
-            doLogout(false);
         } finally {
             setLoading(false);
         }
@@ -152,26 +139,7 @@ export function AuthProvider({ children }) {
 
     const login = async (email, password) => {
         try {
-            const res = await fetch(`${API_URL}/auth/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ identifier: email, password }),
-            });
-
-            const responseText = await res.text();
-            let data;
-            try {
-                data = JSON.parse(responseText);
-            } catch {
-                const responseType = res.headers.get('content-type')?.includes('text/html')
-                    ? 'HTML'
-                    : 'non-JSON';
-                throw new Error(
-                    `Server API mengembalikan ${responseType} (HTTP ${res.status}). Periksa NEXT_PUBLIC_API_URL dan status backend.`
-                );
-            }
-            if (!res.ok) throw new Error(data.detail || data.message || 'Login gagal.');
-
+            const data = await loginRequest(email, password);
             setAuthCookies(data.access, data.refresh);
             setUser(data.user);
             router.push('/');
@@ -187,15 +155,7 @@ export function AuthProvider({ children }) {
 
     const register = async (username, email, password) => {
         try {
-            const res = await fetch(`${API_URL}/auth/register`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, email, password }),
-            });
-
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.detail || data.message || 'Pendaftaran gagal.');
-
+            const data = await registerRequest(username, email, password);
             setAuthCookies(data.access, data.refresh);
             setUser(data.user);
             router.push('/');
@@ -211,19 +171,7 @@ export function AuthProvider({ children }) {
 
     const forgotPassword = async (email) => {
         try {
-            const res = await fetch(`${API_URL}/auth/password-reset`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email }),
-            });
-            const responseText = await res.text();
-            let data;
-            try {
-                data = JSON.parse(responseText);
-            } catch {
-                throw new Error(`Server gagal memproses reset password (HTTP ${res.status}). Periksa error log backend.`);
-            }
-            if (!res.ok) throw new Error(data.detail || data.message || 'Gagal meminta reset password.');
+            const data = await requestPasswordReset(email);
             return {
                 success: true,
                 account_exists: data.account_exists,
@@ -242,13 +190,7 @@ export function AuthProvider({ children }) {
 
     const resetPassword = async (uid, token, newPassword) => {
         try {
-            const res = await fetch(`${API_URL}/auth/password-reset-confirm`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ uid, token, new_password: newPassword }),
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.message || data.detail || 'Reset password gagal.');
+            const data = await confirmPasswordReset(uid, token, newPassword);
             return { success: true, message: data.message };
         } catch (error) {
             console.error("Reset password error:", error);
@@ -263,17 +205,7 @@ export function AuthProvider({ children }) {
         const token = Cookies.get('access_token');
         if (!token) throw new Error('Sesi login tidak ditemukan. Silakan masuk kembali.');
 
-        const res = await fetch(`${API_URL}/auth/me/profile`, {
-            method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
-            },
-            body: JSON.stringify(profile),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.detail || data.message || 'Gagal memperbarui profil.');
-
+        const data = await updateProfileRequest(token, profile);
         setUser(data);
         return data;
     };
@@ -282,17 +214,7 @@ export function AuthProvider({ children }) {
         const token = Cookies.get('access_token');
         if (!token) throw new Error('Sesi login tidak ditemukan. Silakan masuk kembali.');
 
-        const res = await fetch(`${API_URL}/auth/me/tts-points`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
-            },
-            body: JSON.stringify({ session_id: sessionId, points }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.detail || data.message || 'Gagal menyimpan poin TTS.');
-
+        const data = await claimTtsPointsRequest(token, sessionId, points);
         setUser(data);
         return data;
     };
@@ -301,17 +223,7 @@ export function AuthProvider({ children }) {
         const token = Cookies.get('access_token');
         if (!token) throw new Error('Sesi login tidak ditemukan. Silakan masuk kembali.');
 
-        const res = await fetch(`${API_URL}/auth/me/tts-points/deduct`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
-            },
-            body: JSON.stringify({ points, reason }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.detail || data.message || 'Gagal menggunakan poin TTS.');
-
+        const data = await deductTtsPointsRequest(token, points, reason);
         setUser(data);
         return data;
     };

@@ -1,13 +1,5 @@
 import Cookies from 'js-cookie';
-
-const getBaseUrl = () => {
-    if (typeof window === 'undefined') {
-        return (process.env.INTERNAL_API_URL || process.env.API_PROXY_TARGET || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
-    }
-    return (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
-};
-const base_url = getBaseUrl();
-const API_BASE = base_url.endsWith('/') ? base_url.slice(0, -1) : base_url;
+import { requestJson } from '@/lib/api-client';
 
 class JBookAPI {
   constructor() {
@@ -29,36 +21,7 @@ class JBookAPI {
   }
   
   async request(endpoint, options = {}) {
-    const url = `${API_BASE}${endpoint}`;
-    const headers = {
-      'Content-Type': 'application/json',
-      ...options.headers
-    };
-    
-    const token = this.getToken();
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
-    
-    try {
-      const response = await fetch(url, {
-        ...options,
-        headers
-      });
-      
-      if (response.status === 401) {
-        // Token expired
-        if (typeof window !== 'undefined') {
-          localStorage.removeItem('jbook_token');
-        }
-        throw new Error("Unauthorized");
-      }
-      
-      return response.json();
-    } catch (e) {
-      console.error('API request error:', e);
-      throw e;
-    }
+    return requestJson(endpoint, { ...options, token: this.getToken() });
   }
   
   // Auth
@@ -176,32 +139,13 @@ class JBookAPI {
   }
 
   async adminUploadCustomModuleExcel(id, file) {
-    const url = `${API_BASE}/admin/custom-modules/${id}/upload-excel`;
     const formData = new FormData();
     formData.append('file', file);
-    
-    const token = this.getToken();
-    const headers = {};
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
-    
-    try {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers,
-        body: formData
-      });
-      
-      if (!response.ok) {
-        throw new Error(await response.text());
-      }
-      
-      return response.json();
-    } catch (e) {
-      console.error('API request error:', e);
-      throw e;
-    }
+
+    return this.request(`/admin/custom-modules/${id}/upload-excel`, {
+      method: 'POST',
+      body: formData
+    });
   }
 }
 

@@ -69,6 +69,12 @@ The repository does not identify a maintainer for these scripts; owner is **unkn
 | `scripts/import_progress.json` | Runtime progress state for JSHO importers; not executable. |
 | `scripts/n5_594.json` | Generated N5 dataset used by `sync_n5.py`; not executable. |
 
+## Curated N5 Vocabulary Import
+
+Run from `backend/` with `python manage.py import_jlpt_n5_source --dry-run` to validate and preview the 669 rows in `../dataset_jbook/jlpt_n5_kosakata.json`. Run `python manage.py import_jlpt_n5_source` to apply them.
+
+The command updates matching N5 records in place (including meaning and `word_type` from the source), adds missing source rows, and removes obsolete N5 rows so the final N5 set exactly matches the source. It preserves IDs and existing relations for matched records, leaves N4 and other levels untouched, rejects duplicate source entries, and refuses to delete obsolete rows that still have related learning or curriculum data. Re-running it is idempotent.
+
 ## Future Management Command Candidates
 
 Prioritize repeatable Django ORM imports, syncs, and cleanup operations, after comparing input contracts and behavior with existing commands: `cleanup_duplicates.py`, `cleanup_n4_vocab.py`, `import_jsho_batch.py`, `import_kotoba_ji_to_tadoshi.py`, `import_n4.py`, `fix_svg.py`, `insert_svg.py`, the grammar/vocab/Kanji/particle/Minna population scripts, `populate_kanji_types.py`, `sync_pdf_vocab.py`, `batch_translate.py`, `cleanup_vocab.py`, `sync_n5.py`, and `translate_vocab.py`. Related commands already exist for some work, including `cleanup_n4_kotoba`, `import_bunpo`, `populate_kanji`, and `translate_vocab`; do not assume they are behaviorally interchangeable. No migration or file move is part of this inventory step.

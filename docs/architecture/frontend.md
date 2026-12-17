@@ -15,7 +15,9 @@ flowchart LR
     Shell[ClientShell\nNavbar + Footer]
     Context[Auth / Theme / Practice Context]
     Features[Feature Components\nKanji, Kotoba, Bunpo, Practice, Crossword]
-    API[lib/api.js\nnetwork requests]
+    API[lib/api.js + api-client.js\nshared request transport]
+    AuthAPI[lib/auth-api.js\naccount requests]
+    Config[api-config.js\nAPI base URL]
     Service[services/jbookApi.js\nlegacy/domain client]
     Backend[Django Ninja API\nbackend/core/api.py]
     Auth[users/api.py]
@@ -29,8 +31,13 @@ flowchart LR
     Next --> Features
     Features --> API
     Features --> Service
+    Context --> AuthAPI
     API --> Backend
     Service --> Backend
+    AuthAPI --> Backend
+    API --> Config
+    Service --> Config
+    AuthAPI --> Config
     Backend --> Auth
     Backend --> Content
     Backend --> Learning
@@ -45,7 +52,7 @@ flowchart LR
 - **Shell global:** `frontend-web/app/layout.jsx` memasang provider, toast, announcement popup, dan `ClientShell`.
 - **Feature component:** UI yang dipakai ulang dikelompokkan di `frontend-web/components/`.
 - **State lintas halaman:** autentikasi, tema, dan status latihan memakai React Context; state TTS memakai Zustand.
-- **Data access terpusat:** endpoint konten melewati `frontend-web/lib/api.js` dan meminta data dari backend.
+- **Data access terpusat:** `frontend-web/lib/api-config.js` menjadi sumber API base URL; `frontend-web/lib/api-client.js` menyediakan transport JSON bersama untuk client domain, auth, dan fitur review.
 - **Backend modular:** API dipisah menjadi router `auth`, `content`, `learning`, dan `admin`.
 
 ## 2. Entry Point dan Shell Global
@@ -132,12 +139,19 @@ File pendukung Home:
 | `/practice/custom/[id]` | [frontend-web/app/practice/custom/[id]/page.jsx](../../frontend-web/app/practice/custom/%5Bid%5D/page.jsx) | Mengerjakan modul custom. |
 | `/tts` | [frontend-web/app/tts/page.jsx](../../frontend-web/app/tts/page.jsx) | Crossword Kanji/Hiragana. |
 | `/dashboard` | [frontend-web/app/dashboard/page.jsx](../../frontend-web/app/dashboard/page.jsx) | Ringkasan progres. |
+| `/dashboard/review` | [frontend-web/app/dashboard/review/page.jsx](../../frontend-web/app/dashboard/review/page.jsx) | Antrean review kosakata yang jatuh tempo, kartu SRS lokal, serta materi prioritas dari kesalahan dan bookmark. |
 | `/dashboard/bookmarks` | [frontend-web/app/dashboard/bookmarks/page.jsx](../../frontend-web/app/dashboard/bookmarks/page.jsx) | Daftar bookmark Kanji, Kotoba, dan Bunpo untuk dipelajari kembali; hanya tersedia bagi pengguna masuk. |
 | `/dashboard/data` | [frontend-web/app/dashboard/data/page.jsx](../../frontend-web/app/dashboard/data/page.jsx) | Export/import data lokal. |
 | `/dashboard/history` | [frontend-web/app/dashboard/history/page.jsx](../../frontend-web/app/dashboard/history/page.jsx) | Riwayat latihan. |
 | `/dashboard/kakitori` | [frontend-web/app/dashboard/kakitori/page.jsx](../../frontend-web/app/dashboard/kakitori/page.jsx) | Analisis dikte. |
 | `/dashboard/levels` | [frontend-web/app/dashboard/levels/page.jsx](../../frontend-web/app/dashboard/levels/page.jsx) | Analisis akurasi level. |
 | `/dashboard/mistakes` | [frontend-web/app/dashboard/mistakes/page.jsx](../../frontend-web/app/dashboard/mistakes/page.jsx) | Daftar kesalahan. |
+
+### Review Harian
+
+Dashboard menautkan ke [frontend-web/app/dashboard/review/page.jsx](../../frontend-web/app/dashboard/review/page.jsx). Halaman ini mengambil koleksi kosakata, analytics, dan bookmark menggunakan request terautentikasi. Kosakata baru atau yang tanggal review-nya sudah jatuh tempo dapat dinilai melalui endpoint `/learning/my-vocabulary/{id}/review`; keputusan interval tetap berada di backend. Kesalahan dan bookmark ditampilkan sebagai materi prioritas yang membuka detail konten. Kartu SRS yang tersimpan di browser tetap memakai engine SM-2 di [frontend-web/lib/srs.js](../../frontend-web/lib/srs.js).
+
+Antrean ini tidak menyimpan token atau men-cache response API. SRS lokal tetap mengikuti penyimpanan yang sudah ada; materi offline belum diaktifkan.
 
 ### Detail Kotoba
 
@@ -357,6 +371,7 @@ Konfigurasi deployment harus menimpa secret dan credential default melalui envir
 cd frontend-web
 npm run lint
 npm run test:grid
+npm run test:review
 npm run build
 ```
 
@@ -372,23 +387,23 @@ npm run build
 
 Bagian ini menggabungkan evaluasi arsitektur frontend yang sebelumnya berada di dokumen terpisah. Penilaian adalah kondisi yang teramati, bukan target kepatuhan.
 
-Frontend web utama berada di `frontend-web/`. `mobile-app/` saat ini masih berisi starter screen Expo, sehingga belum memiliki cukup alur atau modul untuk dinilai setara.
+Frontend web utama berada di `frontend-web/`. Pengembangan pengalaman mobile dalam roadmap ini berarti penggunaan web JBook di browser ponsel; aplikasi Flutter/Expo tidak termasuk cakupan.
 
 **Kesimpulan:** frontend web sudah memakai beberapa pola yang selaras dengan SOLID, seperti komponen bersama, context untuk state lintas halaman, dan utility terpisah. Namun penerapannya belum konsisten. Beberapa page dan provider masih menggabungkan presentasi, workflow, dan akses jaringan. SOLID adalah alat bantu desain, bukan checklist yang harus dipaksakan ke setiap komponen React.
 
 | Prinsip | Status saat ini | Bukti dan batasan |
 |---|---|---|
-| **S — Single Responsibility** | Sebagian | Ada komponen bersama seperti `frontend-web/components/auth/AuthLayout.jsx` dan context sempit seperti `frontend-web/context/PracticeContext.js`. Sebaliknya, `frontend-web/context/AuthContext.js` mengelola pemulihan sesi, refresh token, cookie, login/register, reset password, profil, poin TTS, dan navigasi. Halaman admin Kotoba juga merangkai state UI, fetch, hapus, ekspor CSV, pemeriksaan duplikat, dan visibilitas level. |
+| **S — Single Responsibility** | Sebagian | Ada komponen bersama seperti `frontend-web/components/auth/AuthLayout.jsx` dan context sempit seperti `frontend-web/context/PracticeContext.js`. Request akun kini berada di `frontend-web/lib/auth-api.js`; `frontend-web/context/AuthContext.js` tetap mengoordinasikan state sesi, cookie, refresh, dan navigasi. Halaman admin Kotoba juga merangkai state UI, fetch, hapus, ekspor CSV, pemeriksaan duplikat, dan visibilitas level. |
 | **O — Open/Closed** | Sebagian, belum eksplisit | Utility dan komponen bersama dapat digunakan ulang. Pada contoh halaman admin Kotoba, perubahan workflow seperti sumber data atau aturan ekspor masih mendorong perubahan pada page yang sama; belum ada batas ekstensi yang konsisten untuk semua fitur. Ini kesimpulan dari contoh yang ditinjau, bukan seluruh halaman. |
 | **L — Liskov Substitution** | Belum cukup bukti | Frontend React lebih banyak memakai composition dan hooks daripada pewarisan kelas. Belum ada dasar untuk menyatakan substitusi komponen/implementasi telah dijaga secara sistematis. Nilai kompatibilitas melalui kontrak props dan perilaku komponen, bukan dengan menambah inheritance buatan. |
 | **I — Interface Segregation** | Sebagian | Halaman register hanya mengambil operasi `register` dari context, tetapi `frontend-web/context/AuthContext.js` tetap menyediakan banyak operasi akun dalam satu provider. `frontend-web/services/jbookApi.js` menggabungkan endpoint auth, content, learning, dan admin dalam satu client. Tidak setiap consumer memakai semua metode tersebut. |
-| **D — Dependency Inversion** | Belum konsisten | Pemisahan akses data sudah ada melalui `frontend-web/lib/api.js` dan `frontend-web/services/jbookApi.js`, tetapi kedua client berjalan berdampingan. AuthContext dan halaman admin Kotoba masih memanggil `fetch` langsung. Akibatnya aturan URL, token, dan penanganan error tidak memiliki satu boundary yang konsisten. |
+| **D — Dependency Inversion** | Sebagian | `frontend-web/lib/api-config.js` menyatukan API base URL dan `frontend-web/lib/api-client.js` menjadi transport bersama untuk auth, `services/jbookApi.js`, serta antrean review. `frontend-web/lib/api.js` tetap memiliki helper response domain sendiri; authenticated fetch dan beberapa halaman masih memakai `fetch` langsung. |
 
 ### Batas Modul Saat Ini
 
 - Route dan halaman berada di `frontend-web/app/`; komponen yang dipakai ulang berada di `frontend-web/components/`.
 - State global utama dikelola oleh `AuthContext`, `ThemeContext`, dan `PracticeContext`. State tertentu menggunakan Zustand.
-- Akses backend tersebar antara `frontend-web/lib/api.js`, `frontend-web/services/jbookApi.js`, serta pemanggilan `fetch` di beberapa context/page.
+- API base URL dan transport JSON berbagi utilitas. Wrapper domain berada di `frontend-web/lib/api.js`, request akun berada di `frontend-web/lib/auth-api.js`, dan beberapa halaman masih memanggil `fetch` langsung.
 - Kontrak API utama berada di backend Django; frontend tetap perlu mengubah response menjadi bentuk yang sesuai untuk tampilan dan workflow.
 
 ### Arah Perbaikan Bertahap
@@ -402,5 +417,5 @@ Frontend web utama berada di `frontend-web/`. `mobile-app/` saat ini masih beris
 ## Catatan Konsolidasi
 
 - Dokumen Arsitektur Web JBook dan Arsitektur Frontend dan SOLID telah digabung di sini; isi penilaian SOLID dipertahankan pada bagian di atas.
-- `docs/features/frontend-logic-reference.md` berisi detail implementasi yang lebih rinci dan beberapa catatan legacy. Klaim offline/cache di sana bertentangan dengan alur data pada dokumen ini; gunakan implementasi terkini dan tinjau konflik itu sebelum mengubah perilaku.
+- `docs/features/frontend-logic-reference.md` berisi detail implementasi yang lebih rinci dan beberapa catatan legacy. Klaim offline/cache di sana bertentangan dengan alur data pada dokumen ini; materi offline belum aktif dan perlu ditinjau sebelum perubahan perilaku.
 - Dokumen lama merujuk lima deep-dive yang tidak tersedia di workspace: `SISTEM-RATING-KESALAHAN.md`, `LOGIKA-SARAN-BELAJAR.md`, `LOGIKA-SISTEM-LATIHAN.md`, `LOGIKA-PENGELOLAAN-DATA-LATIHAN.md`, dan `LOGIKA-SISTEM-ADMIN.md`. Isinya tidak direkonstruksi tanpa sumber.

@@ -711,3 +711,138 @@ class GrammarExpressionRelationTests(TestCase):
         self.assertEqual(sentence.jp, '別の例文です。')
         self.assertEqual(list(sentence.expressions.values_list('id', flat=True)), [replacement.id])
         self.assertEqual(self.grammar.sentences, [{'jp': '別の例文です。', 'id': 'Ini contoh lain.'}])
+
+
+class N5SourceImportTests(TestCase):
+    def _write_source(self, records):
+        temporary_file = tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', suffix='.json', delete=False)
+        with temporary_file:
+            json.dump(records, temporary_file, ensure_ascii=False)
+        self.addCleanup(Path(temporary_file.name).unlink, missing_ok=True)
+        return temporary_file.name
+
+    def _source_rows(self):
+        return [
+            {
+                'kanji': f'語{index}',
+                'kana': f'ご{index}',
+                'arti': f'arti {index}',
+                'word_type': 'noun',
+                'no': index + 1,
+            }
+            for index in range(669)
+        ]
+
+    def test_import_reconciles_source_and_is_idempotent(self):
+        from learning.models import UserVocabulary
+
+        source_rows = self._source_rows()
+        source_rows[1] = {
+            **source_rows[1],
+            'kanji': source_rows[0]['kanji'],
+            'kana': source_rows[0]['kana'],
+        }
+        source_path = self._write_source(source_rows)
+        existing = Vocab.objects.create(
+            word=source_rows[0]['kanji'],
+            reading=source_rows[0]['kana'],
+            meaning='old meaning',
+            word_type=WordType.PARTICLE,
+            jlpt_level=5,
+            examples=[{'jp': 'preserve'}],
+        )
+        stale = Vocab.objects.create(
+            word='obsolete',
+            reading='obsolete',
+            meaning='not in source',
+            jlpt_level=5,
+        )
+        n4_vocab = Vocab.objects.create(
+            word='N4 word',
+            reading='N4 reading',
+            meaning='N4 meaning',
+            jlpt_level=4,
+        )
+        user = get_user_model().objects.create_user(username='n5-import-test')
+        saved = UserVocabulary.objects.create(user=user, vocabulary=existing)
+        first_output = StringIO()
+        second_output = StringIO()
+
+        call_command(
+            'import_jlpt_n5_source',
+            source=source_path,
+            stdout=first_output,
+            no_color=True,
+        )
+        call_command(
+            'import_jlpt_n5_source',
+            source=source_path,
+            stdout=second_output,
+            no_color=True,
+        )
+
+        existing.refresh_from_db()
+        self.assertEqual(Vocab.objects.filter(jlpt_level=5).count(), 669)
+        self.assertEqual(
+            Vocab.objects.filter(
+                jlpt_level=5,
+                word=source_rows[0]['kanji'],
+                reading=source_rows[0]['kana'],
+            ).count(),
+            2,
+        )
+        self.assertEqual(existing.meaning, source_rows[0]['arti'])
+        self.assertEqual(existing.word_type, 'noun')
+        self.assertEqual(existing.examples, [{'jp': 'preserve'}])
+        self.assertTrue(UserVocabulary.objects.filter(pk=saved.pk).exists())
+        self.assertFalse(Vocab.objects.filter(pk=stale.pk).exists())
+        self.assertTrue(Vocab.objects.filter(pk=n4_vocab.pk).exists())
+        self.assertIn('669 rows', first_output.getvalue())
+        self.assertIn('0 to create', second_output.getvalue())
+        self.assertIn('0 obsolete rows will be removed', second_output.getvalue())
+
+    def test_duplicate_source_entry_is_rejected_without_writes(self):
+        source_rows = self._source_rows()
+        source_rows[1] = {**source_rows[0], 'no': source_rows[1]['no']}
+        source_path = self._write_source(source_rows)
+        existing = Vocab.objects.create(
+            word='keep',
+            reading='keep',
+            meaning='unchanged',
+            jlpt_level=5,
+        )
+
+        with self.assertRaises(CommandError):
+            call_command('import_jlpt_n5_source', source=source_path)
+
+        existing.refresh_from_db()
+        self.assertEqual(existing.meaning, 'unchanged')
+        self.assertEqual(Vocab.objects.filter(jlpt_level=5).count(), 1)
+
+    def test_obsolete_row_with_learning_data_blocks_the_import(self):
+        from learning.models import UserVocabulary
+
+        source_rows = self._source_rows()
+        source_path = self._write_source(source_rows)
+        existing = Vocab.objects.create(
+            word=source_rows[0]['kanji'],
+            reading=source_rows[0]['kana'],
+            meaning='old meaning',
+            jlpt_level=5,
+        )
+        stale = Vocab.objects.create(
+            word='obsolete',
+            reading='obsolete',
+            meaning='not in source',
+            jlpt_level=5,
+        )
+        user = get_user_model().objects.create_user(username='n5-import-linked')
+        UserVocabulary.objects.create(user=user, vocabulary=stale)
+
+        with self.assertRaises(CommandError):
+            call_command('import_jlpt_n5_source', source=source_path)
+
+        existing.refresh_from_db()
+        self.assertEqual(existing.meaning, 'old meaning')
+        self.assertTrue(Vocab.objects.filter(pk=stale.pk).exists())
+        self.assertEqual(Vocab.objects.filter(jlpt_level=5).count(), 2)
