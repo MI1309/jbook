@@ -846,3 +846,81 @@ class N5SourceImportTests(TestCase):
         self.assertEqual(existing.meaning, 'old meaning')
         self.assertTrue(Vocab.objects.filter(pk=stale.pk).exists())
         self.assertEqual(Vocab.objects.filter(jlpt_level=5).count(), 2)
+
+
+class AddMissingN4VocabularyTests(TestCase):
+    def _write_source(self, records):
+        temporary_file = tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', suffix='.json', delete=False)
+        with temporary_file:
+            json.dump({'level': 'n4', 'total': len(records), 'data': records}, temporary_file, ensure_ascii=False)
+        self.addCleanup(Path(temporary_file.name).unlink, missing_ok=True)
+        return temporary_file.name
+
+    def _source_rows(self):
+        return [
+            {
+                'kanji': f'語{index}',
+                'kana': f'ご{index}',
+                'arti': f'arti {index}',
+                'no': index + 1,
+                'word_type': 'noun',
+            }
+            for index in range(581)
+        ]
+
+    def test_adds_only_missing_n4_entries_and_skips_existing_identities(self):
+        source_rows = self._source_rows()
+        source_path = self._write_source(source_rows)
+        exact_match = Vocab.objects.create(
+            word=source_rows[0]['kanji'],
+            reading=source_rows[0]['kana'],
+            meaning='existing meaning is left unchanged',
+            jlpt_level=4,
+        )
+        split_match = Vocab.objects.create(
+            word=f"{source_rows[1]['kanji']}ご",
+            reading='1',
+            meaning=source_rows[1]['arti'],
+            jlpt_level=4,
+        )
+        n5_vocab = Vocab.objects.create(
+            word='N5 word',
+            reading='n5',
+            meaning='N5 meaning',
+            jlpt_level=5,
+        )
+
+        call_command('add_missing_n4_vocab', source=source_path)
+        call_command('add_missing_n4_vocab', source=source_path)
+
+        exact_match.refresh_from_db()
+        split_match.refresh_from_db()
+        self.assertEqual(Vocab.objects.filter(jlpt_level=4).count(), 581)
+        self.assertEqual(exact_match.meaning, 'existing meaning is left unchanged')
+        self.assertEqual(exact_match.word_type, None)
+        self.assertEqual(split_match.word, f"{source_rows[1]['kanji']}ご")
+        self.assertEqual(split_match.reading, '1')
+        self.assertEqual(Vocab.objects.filter(jlpt_level=5).count(), 1)
+        self.assertTrue(Vocab.objects.filter(pk=n5_vocab.pk).exists())
+
+    def test_repeated_unmatched_source_identity_aborts_without_writes(self):
+        source_rows = self._source_rows()
+        source_rows[1] = {
+            **source_rows[0],
+            'no': source_rows[1]['no'],
+            'arti': 'another sense',
+        }
+        source_path = self._write_source(source_rows)
+        existing = Vocab.objects.create(
+            word='keep',
+            reading='keep',
+            meaning='unchanged',
+            jlpt_level=4,
+        )
+
+        with self.assertRaises(CommandError):
+            call_command('add_missing_n4_vocab', source=source_path)
+
+        existing.refresh_from_db()
+        self.assertEqual(existing.meaning, 'unchanged')
+        self.assertEqual(Vocab.objects.filter(jlpt_level=4).count(), 1)

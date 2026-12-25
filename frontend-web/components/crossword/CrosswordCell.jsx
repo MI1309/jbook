@@ -30,7 +30,7 @@ export const CrosswordCell = ({
     return (
       <div
         style={{ width: cellSize, height: cellSize }}
-        className="bg-gradient-to-br from-slate-200/80 via-sky-100/70 to-emerald-100/80 dark:from-slate-800/80 dark:via-slate-700/70 dark:to-emerald-950/60 border border-white/40 dark:border-white/10"
+        className="border border-slate-700/10 bg-slate-800 shadow-inner dark:border-black/20 dark:bg-slate-950"
       />
     );
   }

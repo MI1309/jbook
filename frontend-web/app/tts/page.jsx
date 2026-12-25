@@ -9,6 +9,7 @@ import { CrosswordGrid } from '../../components/crossword/CrosswordGrid';
 import { GameControls } from '../../components/crossword/GameControls';
 import { CluePanel } from '../../components/crossword/CluePanel';
 import { CompletionModal } from '../../components/crossword/CompletionModal';
+import { Sparkles } from 'lucide-react';
 
 export default function CrosswordPage() {
   const { gameState, syncUserPoints } = useGameStore();
@@ -21,34 +22,59 @@ export default function CrosswordPage() {
     }
   }, [user, syncUserPoints]);
 
+  const modeLabel = gameState.mode === 'hiragana' ? 'Hiragana' : 'Kanji';
+  const levelLabel = gameState.level ? `JLPT N${gameState.level}` : 'Semua level';
+
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[var(--background)] transition-colors duration-300 font-sans text-[var(--foreground)] selection:bg-accent-blue/20">
-      <div className="w-full max-w-7xl mx-auto py-4 sm:py-8 px-2 sm:px-4 md:px-8">
-        <header className="mb-6 sm:mb-8 text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-japanese font-black mb-3 tracking-tighter text-[var(--foreground)]">
-            テカ-テキ <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-blue to-accent-green">Silang</span>
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[var(--background)] font-sans text-[var(--foreground)] selection:bg-accent-blue/20">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-500/10 via-sky-500/5 to-transparent" />
+      <div className="relative mx-auto w-full max-w-7xl px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
+        <header className="mb-6 flex flex-col items-center text-center sm:mb-8">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent-green/20 bg-accent-green/5 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-accent-green sm:text-xs">
+            <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+            Belajar sambil bermain
+          </div>
+          <h1 className="font-japanese text-3xl font-black tracking-tight text-[var(--foreground)] sm:text-4xl md:text-5xl">
+            Teka-Teki <span className="bg-gradient-to-r from-accent-blue to-accent-green bg-clip-text text-transparent">Silang Jepang</span>
           </h1>
-          <div className="h-1 w-16 bg-gradient-to-r from-accent-blue to-accent-green rounded-full mx-auto mb-3" />
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-600 dark:text-gray-400 sm:text-base">
+            Asah kosakata Jepangmu, satu kotak dan satu kata dalam satu waktu.
+          </p>
         </header>
 
         {!gameState.grid ? (
           <LevelSelector />
         ) : (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 w-full min-w-0">
+          <div className="w-full min-w-0 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <ScoreBoard />
             
-            <div className="flex flex-col lg:flex-row gap-4 lg:gap-8 items-start relative w-full min-w-0 mt-4">
-              <div className="w-full lg:w-7/12 min-w-0 flex flex-col items-center">
+            <div className="mt-4 grid w-full min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(340px,0.85fr)] lg:gap-6">
+              <section className="min-w-0 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--card-bg)] p-3 shadow-xl shadow-slate-950/[0.04] sm:p-5">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
+                  <div>
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-green">Papan permainan</p>
+                    <h2 className="mt-1 text-lg font-black text-[var(--foreground)] sm:text-xl">Teruskan tantanganmu</h2>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full border border-accent-blue/15 bg-accent-blue/5 px-3 py-1.5 text-xs font-bold text-accent-blue">{modeLabel}</span>
+                    <span className="rounded-full border border-[var(--border-color)] bg-[var(--background)] px-3 py-1.5 text-xs font-bold text-gray-600 dark:text-gray-300">{levelLabel}</span>
+                  </div>
+                </div>
+
                 <CrosswordGrid />
                 <div className="w-full lg:hidden">
                   <CluePanel />
                 </div>
+                <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[var(--background)] px-3 py-2 text-center text-xs font-medium text-gray-600 dark:text-gray-400">
+                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-[var(--border-color)] bg-[var(--card-bg)] px-1 font-bold text-foreground">↵</span>
+                  Pilih kotak dan isi jawaban untuk melanjutkan
+                </div>
                 <GameControls />
-              </div>
-              
-              <div className="hidden lg:block w-full lg:w-5/12 min-w-0">
+              </section>
+
+              <aside className="hidden min-w-0 lg:block">
                 <CluePanel />
-              </div>
+              </aside>
             </div>
           </div>
         )}

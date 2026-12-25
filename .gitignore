@@ -15,6 +15,7 @@ temp/
 venv/
 __pycache__/
 backend/django_cache/
+django_cache/
 
 # Node Root
 node_modules/

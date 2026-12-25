@@ -48,43 +48,42 @@ export const CluePanel = () => {
     const kanjiChoices = gameState.grid.choiceBank || [...new Set(gameState.grid.words.flatMap(word => [...word.text]))];
     const isSelectedCellCorrect = gameState.grid.cells[gameState.selectedCell?.row]?.[gameState.selectedCell?.col]?.validationState === 'correct';
     const activeWord = gameState.grid?.words.find(word => word.id === activeWordId);
+    const completedCount = gameState.completedWordIds.length;
+    const totalWords = gameState.grid.words.length;
 
     return (
-      <div className="mt-4 w-full rounded-[1.5rem] border border-blue-200 bg-gradient-to-br from-white via-blue-50/70 to-sky-100/60 p-4 shadow-lg shadow-blue-950/5 sm:p-6 lg:mt-0 dark:border-blue-800/70 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/50">
-        <div className="mb-4 flex items-center justify-between border-b border-blue-200/80 pb-3 dark:border-blue-800/60">
+      <div className="w-full rounded-3xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 shadow-lg shadow-slate-950/[0.04] sm:p-5">
+        <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--border-color)] pb-4">
           <div>
-            <h3 className="text-lg font-black text-blue-800 dark:text-sky-300">Pilihan Jawaban</h3>
-            <p className="mt-0.5 text-xs font-semibold text-slate-600 dark:text-slate-300">Pilih satu kanji untuk mengisi kotak aktif</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-accent-blue">Mode kanji</p>
+            <h3 className="mt-1 text-lg font-black text-foreground">Pilih jawaban</h3>
+            <p className="mt-1 text-xs font-medium text-gray-600 dark:text-gray-400">Ketuk karakter untuk mengisi kotak aktif.</p>
           </div>
-          {activeWordId && (
-            <span className="rounded-full border border-blue-200 bg-blue-600 px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-white shadow-sm dark:border-sky-700 dark:bg-sky-500">
-              {gameState.selectedDirection === 'across' ? 'Mendatar' : 'Menurun'}
-            </span>
-          )}
+          <span className="shrink-0 rounded-full bg-accent-green/10 px-3 py-1.5 text-xs font-black text-accent-green">{completedCount}/{totalWords}</span>
         </div>
 
         {activeWord && (
-          <div className="mb-4 hidden rounded-xl border border-blue-200 bg-blue-600/[0.08] p-3 lg:block dark:border-blue-800/70 dark:bg-blue-500/10">
+          <div className="mb-4 rounded-2xl border border-accent-blue/15 bg-accent-blue/[0.05] p-3.5">
             <div className="mb-1 flex items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 dark:text-sky-300">
+              <span className="text-[10px] font-black uppercase tracking-wider text-accent-blue">
                 {gameState.selectedDirection === 'across' ? 'Mendatar' : 'Menurun'}
               </span>
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">({activeWord.text.length} kotak)</span>
+              <span className="text-[10px] font-semibold text-gray-500">· {activeWord.text.length} kotak</span>
             </div>
-            <div className="text-sm font-bold leading-snug text-slate-900 dark:text-slate-100">
+            <div className="text-sm font-bold leading-snug text-foreground">
               {activeWord.clue}
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 sm:gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 sm:gap-2.5 xl:grid-cols-4">
           {kanjiChoices.map(char => (
             <button
               key={char}
               type="button"
               onClick={() => inputChar(char)}
               disabled={gameState.isCompleted || isSelectedCellCorrect}
-              className="flex h-14 items-center justify-center rounded-xl border-2 border-blue-200 bg-white text-2xl font-japanese font-black text-blue-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-600 hover:text-white hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-16 dark:border-blue-800/80 dark:bg-slate-900 dark:text-sky-100 dark:hover:border-sky-400 dark:hover:bg-sky-500 dark:hover:text-white"
+              className="flex h-14 items-center justify-center rounded-2xl border border-[var(--border-color)] bg-[var(--background)] text-2xl font-japanese font-black text-foreground shadow-sm transition duration-150 hover:-translate-y-0.5 hover:border-accent-blue/50 hover:bg-accent-blue/10 hover:text-accent-blue hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:h-16"
               aria-label={`Pilih kanji ${char}`}
             >
               {char}
@@ -124,64 +123,79 @@ export const CluePanel = () => {
       <div 
         key={word.id}
         ref={el => clueRefs.current[word.id] = el}
-        onClick={() => selectCell(word.startRow, word.startCol)}
         className={twMerge(clsx(
-          "flex items-start gap-2 p-2 rounded-lg cursor-pointer transition-colors text-sm",
-          isActive ? "bg-accent-blue/10" : isCompleted ? "bg-accent-green/5" : "hover:bg-[var(--background)]"
+          "flex items-start gap-1 rounded-xl border border-transparent p-1 text-sm transition duration-150",
+          isActive ? "border-accent-blue/20 bg-accent-blue/[0.07] shadow-sm" : isCompleted ? "bg-accent-green/[0.05]" : "hover:border-[var(--border-color)] hover:bg-[var(--background)]"
         ))}
       >
-        <div className="font-bold min-w-[24px] text-gray-600 dark:text-gray-400">{cellNum}.</div>
-        <div className={clsx("flex-1", isCompleted && "line-through font-medium")}>
-          <div className={clsx("font-bold", isCompleted ? "text-gray-600 dark:text-gray-400" : "text-foreground")}>{word.clue}</div>
-          <div className="flex items-center gap-2 mt-1">
-            {gameState.mode !== 'kanji' && hasKanji && (
-              <span 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  toast.info(
-                    <div>
-                      <div className="font-bold text-lg">{word.word}</div>
-                      <div className="text-[10px] opacity-80 uppercase tracking-widest mt-1">
-                        JLPT N{word.level || gameState.level}
-                      </div>
-                    </div>,
-                    { icon: "🧧" }
-                  );
-                }}
-                className="text-accent-blue font-bold bg-accent-blue/10 px-1.5 py-0.5 rounded text-[10px] cursor-help"
-              >
-                {word.word}
-              </span>
-            )}
-            <span className="text-gray-600 dark:text-gray-400 text-[10px]">({word.text.length} kotak)</span>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={() => selectCell(word.startRow, word.startCol)}
+          aria-current={isActive ? 'true' : undefined}
+          className="flex min-w-0 flex-1 items-start gap-2.5 rounded-lg p-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-blue"
+        >
+          <span className={clsx("flex h-6 min-w-6 items-center justify-center rounded-lg text-[11px] font-black", isActive ? "bg-accent-blue text-white" : "bg-[var(--background)] text-gray-600 dark:text-gray-400")}>{cellNum}</span>
+          <span className={clsx("min-w-0 flex-1", isCompleted && "line-through font-medium")}>
+            <span className={clsx("block font-semibold leading-snug", isCompleted ? "text-gray-600 dark:text-gray-400" : "text-foreground")}>{word.clue}</span>
+            <span className="mt-1 flex items-center gap-2">
+              {gameState.mode !== 'kanji' && hasKanji && (
+                <span 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toast.info(
+                      <div>
+                        <div className="font-bold text-lg">{word.word}</div>
+                        <div className="text-[10px] opacity-80 uppercase tracking-widest mt-1">
+                          JLPT N{word.level || gameState.level}
+                        </div>
+                      </div>,
+                      { icon: "🧧" }
+                    );
+                  }}
+                  className="text-accent-blue font-bold bg-accent-blue/10 px-1.5 py-0.5 rounded text-[10px] cursor-help"
+                >
+                  {word.word}
+                </span>
+              )}
+              <span className="text-gray-600 dark:text-gray-400 text-[10px]">{word.text.length} kotak</span>
+            </span>
+          </span>
+        </button>
         {hasKanji && (
           <button 
             onClick={(e) => handleTTS(word, e)}
-            className="p-1 text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors"
+            className="mt-1 rounded-lg p-2 text-gray-600 transition-colors hover:bg-accent-blue/10 hover:text-accent-blue dark:text-gray-400"
             title="Dengarkan pengucapan Kanji"
+            aria-label={`Dengarkan ${word.word}`}
           >
             <Volume2 size={16} />
           </button>
         )}
-        {isCompleted && <span className="text-green-500 font-bold">✓</span>}
+        {isCompleted && <span className="mr-1 mt-2 text-green-500" aria-label="Selesai">✓</span>}
       </div>
     );
   };
 
   return (
-    <div className="hidden lg:flex flex-col md:flex-row gap-4 w-full p-3 sm:p-4 bg-[var(--card-bg)] rounded-[1.5rem] shadow-sm border border-[var(--border-color)] mt-4 lg:mt-0">
-      <div className="flex-1">
-        <h3 className="text-lg font-bold mb-3 text-accent-blue border-b border-[var(--border-color)] pb-2">Across (Mendatar)</h3>
-        <div className="space-y-1 max-h-[200px] md:max-h-[400px] overflow-y-auto pr-2 custom-scrollbar scroll-smooth">
+    <div className="flex w-full flex-col gap-5 rounded-3xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 shadow-lg shadow-slate-950/[0.04] sm:p-5 lg:flex-row lg:gap-4">
+      <div className="min-w-0 flex-1">
+        <h3 className="mb-3 flex items-center gap-2 border-b border-[var(--border-color)] pb-3 text-sm font-black text-accent-blue">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-blue/10">→</span>
+          Mendatar
+          <span className="ml-auto rounded-full bg-[var(--background)] px-2 py-1 text-[10px] text-gray-500">{acrossWords.filter(word => word.isCompleted).length}/{acrossWords.length}</span>
+        </h3>
+        <div className="max-h-56 space-y-1 overflow-y-auto pr-1 scroll-smooth lg:max-h-[min(60vh,520px)] lg:pr-2">
           {acrossWords.map(renderClue)}
         </div>
       </div>
       
-      <div className="flex-1">
-        <h3 className="text-lg font-bold mb-3 text-accent-blue border-b border-[var(--border-color)] pb-2">Down (Menurun)</h3>
-        <div className="space-y-1 max-h-[200px] md:max-h-[400px] overflow-y-auto pr-2 custom-scrollbar scroll-smooth">
+      <div className="min-w-0 flex-1">
+        <h3 className="mb-3 flex items-center gap-2 border-b border-[var(--border-color)] pb-3 text-sm font-black text-accent-green">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-green/10">↓</span>
+          Menurun
+          <span className="ml-auto rounded-full bg-[var(--background)] px-2 py-1 text-[10px] text-gray-500">{downWords.filter(word => word.isCompleted).length}/{downWords.length}</span>
+        </h3>
+        <div className="max-h-56 space-y-1 overflow-y-auto pr-1 scroll-smooth lg:max-h-[min(60vh,520px)] lg:pr-2">
           {downWords.map(renderClue)}
         </div>
       </div>

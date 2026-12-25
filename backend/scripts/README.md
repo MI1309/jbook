@@ -75,6 +75,12 @@ Run from `backend/` with `python manage.py import_jlpt_n5_source --dry-run` to v
 
 The command updates matching N5 records in place (including meaning and `word_type` from the source), adds missing source rows, and removes obsolete N5 rows so the final N5 set exactly matches the source. It preserves IDs and existing relations for matched records, leaves N4 and other levels untouched, rejects duplicate source entries, and refuses to delete obsolete rows that still have related learning or curriculum data. Re-running it is idempotent.
 
+## Add Missing Curated N4 Vocabulary
+
+Run from `backend/` with `python manage.py add_missing_n4_vocab --dry-run` to compare the 581 entries in `../dataset_jbook/jlpt_n4_kosakata.json` without writing. Run `python manage.py add_missing_n4_vocab` to add entries not already present by word and reading.
+
+Existing N4 rows are never updated or deleted; matching entries are skipped, including words whose old reading was split across the word and reading fields when the source meaning confirms the match. New entries keep the source meaning and `word_type`. The command rejects repeated source word/reading identities that are not already in the database.
+
 ## Future Management Command Candidates
 
 Prioritize repeatable Django ORM imports, syncs, and cleanup operations, after comparing input contracts and behavior with existing commands: `cleanup_duplicates.py`, `cleanup_n4_vocab.py`, `import_jsho_batch.py`, `import_kotoba_ji_to_tadoshi.py`, `import_n4.py`, `fix_svg.py`, `insert_svg.py`, the grammar/vocab/Kanji/particle/Minna population scripts, `populate_kanji_types.py`, `sync_pdf_vocab.py`, `batch_translate.py`, `cleanup_vocab.py`, `sync_n5.py`, and `translate_vocab.py`. Related commands already exist for some work, including `cleanup_n4_kotoba`, `import_bunpo`, `populate_kanji`, and `translate_vocab`; do not assume they are behaviorally interchangeable. No migration or file move is part of this inventory step.

@@ -112,23 +112,23 @@ export const CrosswordGrid = () => {
 
   return (
     <div ref={containerRef} className="w-full max-w-full min-w-0 flex flex-col items-center">
-      {activeWord && (
-        <div className="lg:hidden w-full bg-accent-blue/10 border border-accent-blue/20 p-3 sm:p-4 mb-4 rounded-2xl shadow-sm animate-in fade-in slide-in-from-top-2">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="font-bold text-accent-blue bg-[var(--background)] border border-[var(--border-color)] px-2 py-0.5 rounded text-[10px] sm:text-xs uppercase tracking-widest">
+      {activeWord && gameState.mode !== 'kanji' && (
+        <div className="mb-4 w-full animate-in fade-in slide-in-from-top-2 rounded-2xl border border-accent-blue/20 bg-accent-blue/[0.06] p-3 shadow-sm sm:p-4 lg:hidden">
+          <div className="mb-1 flex items-center gap-2">
+            <span className="rounded-full border border-accent-blue/15 bg-[var(--card-bg)] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-accent-blue sm:text-xs">
               {gameState.selectedDirection === 'across' ? 'Mendatar' : 'Menurun'}
             </span>
-            <span className="text-[10px] sm:text-xs text-gray-500 font-medium">({activeWord.text.length} kotak)</span>
+            <span className="text-[10px] font-semibold text-gray-500 sm:text-xs">{activeWord.text.length} kotak</span>
           </div>
-          <div className="font-bold text-foreground text-base sm:text-lg leading-tight">
+          <div className="text-base font-bold leading-tight text-foreground sm:text-lg">
             {activeWord.clue}
           </div>
         </div>
       )}
 
-      <div className="w-full max-w-full overflow-hidden flex justify-center">
+      <div className="flex w-full max-w-full justify-center overflow-x-auto rounded-2xl bg-[var(--background)]/70 p-2">
         <div 
-          className="grid gap-px bg-[var(--border-color)] p-px rounded-sm shadow-xl"
+          className="grid gap-px rounded-xl border border-slate-400/40 bg-slate-300/80 p-px shadow-xl shadow-slate-950/10 dark:border-slate-700 dark:bg-slate-700/80"
           style={{ 
             gridTemplateColumns: `repeat(${gameState.grid.width}, ${cellSize}px)`,
             gridTemplateRows: `repeat(${gameState.grid.height}, ${cellSize}px)`,
