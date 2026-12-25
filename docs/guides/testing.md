@@ -62,6 +62,7 @@ Uji batas route visual frontend yang harus tetap dikecualikan:
 ```bash
 cd frontend-web
 npm run test:frontend-refresh
+npm run test:markdown
 ```
 
 **Rencana Test Case Frontend (Cypress/Jest):**

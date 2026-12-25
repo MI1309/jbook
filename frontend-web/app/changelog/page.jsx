@@ -1,21 +1,75 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { 
   ArrowLeft, 
   Sparkles, 
-  Bug, 
-  Zap, 
-  Calendar, 
-  Tag, 
-  CheckCircle2,
-  Filter
+  Bug,
+  Zap,
+  Calendar,
+  Tag,
 } from "lucide-react";
 import changelogData from "@/data/changelog.json";
+import { API_URL } from "@/lib/api";
+import MarkdownContent from "@/components/common/MarkdownContent";
+
+const categoryMetadata = {
+  feature: { label: "Fitur Baru", color: "emerald" },
+  fix: { label: "Perbaikan Bug", color: "rose" },
+  improvement: { label: "Peningkatan", color: "sky" },
+};
+
+function normalizeRelease(release) {
+  const metadata = categoryMetadata[release.category] || categoryMetadata.feature;
+  const releaseDate = release.release_date || "";
+  const parsedDate = releaseDate ? new Date(`${releaseDate}T00:00:00`) : null;
+  return {
+    ...release,
+    date: parsedDate && !Number.isNaN(parsedDate.getTime())
+      ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(parsedDate)
+      : release.date,
+    release_date: releaseDate,
+    categories: [{
+      type: release.category,
+      label: metadata.label,
+      color: metadata.color,
+      markdown: release.markdown,
+      items: [],
+    }],
+  };
+}
 
 export default function ChangelogPage() {
   const [selectedFilter, setSelectedFilter] = useState("all");
+  const [releases, setReleases] = useState(changelogData);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_URL}/content/changelog`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Changelog request failed (${response.status})`);
+        return response.json();
+      })
+      .then((publishedReleases) => {
+        if (!Array.isArray(publishedReleases)) throw new Error("Invalid changelog response");
+        if (cancelled) return;
+        const dynamicReleases = publishedReleases.map(normalizeRelease);
+        const dynamicVersions = new Set(dynamicReleases.map((release) => release.version));
+        setReleases([...dynamicReleases, ...changelogData.filter((release) => !dynamicVersions.has(release.version))]);
+        setLoadError(false);
+      })
+      .catch((error) => {
+        console.error("[jbook] Could not load published changelog releases:", error);
+        if (!cancelled) {
+          setReleases(changelogData);
+          setLoadError(true);
+        }
+      });
+
+    return () => { cancelled = true; };
+  }, []);
 
   const filterOptions = [
     { id: "all", label: "Semua Catatan", icon: Tag },
@@ -51,6 +105,11 @@ export default function ChangelogPage() {
   return (
     <div className="min-h-screen bg-background text-foreground py-12 px-4 sm:px-6 lg:px-8 transition-colors">
       <div className="max-w-4xl mx-auto">
+        {loadError && (
+          <p role="status" className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-foreground">
+            Rilis terbaru belum dapat dimuat. Arsip changelog ditampilkan sementara.
+          </p>
+        )}
         {/* Navigation & Header */}
         <div className="mb-10">
           <Link
@@ -101,7 +160,7 @@ export default function ChangelogPage() {
 
         {/* Timeline Container */}
         <div className="relative border-l-2 border-border/80 ml-3 sm:ml-6 pl-6 sm:pl-8 space-y-12">
-          {changelogData.map((release, relIdx) => {
+          {releases.map((release, relIdx) => {
             // Filter categories based on selection
             const visibleCategories = release.categories.filter((cat) => {
               if (selectedFilter === "all") return true;
@@ -141,7 +200,7 @@ export default function ChangelogPage() {
 
                   <div className="flex items-center text-xs text-muted-foreground gap-1 ml-auto">
                     <Calendar className="w-3.5 h-3.5" />
-                    <time>{release.date}</time>
+                    <time dateTime={release.release_date || undefined}>{release.date}</time>
                   </div>
                 </div>
 
@@ -167,7 +226,9 @@ export default function ChangelogPage() {
                             <span>{category.label}</span>
                           </div>
 
-                          <ul className="space-y-2 pl-1">
+                          {category.markdown ? (
+                            <MarkdownContent source={category.markdown} />
+                          ) : <ul className="space-y-2 pl-1">
                             {category.items.map((item, itemIdx) => {
                               const isObj = typeof item === "object" && item !== null;
                               const text = isObj ? item.text : item;
@@ -194,7 +255,7 @@ export default function ChangelogPage() {
                                 </li>
                               );
                             })}
-                          </ul>
+                          </ul>}
                         </div>
                       );
                     })}

@@ -1,6 +1,7 @@
 from typing import List, Optional, Union
 from uuid import UUID
 from django.contrib.auth import get_user_model
+from django.db import IntegrityError
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from ninja import Router, Schema, File
@@ -12,10 +13,10 @@ import csv
 import json
 import mimetypes
 import os
-from datetime import datetime
+from datetime import date, datetime
 from django.http import HttpResponse
 from django.conf import settings
-from .models import Kanji, Grammar, GrammarSentence, Blog, JLPTLevel, Vocab, WordType, Particle, Announcement, MediaAttachment, FeatureSetting
+from .models import Kanji, Grammar, GrammarSentence, Blog, JLPTLevel, Vocab, WordType, Particle, Announcement, ChangelogRelease, MediaAttachment, FeatureSetting
 from users.models import TTSPointSession
 from .grammar_relations import serialize_grammar, serialize_grammars
 from users.api import AuthBearer
@@ -931,6 +932,72 @@ class AnnouncementSchema(AnnouncementCreateSchema):
     created_at: datetime
     updated_at: datetime
     model_config = {"from_attributes": True}
+
+class ChangelogReleaseCreateSchema(BaseModel):
+    version: str = Field(..., max_length=40, pattern=r"^[A-Za-z0-9][A-Za-z0-9.+-]{0,39}$")
+    title: str = Field(..., min_length=1, max_length=255)
+    summary: str = Field(..., min_length=1, max_length=1000)
+    markdown: str = Field(..., min_length=1, max_length=50000)
+    category: str = Field('feature', pattern=r"^(feature|fix|improvement)$")
+    badge: str = Field('', max_length=80)
+    release_date: date
+    is_published: bool = False
+
+class ChangelogReleaseSchema(ChangelogReleaseCreateSchema):
+    id: int
+    created_at: datetime
+    updated_at: datetime
+    model_config = {"from_attributes": True}
+
+@router.get("/changelog", auth=AdminAuth(), response=List[ChangelogReleaseSchema])
+def admin_list_changelog(request):
+    return ChangelogRelease.objects.all()
+
+@router.post("/changelog", auth=AdminAuth(), response=ChangelogReleaseSchema)
+@rate_limit(key='user', rate='30/m')
+def admin_create_changelog(request, payload: ChangelogReleaseCreateSchema):
+    try:
+        return ChangelogRelease.objects.create(**payload.dict())
+    except IntegrityError:
+        raise HttpError(409, "Versi changelog tersebut sudah digunakan.")
+
+@router.get("/changelog/{release_id}", auth=AdminAuth(), response=ChangelogReleaseSchema)
+def admin_get_changelog(request, release_id: int):
+    return get_object_or_404(ChangelogRelease, id=release_id)
+
+@router.put("/changelog/{release_id}", auth=AdminAuth(), response=ChangelogReleaseSchema)
+@rate_limit(key='user', rate='30/m')
+def admin_update_changelog(request, release_id: int, payload: ChangelogReleaseCreateSchema):
+    release = get_object_or_404(ChangelogRelease, id=release_id)
+    for key, value in payload.dict().items():
+        setattr(release, key, value)
+    try:
+        release.save()
+    except IntegrityError:
+        raise HttpError(409, "Versi changelog tersebut sudah digunakan.")
+    return release
+
+@router.delete("/changelog/{release_id}", auth=AdminAuth())
+@rate_limit(key='user', rate='10/m')
+def admin_delete_changelog(request, release_id: int):
+    release = get_object_or_404(ChangelogRelease, id=release_id)
+    release.delete()
+    return {"success": True}
+
+@router.get("/changelog/{release_id}/export", auth=AdminAuth())
+def admin_export_changelog(request, release_id: int):
+    release = get_object_or_404(ChangelogRelease, id=release_id)
+    markdown = (
+        f"# {release.title}\n\n"
+        f"**Versi:** {release.version}  \n"
+        f"**Tanggal:** {release.release_date.isoformat()}  \n"
+        f"**Kategori:** {release.get_category_display()}\n\n"
+        f"{release.summary}\n\n"
+        f"{release.markdown.rstrip()}\n"
+    )
+    response = HttpResponse(markdown, content_type='text/markdown; charset=utf-8')
+    response['Content-Disposition'] = f'attachment; filename="changelog-{release.version}.md"'
+    return response
 
 # Announcement CRUD
 @router.get("/announcements", auth=AdminAuth(), response=List[AnnouncementSchema])

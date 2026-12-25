@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from ninja.security import HttpBearer
 from core.decorators import rate_limit
 from django.conf import settings
-from .models import Kanji, Grammar, Blog, ContentSuggestion, Announcement, Vocab, FeatureSetting, CurriculumLevel, ReferenceBook, CurriculumUnit
+from .models import Kanji, Grammar, Blog, ContentSuggestion, Announcement, ChangelogRelease, Vocab, FeatureSetting, CurriculumLevel, ReferenceBook, CurriculumUnit
 from .grammar_relations import serialize_grammar, serialize_grammars
 from django.shortcuts import get_object_or_404
 from django.db.models import F, Q
@@ -19,6 +19,15 @@ from django.http import HttpResponse
 from users.api import AuthBearer
 
 router = Router()
+
+@router.get("/changelog")
+@rate_limit(key='ip', rate='200/m')
+def public_changelog(request):
+    return list(
+        ChangelogRelease.objects
+        .filter(is_published=True)
+        .values('id', 'version', 'title', 'summary', 'markdown', 'category', 'badge', 'release_date')
+    )
 
 def get_disabled_kanji_levels():
     setting = FeatureSetting.objects.filter(key='kanji_visibility').first()
@@ -179,8 +188,9 @@ def kanji_sitemap(request):
             "meaning": kanji.meaning,
             "onyomi": kanji.onyomi,
             "kunyomi": kanji.kunyomi,
+            "jlpt_level": kanji.jlpt_level,
         }
-        for kanji in Kanji.objects.all().only('id', 'character', 'meaning', 'onyomi', 'kunyomi')
+        for kanji in Kanji.objects.all().only('id', 'character', 'meaning', 'onyomi', 'kunyomi', 'jlpt_level')
     ]
 
 

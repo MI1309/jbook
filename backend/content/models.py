@@ -261,6 +261,29 @@ class Announcement(models.Model):
     def __str__(self):
         return f"{self.title} ({self.get_type_display()})"
 
+class ChangelogRelease(models.Model):
+    CATEGORIES = [
+        ('feature', 'Fitur Baru'),
+        ('fix', 'Perbaikan Bug'),
+        ('improvement', 'Peningkatan'),
+    ]
+    version = models.CharField(max_length=40, unique=True)
+    title = models.CharField(max_length=255)
+    summary = models.CharField(max_length=1000)
+    markdown = models.TextField()
+    category = models.CharField(max_length=20, choices=CATEGORIES, default='feature')
+    badge = models.CharField(max_length=80, blank=True)
+    release_date = models.DateField()
+    is_published = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-release_date', '-created_at']
+
+    def __str__(self):
+        return f"{self.version} - {self.title}"
+
 class QuestionType(models.TextChoices):
     FILL_BLANK    = 'fill_blank',     'Fill in the Blank'
     CONTEXT_MATCH = 'context_match',  'Context Match'

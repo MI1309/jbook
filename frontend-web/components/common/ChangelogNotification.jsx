@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import changelogData from '@/data/changelog.json';
+import { API_URL } from '@/lib/api';
+import { isFrontendRefreshExcluded } from '@/lib/frontend-refresh.mjs';
 
 const STORAGE_KEY = 'jbook_last_seen_changelog_version';
 
@@ -14,39 +16,68 @@ export default function ChangelogNotification() {
 
     useEffect(() => {
         if (!changelogData || changelogData.length === 0) return;
-        const latest = changelogData[0];
-        setLatestRelease(latest);
+        let cancelled = false;
+        let timer;
+        const updateNotification = async () => {
+            let latest = changelogData[0];
+            if (!isFrontendRefreshExcluded(pathname)) {
+                try {
+                    const response = await fetch(`${API_URL}/content/changelog`, { cache: 'no-store' });
+                    if (!response.ok) throw new Error(`Changelog request failed (${response.status})`);
+                    const releases = await response.json();
+                    if (!Array.isArray(releases)) throw new Error('Invalid changelog response');
+                    if (releases[0]) {
+                        latest = {
+                            version: releases[0].version,
+                            title: releases[0].title,
+                            description: releases[0].summary,
+                            date: releases[0].release_date,
+                        };
+                    }
+                } catch (error) {
+                    console.error('[jbook] Could not load latest changelog notification:', error);
+                }
+            }
+            if (cancelled) return;
+            setLatestRelease(latest);
 
-        // Jika user sedang berada di halaman changelog, otomatis tandai versi ini sudah dilihat
-        if (pathname === '/changelog') {
+            if (pathname === '/changelog') {
+                try {
+                    localStorage.setItem(STORAGE_KEY, latest.version);
+                } catch (error) {
+                    console.warn('[jbook] Could not save last-seen changelog version:', error);
+                }
+                setIsOpen(false);
+                return;
+            }
+
             try {
-                localStorage.setItem(STORAGE_KEY, latest.version);
-            } catch (e) {
-                // Ignore storage errors
+                const lastSeen = localStorage.getItem(STORAGE_KEY);
+                if (lastSeen !== latest.version) {
+                    timer = setTimeout(() => {
+                        if (!cancelled) setIsOpen(true);
+                    }, 1200);
+                } else {
+                    setIsOpen(false);
+                }
+            } catch (error) {
+                console.warn('[jbook] Could not read last-seen changelog version:', error);
             }
-            return;
-        }
-
-        try {
-            const lastSeen = localStorage.getItem(STORAGE_KEY);
-            // Jika belum pernah lihat atau ada versi baru yang berbeda
-            if (lastSeen !== latest.version) {
-                // Beri sedikit jeda agar tidak mengagetkan saat baru membuka website
-                const timer = setTimeout(() => {
-                    setIsOpen(true);
-                }, 1200);
-                return () => clearTimeout(timer);
-            }
-        } catch (e) {
-            // Ignore storage errors
-        }
+        };
+        updateNotification();
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
     }, [pathname]);
 
     const handleDismiss = () => {
         if (latestRelease) {
             try {
                 localStorage.setItem(STORAGE_KEY, latestRelease.version);
-            } catch (e) {}
+            } catch (error) {
+                console.warn('[jbook] Could not save last-seen changelog version:', error);
+            }
         }
         setIsOpen(false);
     };

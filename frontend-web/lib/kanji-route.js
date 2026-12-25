@@ -1,5 +1,6 @@
 import { toHiragana, toRomaji } from 'wanakana';
 import { API_URL, getKanjiDetail, getKanjiList } from '@/lib/api';
+import { findKanjiCandidate, kanjiMatchesLevel } from '@/lib/kanji-route-match.mjs';
 
 export function getKanjiReadingSlug(kanji) {
     const kunyomi = (kanji?.kunyomi || []).find(value => String(value || '').trim());
@@ -83,30 +84,25 @@ export async function findKanji(routeValue, levelNumber = null) {
     const decodedValue = decodeURIComponent(String(routeValue).trim());
 
     if (isDatabaseId(decodedValue)) {
-        return getKanjiDetail(decodedValue);
+        const detail = await getKanjiDetail(decodedValue);
+        return kanjiMatchesLevel(detail, levelNumber) ? detail : null;
     }
 
     const matchInList = (list) => {
-        const scoped = levelNumber
-            ? list.filter(k => !k.jlpt_level || Number(k.jlpt_level) === Number(levelNumber))
-            : list;
-        const candidates = scoped.length ? scoped : list;
-
-        return (
-            candidates.find(kanji => getKanjiSlug(kanji) === decodedValue)
-            || candidates.find(kanji => getLegacyMeaningKanjiSlug(kanji) === decodedValue)
-            || candidates.find(kanji => kanji.character === decodedValue)
-            || candidates.find(kanji => getLegacyKanjiSlug(kanji) === decodedValue)
-            || candidates.find(kanji => getCharacterKanjiSlug(kanji) === decodedValue)
-            || null
-        );
+        return findKanjiCandidate(list, levelNumber, [
+            kanji => getKanjiSlug(kanji) === decodedValue,
+            kanji => getLegacyMeaningKanjiSlug(kanji) === decodedValue,
+            kanji => kanji.character === decodedValue,
+            kanji => getLegacyKanjiSlug(kanji) === decodedValue,
+            kanji => getCharacterKanjiSlug(kanji) === decodedValue,
+        ]);
     };
 
     let matchingKanji = null;
 
     try {
         const response = await fetch(`${API_URL}/content/kanji/sitemap`, {
-            next: { revalidate: 86400 },
+            cache: 'no-store',
         });
         if (response.ok) {
             const kanjiIndex = await response.json();
@@ -131,5 +127,6 @@ export async function findKanji(routeValue, levelNumber = null) {
 
     // Ambil data detail penuh (termasuk svg_data, contoh kata kotoba, radikal, dll)
     const detail = await getKanjiDetail(matchingKanji.id);
+    if (detail && !kanjiMatchesLevel(detail, levelNumber)) return null;
     return detail || matchingKanji;
 }

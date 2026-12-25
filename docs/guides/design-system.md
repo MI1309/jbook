@@ -22,6 +22,12 @@ The Kanji, Bunpo, and Kotoba route trees are intentionally excluded, including t
 
 The refresh scope provides a keyboard skip link, visible focus treatment, native light/dark control color schemes, and reduced-motion support. It is deliberately route-scoped: global defaults must not silently restyle excluded routes.
 
+## Changelog Markdown
+
+Admins manage releases at `/admin/changelog`. A release has version, title, summary, date, category, optional badge, Markdown body, and draft/published status. The body editor has a preview and supports headings, paragraphs, ordered/unordered lists, blockquotes, links, emphasis, inline code, and fenced code blocks. Raw HTML is rendered as text; links are restricted to HTTP(S), mailto, and safe relative URLs. Admins can export each release as a `.md` file.
+
+The public timeline and update notification read published releases from `GET /api/content/changelog`. The historic `frontend-web/data/changelog.json` remains as the archive/fallback; database releases with a matching version replace the archived entry in the public timeline. Add future releases through the admin UI instead of editing the JSON file.
+
 ## Making a change
 
 1. Change semantic colors in matching light and dark `--ui-*` tokens.

@@ -10,7 +10,7 @@ from django.contrib.auth import get_user_model
 from ninja_jwt.tokens import RefreshToken
 from users.models import TTSPointSession
 
-from .models import FeatureSetting, Vocab, Kanji, Grammar, GrammarSentence, WordType, CurriculumLevel, ReferenceBook, CurriculumUnit, Particle
+from .models import FeatureSetting, Vocab, Kanji, Grammar, GrammarSentence, WordType, CurriculumLevel, ReferenceBook, CurriculumUnit, Particle, ChangelogRelease
 from .admin_api import _save_bunpo_sentences
 from .grammar_relations import generate_bunpo_slug
 
@@ -414,6 +414,112 @@ class AdminStatsTests(TestCase):
         self.assertEqual(payload['kanji_count'], 0)
         self.assertEqual(payload['tts_session_count'], 1)
 
+class ChangelogReleaseApiTests(TestCase):
+    def setUp(self):
+        self.admin = get_user_model().objects.create_user(username='changelog-admin', is_staff=True)
+        self.token = RefreshToken.for_user(self.admin).access_token
+        self.headers = {'HTTP_AUTHORIZATION': f'Bearer {self.token}'}
+
+    def payload(self, **overrides):
+        return {
+            'version': 'v2.0.0',
+            'title': 'Rilis Baru',
+            'summary': 'Ringkasan pembaruan.',
+            'markdown': '## Fitur baru\n\n- Markdown **didukung**.',
+            'category': 'feature',
+            'badge': 'Terbaru',
+            'release_date': '2026-12-25',
+            'is_published': False,
+            **overrides,
+        }
+
+    def test_public_endpoint_only_returns_published_releases(self):
+        ChangelogRelease.objects.create(**self.payload())
+        published = ChangelogRelease.objects.create(**self.payload(
+            version='v1.9.0',
+            is_published=True,
+        ))
+
+        response = self.client.get('/api/content/changelog', secure=True)
+
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual([release['version'] for release in response.json()], ['v1.9.0'])
+        self.assertEqual(response.json()[0]['id'], published.id)
+        self.assertEqual(response.json()[0]['markdown'], '## Fitur baru\n\n- Markdown **didukung**.')
+
+    def test_admin_can_create_update_publish_export_and_delete_release(self):
+        create_response = self.client.post(
+            '/api/admin/changelog',
+            data=json.dumps(self.payload()),
+            content_type='application/json',
+            secure=True,
+            **self.headers,
+        )
+        self.assertEqual(create_response.status_code, 200, create_response.content)
+        release_id = create_response.json()['id']
+
+        detail_response = self.client.get(
+            f'/api/admin/changelog/{release_id}',
+            secure=True,
+            **self.headers,
+        )
+        self.assertEqual(detail_response.status_code, 200, detail_response.content)
+
+        update_response = self.client.put(
+            f'/api/admin/changelog/{release_id}',
+            data=json.dumps(self.payload(title='Judul diperbarui', is_published=True)),
+            content_type='application/json',
+            secure=True,
+            **self.headers,
+        )
+        self.assertEqual(update_response.status_code, 200, update_response.content)
+        self.assertEqual(update_response.json()['title'], 'Judul diperbarui')
+
+        export_response = self.client.get(
+            f'/api/admin/changelog/{release_id}/export',
+            secure=True,
+            **self.headers,
+        )
+        self.assertEqual(export_response.status_code, 200, export_response.content)
+        self.assertIn('text/markdown', export_response['Content-Type'])
+        self.assertIn('## Fitur baru', export_response.content.decode())
+
+        public_response = self.client.get('/api/content/changelog', secure=True)
+        self.assertEqual(public_response.status_code, 200, public_response.content)
+        self.assertEqual(public_response.json()[0]['version'], 'v2.0.0')
+
+        delete_response = self.client.delete(
+            f'/api/admin/changelog/{release_id}',
+            secure=True,
+            **self.headers,
+        )
+        self.assertEqual(delete_response.status_code, 200, delete_response.content)
+        self.assertEqual(self.client.get('/api/content/changelog', secure=True).json(), [])
+
+    def test_non_admin_cannot_manage_releases_and_duplicate_version_is_rejected(self):
+        user = get_user_model().objects.create_user(username='changelog-user')
+        user_token = RefreshToken.for_user(user).access_token
+        user_headers = {'HTTP_AUTHORIZATION': f'Bearer {user_token}'}
+
+        forbidden_response = self.client.post(
+            '/api/admin/changelog',
+            data=json.dumps(self.payload()),
+            content_type='application/json',
+            secure=True,
+            **user_headers,
+        )
+        self.assertEqual(forbidden_response.status_code, 403, forbidden_response.content)
+
+        ChangelogRelease.objects.create(**self.payload())
+        duplicate_response = self.client.post(
+            '/api/admin/changelog',
+            data=json.dumps(self.payload()),
+            content_type='application/json',
+            secure=True,
+            **self.headers,
+        )
+        self.assertEqual(duplicate_response.status_code, 409, duplicate_response.content)
+
 
 class KanjiListApiTests(TestCase):
     def setUp(self):
@@ -450,6 +556,33 @@ class KanjiVisibilityDefaultsTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['disabled_levels'], [])
         self.assertEqual(response.json()['enabled_levels'], [1, 2, 3, 4, 5])
+
+
+class KanjiSitemapLevelTests(TestCase):
+    def test_sitemap_includes_level_for_records_with_colliding_readings(self):
+        n1 = Kanji.objects.create(
+            character='與',
+            meaning='memberi',
+            onyomi=['ヨ'],
+            kunyomi=['あた.える'],
+            strokes=14,
+            jlpt_level=1,
+        )
+        n3 = Kanji.objects.create(
+            character='与',
+            meaning='memberi',
+            onyomi=['ヨ'],
+            kunyomi=['あた.える'],
+            strokes=3,
+            jlpt_level=3,
+        )
+
+        response = self.client.get('/api/content/kanji/sitemap', secure=True)
+
+        self.assertEqual(response.status_code, 200)
+        records = {item['id']: item for item in response.json()}
+        self.assertEqual(records[str(n1.id)]['jlpt_level'], 1)
+        self.assertEqual(records[str(n3.id)]['jlpt_level'], 3)
 
 
 class BunpoVisibilityTests(TestCase):

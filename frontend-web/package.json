@@ -10,7 +10,9 @@
     "lint": "eslint",
     "test:grid": "node --test utils/gridGenerator.test.mjs",
     "test:review": "node --test lib/review-queue.test.mjs",
-    "test:frontend-refresh": "node --test lib/frontend-refresh.test.mjs"
+    "test:kanji-route": "node --test lib/kanji-route-match.test.mjs",
+    "test:frontend-refresh": "node --test lib/frontend-refresh.test.mjs",
+    "test:markdown": "node --test lib/markdown.test.mjs"
   },
   "dependencies": {
     "@react-oauth/google": "^0.13.4",

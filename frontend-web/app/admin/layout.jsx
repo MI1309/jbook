@@ -7,9 +7,10 @@ import Link from 'next/link';
 import Cookies from 'js-cookie';
 import { API_URL } from '@/lib/api';
 import { useTheme } from '@/context/ThemeContext';
+import { isFrontendRefreshExcluded } from '@/lib/frontend-refresh.mjs';
 import {
     BookOpen, ChevronLeft, ChevronRight, CircleHelp, House, LayoutDashboard,
-    Bell, Database, Download, Languages, LogOut, Menu, Mic2, Moon, Puzzle, Search, Sun, Users, X, AudioLines,
+    Bell, Database, Download, FileText, Languages, LogOut, Menu, Mic2, Moon, Puzzle, Search, Sun, Users, X, AudioLines,
 } from 'lucide-react';
 
 const navItems = [
@@ -19,6 +20,7 @@ const navItems = [
     { href: '/admin/kotoba', label: 'Kotoba', icon: AudioLines },
     { href: '/admin/particle', label: 'Bank Soal Partikel', icon: Puzzle },
     { href: '/admin/announcements', label: 'Pengumuman', icon: Bell },
+    { href: '/admin/changelog', label: 'Changelog', icon: FileText },
     { href: '/admin/custom-modules', label: 'Modul Kustom', icon: Database },
     { href: '/admin/tts', label: 'Moderasi TTS', icon: Mic2 },
     { href: '/admin/users', label: 'Users', icon: Users },
@@ -27,6 +29,10 @@ const navItems = [
 
 function Sidebar({ collapsed, onCollapse, onClose }) {
     const pathname = usePathname();
+    const isExcludedContentAdminRoute = isFrontendRefreshExcluded(pathname);
+    const visibleNavItems = navItems.filter(item => !(
+        isExcludedContentAdminRoute && item.href === '/admin/changelog'
+    ));
     const { user } = useAuth();
 
     return (
@@ -47,7 +53,7 @@ function Sidebar({ collapsed, onCollapse, onClose }) {
 
             <nav aria-label="Navigasi admin" className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
                 {!collapsed && <p className="mb-3 px-3 text-[11px] font-medium uppercase tracking-wide text-[var(--admin-muted)]">Workspace</p>}
-                {navItems.map(({ href, label, icon: Icon }) => {
+                {visibleNavItems.map(({ href, label, icon: Icon }) => {
                     const active = href === '/admin' ? pathname === href : pathname.startsWith(href);
                     return <Link key={href} href={href} onClick={onClose} title={collapsed ? label : undefined} aria-current={active ? 'page' : undefined}
                         className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-red)] ${collapsed ? 'justify-center' : ''} ${active ? 'border border-[var(--brand-red)]/20 bg-[var(--brand-red)]/10 font-medium text-[var(--brand-red)]' : 'text-[var(--admin-muted)] hover:bg-[var(--admin-hover)] hover:text-[var(--foreground)]'}`}>

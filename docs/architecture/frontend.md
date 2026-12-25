@@ -326,6 +326,8 @@ Tombol bookmark pada detail materi hanya dirender setelah status autentikasi sel
 ## 9. Admin dan Proteksi Navigasi
 
 - Admin route berada di `frontend-web/app/admin/` dan memiliki [frontend-web/app/admin/layout.jsx](../../frontend-web/app/admin/layout.jsx).
+- `/admin/changelog` menyediakan editor Markdown dengan preview, draft/publish, CRUD, dan ekspor `.md`; implementasi UI berada di `frontend-web/app/admin/changelog/` dan `frontend-web/components/admin/forms/ChangelogForm.jsx`.
+- Data rilis tersimpan di model `ChangelogRelease` (`backend/content/models.py`). Publik mengambil rilis terbit lewat `GET /api/content/changelog`; endpoint admin CRUD/export berada di `backend/content/admin_api.py`. Arsip lama tetap bersumber dari `frontend-web/data/changelog.json` sebagai fallback.
 - `/admin/bunpo` menyediakan daftar/visibilitas Bunpo dan form satuan serta bulk JSON import.
 - `ClientShell` tidak menampilkan Navbar/Footer publik pada `/admin`.
 - Akses API admin dilindungi `AdminAuth()` pada `backend/content/admin_api.py`.
