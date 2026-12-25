@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { useDebounce } from 'use-debounce';
 import { Search, X, ArrowRight, Sprout, Leaf, TreePine, Mountain, Crown, Layers, BookOpen, Compass } from 'lucide-react';
 import { KANJI_LEVELS } from '@/data/kanjiLevels';
-import { POPULAR_RADICALS, RADICALS_BY_STROKES, getRadicalInfo } from '@/lib/radicals';
 import { getKanjiHref } from '@/lib/kanji-route';
 
 const icons = { Sprout, Leaf, TreePine, Mountain, Crown };
@@ -19,8 +18,6 @@ export default function KanjiLanding({ kanjiIndex = [], counts = {} }) {
     const [query, setQuery] = useState('');
     const [debouncedQuery] = useDebounce(query, 300);
     const [showSuggestions, setShowSuggestions] = useState(false);
-    const [showAllRadicals, setShowAllRadicals] = useState(false);
-    const [selectedStrokeTab, setSelectedStrokeTab] = useState(1);
 
     useEffect(() => {
         const handleOutsidePointer = (event) => {
@@ -54,10 +51,6 @@ export default function KanjiLanding({ kanjiIndex = [], counts = {} }) {
         if (!term) return;
         setShowSuggestions(false);
         router.push(`/kanji/n5?search=${encodeURIComponent(term)}`);
-    };
-
-    const handleSelectRadical = (rad) => {
-        router.push(`/kanji/n5?radical=${encodeURIComponent(rad)}`);
     };
 
     const totalActiveKanji = Object.values(counts).reduce((acc, curr) => acc + (Number(curr) || 0), 0);
@@ -185,98 +178,6 @@ export default function KanjiLanding({ kanjiIndex = [], counts = {} }) {
                         )}
                     </div>
                 </header>
-
-                {/* Filter Radikal Panel (WAJIB Dipertahankan) */}
-                <section aria-labelledby="radicals-heading" className="border-b border-[var(--border-color)] py-6 sm:py-8">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                        <div>
-                            <p className="text-xs font-bold uppercase tracking-widest text-accent-blue">Filter Radikal (部首)</p>
-                            <h2 id="radicals-heading" className="text-lg sm:text-xl font-black text-[var(--foreground)]">
-                                Cari Kanji Berdasarkan Bentuk & Radikal
-                            </h2>
-                        </div>
-                        <button
-                            type="button"
-                            onClick={() => setShowAllRadicals(!showAllRadicals)}
-                            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] px-4 py-2 text-xs font-bold text-[var(--foreground)] transition hover:border-accent-blue/40 hover:text-accent-blue"
-                        >
-                            <span>{showAllRadicals ? 'Tutup Daftar Radikal' : 'Lihat 214 Radikal Lengkap'}</span>
-                            <span className="text-xs">{showAllRadicals ? '▲' : '▼'}</span>
-                        </button>
-                    </div>
-
-                    {/* Popular Radicals Chips */}
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                        <span className="text-xs font-bold text-gray-400 mr-1">Radikal Populer:</span>
-                        {POPULAR_RADICALS.map((rad) => {
-                            const info = getRadicalInfo(rad);
-                            return (
-                                <button
-                                    key={rad}
-                                    type="button"
-                                    onClick={() => handleSelectRadical(rad)}
-                                    title={`${info?.name || rad} (${info?.meaning || 'Radikal'})`}
-                                    className="group inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] px-3 py-2 text-base font-japanese font-black text-[var(--foreground)] transition-all hover:-translate-y-0.5 hover:border-accent-blue hover:bg-accent-blue/10 hover:text-accent-blue"
-                                >
-                                    <span>{rad}</span>
-                                    <span className="ml-1.5 hidden text-[10px] font-sans font-medium text-gray-400 group-hover:text-accent-blue sm:inline">
-                                        {info?.name}
-                                    </span>
-                                </button>
-                            );
-                        })}
-                    </div>
-
-                    {/* Extended 214 Kangxi Radicals Drawer */}
-                    {showAllRadicals && (
-                        <div className="mt-6 rounded-3xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 shadow-inner sm:p-6 animate-in fade-in zoom-in-95 duration-200">
-                            <div className="mb-4 flex flex-wrap gap-2 border-b border-[var(--border-color)] pb-4">
-                                <span className="self-center text-xs font-bold uppercase text-gray-400 mr-2">Jumlah Coretan:</span>
-                                {RADICALS_BY_STROKES.map((group) => (
-                                    <button
-                                        key={String(group.strokes)}
-                                        type="button"
-                                        onClick={() => setSelectedStrokeTab(group.strokes)}
-                                        className={`min-h-9 rounded-lg px-3 py-1 text-xs font-bold transition ${
-                                            selectedStrokeTab === group.strokes
-                                                ? 'bg-accent-blue text-white shadow-sm'
-                                                : 'border border-[var(--border-color)] bg-[var(--background)] text-gray-600 dark:text-gray-300 hover:text-accent-blue'
-                                        }`}
-                                    >
-                                        {group.strokes} {group.strokes === '7+' ? 'Coretan' : 'Garis'}
-                                    </button>
-                                ))}
-                            </div>
-
-                            {/* Radicals Grid for selected stroke count */}
-                            {RADICALS_BY_STROKES.filter((g) => g.strokes === selectedStrokeTab).map((group) => (
-                                <div key={String(group.strokes)} className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
-                                    {group.radicals.map((r) => {
-                                        const radDetail = getRadicalInfo(r.char);
-                                        return (
-                                            <button
-                                                key={r.char}
-                                                type="button"
-                                                onClick={() => handleSelectRadical(r.char)}
-                                                className="group flex flex-col items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--background)] p-3 text-center transition hover:border-accent-blue hover:bg-accent-blue/10"
-                                            >
-                                                <span className="font-japanese text-2xl font-black text-[var(--foreground)] group-hover:text-accent-blue">
-                                                    {r.char}
-                                                </span>
-                                                <span className="mt-1 line-clamp-1 text-[11px] font-bold text-gray-500 group-hover:text-foreground">
-                                                    {radDetail?.name || r.name}
-                                                </span>
-                                                <span className="line-clamp-1 text-[9px] text-gray-400">
-                                                    {radDetail?.meaning}
-                                                </span>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                </section>
 
                 {/* Level Roadmap N5 -> N1 (Mengikuti Pola Bunpo) */}
                 <section aria-labelledby="kanji-roadmap-heading" className="pt-8 sm:pt-10">

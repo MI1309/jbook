@@ -5,11 +5,11 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
     title: 'Kanji — Belajar Kanji Jepang N5 sampai N1 | JBook',
-    description: 'Kuasai kanji Jepang dari N5 sampai N1. 249+ materi kanji dengan arti, onyomi, kunyomi, urutan coretan, dan 214 filter radikal.',
+    description: 'Kuasai kanji Jepang dari N5 sampai N1. 249+ materi kanji dengan arti, onyomi, kunyomi, urutan coretan, dan 214 radikal Kangxi.',
     alternates: { canonical: '/kanji' },
     openGraph: {
         title: 'Kanji — Belajar Kanji Jepang N5 sampai N1 | JBook',
-        description: 'Kuasai kanji Jepang dari N5 sampai N1. Pelajari arti, bacaan onyomi/kunyomi, animasi coretan, dan filter radikal interaktif di JBook.',
+        description: 'Kuasai kanji Jepang dari N5 sampai N1. Pelajari arti, bacaan onyomi/kunyomi, animasi coretan, dan radikal di JBook.',
         type: 'website',
         url: '/kanji',
     },
