@@ -1,0 +1,4392 @@
+{
+  "level": "n2",
+  "tipe": "kanji",
+  "total": 373,
+  "data": [
+    {
+      "no": 1,
+      "kanji": "了",
+      "onyomi": [
+        "リョウ"
+      ],
+      "kunyomi": [],
+      "arti": "selesai; tuntas; berakhir; paham; mengerti"
+    },
+    {
+      "no": 2,
+      "kanji": "令",
+      "onyomi": [
+        "レイ"
+      ],
+      "kunyomi": [],
+      "arti": "perintah; hukum; peraturan; dekret; baik; bagus"
+    },
+    {
+      "no": 3,
+      "kanji": "可",
+      "onyomi": [
+        "カ",
+        "コク"
+      ],
+      "kunyomi": [
+        "-べ.き",
+        "-べ.し"
+      ],
+      "arti": "bisa; dapat; boleh; persetujuan; lulus"
+    },
+    {
+      "no": 4,
+      "kanji": "史",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [],
+      "arti": "sejarah; kronik; babad"
+    },
+    {
+      "no": 5,
+      "kanji": "央",
+      "onyomi": [
+        "オウ"
+      ],
+      "kunyomi": [],
+      "arti": "pusat; tengah"
+    },
+    {
+      "no": 6,
+      "kanji": "巨",
+      "onyomi": [
+        "キョ"
+      ],
+      "kunyomi": [],
+      "arti": "besar; sangat besar; raksasa"
+    },
+    {
+      "no": 7,
+      "kanji": "幼",
+      "onyomi": [
+        "ヨウ"
+      ],
+      "kunyomi": [
+        "おさな.い"
+      ],
+      "arti": "masa kecil; kanak-kanak; masa bayi; kekanak-kanakan"
+    },
+    {
+      "no": 8,
+      "kanji": "旧",
+      "onyomi": [
+        "キュウ"
+      ],
+      "kunyomi": [
+        "ふる.い",
+        "もと"
+      ],
+      "arti": "masa lampau; dahulu; mantan; bekas; lama"
+    },
+    {
+      "no": 9,
+      "kanji": "永",
+      "onyomi": [
+        "エイ"
+      ],
+      "kunyomi": [
+        "なが.い"
+      ],
+      "arti": "abadi; kekal; lama; panjang"
+    },
+    {
+      "no": 10,
+      "kanji": "再",
+      "onyomi": [
+        "サイ",
+        "サ"
+      ],
+      "kunyomi": [
+        "ふたた.び"
+      ],
+      "arti": "lagi; kembali; dua kali; kedua kalinya; ulang"
+    },
+    {
+      "no": 11,
+      "kanji": "各",
+      "onyomi": [
+        "カク"
+      ],
+      "kunyomi": [
+        "おのおの"
+      ],
+      "arti": "setiap; masing-masing"
+    },
+    {
+      "no": 12,
+      "kanji": "団",
+      "onyomi": [
+        "ダン",
+        "トン"
+      ],
+      "kunyomi": [
+        "かたまり",
+        "まる.い"
+      ],
+      "arti": "kelompok; perkumpulan; grup; asosiasi; organisasi"
+    },
+    {
+      "no": 13,
+      "kanji": "囲",
+      "onyomi": [
+        "イ"
+      ],
+      "kunyomi": [
+        "かこ.む",
+        "かこ.う",
+        "かこ.い"
+      ],
+      "arti": "mengelilingi; mengepung; memagari; mengitari; kurungan; pagar"
+    },
+    {
+      "no": 14,
+      "kanji": "均",
+      "onyomi": [
+        "キン"
+      ],
+      "kunyomi": [
+        "なら.す"
+      ],
+      "arti": "rata; rata-rata; setara; seimbang; seragam"
+    },
+    {
+      "no": 15,
+      "kanji": "並",
+      "onyomi": [
+        "ヘイ",
+        "ホウ"
+      ],
+      "kunyomi": [
+        "な.み",
+        "なみ",
+        "なら.べる",
+        "なら.ぶ",
+        "なら.びに"
+      ],
+      "arti": "baris; deret; dan; serta; setara; biasa; umum"
+    },
+    {
+      "no": 16,
+      "kanji": "個",
+      "onyomi": [
+        "コ",
+        "カ"
+      ],
+      "kunyomi": [],
+      "arti": "individu; buah; satuan"
+    },
+    {
+      "no": 17,
+      "kanji": "倍",
+      "onyomi": [
+        "バイ"
+      ],
+      "kunyomi": [],
+      "arti": "dua kali lipat; kali lipat; ganda"
+    },
+    {
+      "no": 18,
+      "kanji": "副",
+      "onyomi": [
+        "フク"
+      ],
+      "kunyomi": [],
+      "arti": "wakil; asisten; duplikat; salinan"
+    },
+    {
+      "no": 19,
+      "kanji": "略",
+      "onyomi": [
+        "リャク"
+      ],
+      "kunyomi": [
+        "ほぼ",
+        "はぶ.く",
+        "おか.す",
+        "おさ.める",
+        "はかりごと",
+        "はか.る"
+      ],
+      "arti": "singkatan; meringkas; garis besar; penghilangan; strategi; merampas"
+    },
+    {
+      "no": 20,
+      "kanji": "複",
+      "onyomi": [
+        "フク"
+      ],
+      "kunyomi": [],
+      "arti": "ganda; majemuk; berlipat; duplikat; kompleks"
+    },
+    {
+      "no": 21,
+      "kanji": "総",
+      "onyomi": [
+        "ソウ"
+      ],
+      "kunyomi": [
+        "す.べて",
+        "すべ.て",
+        "ふさ"
+      ],
+      "arti": "seluruh; keseluruhan; semua; total; umum"
+    },
+    {
+      "no": 22,
+      "kanji": "億",
+      "onyomi": [
+        "オク"
+      ],
+      "kunyomi": [],
+      "arti": "seratus juta"
+    },
+    {
+      "no": 23,
+      "kanji": "兆",
+      "onyomi": [
+        "チョウ"
+      ],
+      "kunyomi": [
+        "きざ.す",
+        "きざ.し"
+      ],
+      "arti": "tanda; pertanda; gejala; triliun"
+    },
+    {
+      "no": 24,
+      "kanji": "的",
+      "onyomi": [
+        "テキ"
+      ],
+      "kunyomi": [
+        "まと"
+      ],
+      "arti": "target; sasaran; objek; tanda sasaran; akhiran pembentuk kata sifat"
+    },
+    {
+      "no": 25,
+      "kanji": "則",
+      "onyomi": [
+        "ソク"
+      ],
+      "kunyomi": [
+        "のっと.る",
+        "のり",
+        "すなわち"
+      ],
+      "arti": "aturan; hukum; peraturan; norma; standar; berdasarkan; mengikuti; teladan"
+    },
+    {
+      "no": 26,
+      "kanji": "型",
+      "onyomi": [
+        "ケイ"
+      ],
+      "kunyomi": [
+        "かた",
+        "-がた"
+      ],
+      "arti": "model; tipe; jenis; cetakan"
+    },
+    {
+      "no": 27,
+      "kanji": "般",
+      "onyomi": [
+        "ハン"
+      ],
+      "kunyomi": [],
+      "arti": "umum; keseluruhan; jenis; macam"
+    },
+    {
+      "no": 28,
+      "kanji": "準",
+      "onyomi": [
+        "ジュン"
+      ],
+      "kunyomi": [
+        "じゅん.じる",
+        "じゅん.ずる",
+        "なぞら.える",
+        "のり",
+        "ひと.しい",
+        "みずもり"
+      ],
+      "arti": "semi-; standar; sesuai; setara; sebanding; meniru"
+    },
+    {
+      "no": 29,
+      "kanji": "極",
+      "onyomi": [
+        "キョク",
+        "ゴク"
+      ],
+      "kunyomi": [
+        "きわ.める",
+        "きわ.まる",
+        "きわ.まり",
+        "きわ.み",
+        "き.める",
+        "-ぎ.め",
+        "き.まる"
+      ],
+      "arti": "ekstrem; kutub; sangat; puncak; tingkat tertinggi; akhir; kesimpulan"
+    },
+    {
+      "no": 30,
+      "kanji": "量",
+      "onyomi": [
+        "リョウ"
+      ],
+      "kunyomi": [
+        "はか.る"
+      ],
+      "arti": "jumlah; kuantitas; takaran; ukuran; kapasitas; porsi; bobot"
+    },
+    {
+      "no": 31,
+      "kanji": "額",
+      "onyomi": [
+        "ガク"
+      ],
+      "kunyomi": [
+        "ひたい"
+      ],
+      "arti": "dahi; jumlah; nominal; bingkai; plakat"
+    },
+    {
+      "no": 32,
+      "kanji": "簡",
+      "onyomi": [
+        "カン",
+        "ケン"
+      ],
+      "kunyomi": [
+        "えら.ぶ",
+        "ふだ"
+      ],
+      "arti": "sederhana; ringkas; singkat"
+    },
+    {
+      "no": 33,
+      "kanji": "籍",
+      "onyomi": [
+        "セキ"
+      ],
+      "kunyomi": [],
+      "arti": "pendaftaran; catatan kependudukan; keanggotaan"
+    },
+    {
+      "no": 34,
+      "kanji": "周",
+      "onyomi": [
+        "シュウ"
+      ],
+      "kunyomi": [
+        "まわ.り"
+      ],
+      "arti": "keliling; putaran; sirkuit; sekeliling; lingkaran"
+    },
+    {
+      "no": 35,
+      "kanji": "況",
+      "onyomi": [
+        "キョウ"
+      ],
+      "kunyomi": [
+        "まし.て",
+        "いわ.んや",
+        "おもむき"
+      ],
+      "arti": "kondisi; situasi; terlebih lagi"
+    },
+    {
+      "no": 36,
+      "kanji": "肯",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "がえんじ.る"
+      ],
+      "arti": "persetujuan; setuju; menyetujui; mengiyakan; mematuhi"
+    },
+    {
+      "no": 37,
+      "kanji": "無",
+      "onyomi": [
+        "ム",
+        "ブ"
+      ],
+      "kunyomi": [
+        "な.い"
+      ],
+      "arti": "tidak ada; ketiadaan; nihil; tanpa; bukan"
+    },
+    {
+      "no": 38,
+      "kanji": "仲",
+      "onyomi": [
+        "チュウ"
+      ],
+      "kunyomi": [
+        "なか"
+      ],
+      "arti": "hubungan; perantara; penengah"
+    },
+    {
+      "no": 39,
+      "kanji": "伸",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "の.びる",
+        "の.ばす",
+        "の.べる",
+        "の.す"
+      ],
+      "arti": "meregangkan; memperpanjang; mengulurkan; bertambah panjang; meningkat; meluas"
+    },
+    {
+      "no": 40,
+      "kanji": "伺",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "うかが.う"
+      ],
+      "arti": "bertanya; berkunjung; memohon; mengintai; menanyakan"
+    },
+    {
+      "no": 41,
+      "kanji": "低",
+      "onyomi": [
+        "テイ"
+      ],
+      "kunyomi": [
+        "ひく.い",
+        "ひく.める",
+        "ひく.まる"
+      ],
+      "arti": "rendah; pendek; rendah hati; murah"
+    },
+    {
+      "no": 42,
+      "kanji": "児",
+      "onyomi": [
+        "ジ",
+        "ニ",
+        "ゲイ"
+      ],
+      "kunyomi": [
+        "こ",
+        "-こ",
+        "-っこ"
+      ],
+      "arti": "bayi baru lahir; anak; anak hewan"
+    },
+    {
+      "no": 43,
+      "kanji": "兵",
+      "onyomi": [
+        "ヘイ",
+        "ヒョウ"
+      ],
+      "kunyomi": [
+        "つわもの"
+      ],
+      "arti": "tentara; prajurit; pasukan; militer; peperangan; strategi; taktik"
+    },
+    {
+      "no": 44,
+      "kanji": "臣",
+      "onyomi": [
+        "シン",
+        "ジン"
+      ],
+      "kunyomi": [],
+      "arti": "abdi; rakyat; bawahan; hamba; kawula"
+    },
+    {
+      "no": 45,
+      "kanji": "身",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "み"
+      ],
+      "arti": "tubuh; diri sendiri; orang; kedudukan"
+    },
+    {
+      "no": 46,
+      "kanji": "肌",
+      "onyomi": [
+        "キ"
+      ],
+      "kunyomi": [
+        "はだ"
+      ],
+      "arti": "kulit; tekstur; watak; badan; permukaan kulit"
+    },
+    {
+      "no": 47,
+      "kanji": "肩",
+      "onyomi": [
+        "ケン"
+      ],
+      "kunyomi": [
+        "かた"
+      ],
+      "arti": "bahu; pundak"
+    },
+    {
+      "no": 48,
+      "kanji": "胃",
+      "onyomi": [
+        "イ"
+      ],
+      "kunyomi": [],
+      "arti": "lambung; perut; tembolok"
+    },
+    {
+      "no": 49,
+      "kanji": "胸",
+      "onyomi": [
+        "キョウ"
+      ],
+      "kunyomi": [
+        "むね",
+        "むな-"
+      ],
+      "arti": "dada; perasaan; hati; sanubari"
+    },
+    {
+      "no": 50,
+      "kanji": "脂",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "あぶら"
+      ],
+      "arti": "lemak; gajih; lemak hewan; getah; damar; tar"
+    },
+    {
+      "no": 51,
+      "kanji": "脳",
+      "onyomi": [
+        "ノウ",
+        "ドウ"
+      ],
+      "kunyomi": [
+        "のうずる"
+      ],
+      "arti": "otak; ingatan; pikiran; benak"
+    },
+    {
+      "no": 52,
+      "kanji": "腕",
+      "onyomi": [
+        "ワン"
+      ],
+      "kunyomi": [
+        "うで"
+      ],
+      "arti": "lengan; kemampuan; bakat"
+    },
+    {
+      "no": 53,
+      "kanji": "腰",
+      "onyomi": [
+        "ヨウ"
+      ],
+      "kunyomi": [
+        "こし"
+      ],
+      "arti": "pinggang; pinggul; punggung bawah; pelapis dinding setinggi pinggang"
+    },
+    {
+      "no": 54,
+      "kanji": "膚",
+      "onyomi": [
+        "フ"
+      ],
+      "kunyomi": [
+        "はだ"
+      ],
+      "arti": "kulit; permukaan; tekstur; pembawaan; watak"
+    },
+    {
+      "no": 55,
+      "kanji": "鼻",
+      "onyomi": [
+        "ビ"
+      ],
+      "kunyomi": [
+        "はな"
+      ],
+      "arti": "hidung; moncong"
+    },
+    {
+      "no": 56,
+      "kanji": "骨",
+      "onyomi": [
+        "コツ"
+      ],
+      "kunyomi": [
+        "ほね"
+      ],
+      "arti": "tulang; kerangka; rangka; sisa jenazah; inti; kiat; usaha"
+    },
+    {
+      "no": 57,
+      "kanji": "血",
+      "onyomi": [
+        "ケツ"
+      ],
+      "kunyomi": [
+        "ち"
+      ],
+      "arti": "darah"
+    },
+    {
+      "no": 58,
+      "kanji": "乳",
+      "onyomi": [
+        "ニュウ"
+      ],
+      "kunyomi": [
+        "ちち",
+        "ち"
+      ],
+      "arti": "susu; payudara; buah dada"
+    },
+    {
+      "no": 59,
+      "kanji": "孫",
+      "onyomi": [
+        "ソン"
+      ],
+      "kunyomi": [
+        "まご"
+      ],
+      "arti": "cucu; keturunan"
+    },
+    {
+      "no": 60,
+      "kanji": "患",
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [
+        "わずら.う"
+      ],
+      "arti": "menderita; mengidap; penyakit"
+    },
+    {
+      "no": 61,
+      "kanji": "療",
+      "onyomi": [
+        "リョウ"
+      ],
+      "kunyomi": [],
+      "arti": "menyembuhkan; pengobatan"
+    },
+    {
+      "no": 62,
+      "kanji": "臓",
+      "onyomi": [
+        "ゾウ"
+      ],
+      "kunyomi": [
+        "はらわた"
+      ],
+      "arti": "jeroan; organ dalam; isi perut; visera"
+    },
+    {
+      "no": 63,
+      "kanji": "齢",
+      "onyomi": [
+        "レイ"
+      ],
+      "kunyomi": [
+        "よわい",
+        "とし"
+      ],
+      "arti": "usia; umur"
+    },
+    {
+      "no": 64,
+      "kanji": "勇",
+      "onyomi": [
+        "ユウ"
+      ],
+      "kunyomi": [
+        "いさ.む"
+      ],
+      "arti": "keberanian; bersemangat; tak gentar; kepahlawanan; gagah"
+    },
+    {
+      "no": 65,
+      "kanji": "姓",
+      "onyomi": [
+        "セイ",
+        "ショウ"
+      ],
+      "kunyomi": [],
+      "arti": "nama keluarga; marga"
+    },
+    {
+      "no": 66,
+      "kanji": "弱",
+      "onyomi": [
+        "ジャク"
+      ],
+      "kunyomi": [
+        "よわ.い",
+        "よわ.る",
+        "よわ.まる",
+        "よわ.める"
+      ],
+      "arti": "lemah; rapuh"
+    },
+    {
+      "no": 67,
+      "kanji": "快",
+      "onyomi": [
+        "カイ"
+      ],
+      "kunyomi": [
+        "こころよ.い"
+      ],
+      "arti": "menyenangkan; nyaman; ceria; cepat; sembuh"
+    },
+    {
+      "no": 68,
+      "kanji": "恋",
+      "onyomi": [
+        "レン"
+      ],
+      "kunyomi": [
+        "こ.う",
+        "こい",
+        "こい.しい"
+      ],
+      "arti": "cinta; asmara; rindu; sayang"
+    },
+    {
+      "no": 69,
+      "kanji": "悩",
+      "onyomi": [
+        "ノウ"
+      ],
+      "kunyomi": [
+        "なや.む",
+        "なや.ます",
+        "なや.ましい",
+        "なやみ"
+      ],
+      "arti": "khawatir; resah; menderita; kesusahan; masalah"
+    },
+    {
+      "no": 70,
+      "kanji": "尊",
+      "onyomi": [
+        "ソン"
+      ],
+      "kunyomi": [
+        "たっと.い",
+        "とうと.い",
+        "たっと.ぶ",
+        "とうと.ぶ"
+      ],
+      "arti": "dihormati; mulia; berharga; menghormati; menghargai"
+    },
+    {
+      "no": 71,
+      "kanji": "憎",
+      "onyomi": [
+        "ゾウ"
+      ],
+      "kunyomi": [
+        "にく.む",
+        "にく.い",
+        "にく.らしい",
+        "にく.しみ"
+      ],
+      "arti": "membenci; benci; kebencian"
+    },
+    {
+      "no": 72,
+      "kanji": "賢",
+      "onyomi": [
+        "ケン"
+      ],
+      "kunyomi": [
+        "かしこ.い"
+      ],
+      "arti": "cerdas; pandai; bijaksana; bijak; pintar"
+    },
+    {
+      "no": 73,
+      "kanji": "童",
+      "onyomi": [
+        "ドウ"
+      ],
+      "kunyomi": [
+        "わらべ"
+      ],
+      "arti": "anak; anak-anak; bocah"
+    },
+    {
+      "no": 74,
+      "kanji": "久",
+      "onyomi": [
+        "キュウ",
+        "ク"
+      ],
+      "kunyomi": [
+        "ひさ.しい"
+      ],
+      "arti": "lama; sudah lama; sejak lama; kisah lama"
+    },
+    {
+      "no": 75,
+      "kanji": "氷",
+      "onyomi": [
+        "ヒョウ"
+      ],
+      "kunyomi": [
+        "こおり",
+        "ひ",
+        "こお.る"
+      ],
+      "arti": "es; hujan es; membeku; bekuan; es runcing"
+    },
+    {
+      "no": 76,
+      "kanji": "汗",
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [
+        "あせ"
+      ],
+      "arti": "keringat; berkeringat; peluh"
+    },
+    {
+      "no": 77,
+      "kanji": "汚",
+      "onyomi": [
+        "オ"
+      ],
+      "kunyomi": [
+        "けが.す",
+        "けが.れる",
+        "けが.らわしい",
+        "よご.す",
+        "よご.れる",
+        "きたな.い"
+      ],
+      "arti": "kotor; mengotori; mencemari; menodai; memalukan; memperkosa"
+    },
+    {
+      "no": 78,
+      "kanji": "池",
+      "onyomi": [
+        "チ"
+      ],
+      "kunyomi": [
+        "いけ"
+      ],
+      "arti": "kolam; waduk; bak air; penampung air"
+    },
+    {
+      "no": 79,
+      "kanji": "灯",
+      "onyomi": [
+        "トウ"
+      ],
+      "kunyomi": [
+        "ひ",
+        "ほ-",
+        "ともしび",
+        "とも.す",
+        "あかり"
+      ],
+      "arti": "lampu; cahaya; penerangan; pelita; penghitung lampu"
+    },
+    {
+      "no": 80,
+      "kanji": "灰",
+      "onyomi": [
+        "カイ"
+      ],
+      "kunyomi": [
+        "はい"
+      ],
+      "arti": "abu; mengkremasi; air abu"
+    },
+    {
+      "no": 81,
+      "kanji": "竹",
+      "onyomi": [
+        "チク"
+      ],
+      "kunyomi": [
+        "たけ"
+      ],
+      "arti": "bambu"
+    },
+    {
+      "no": 82,
+      "kanji": "糸",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "いと"
+      ],
+      "arti": "benang; senar"
+    },
+    {
+      "no": 83,
+      "kanji": "缶",
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [
+        "かま"
+      ],
+      "arti": "kaleng; wadah logam"
+    },
+    {
+      "no": 84,
+      "kanji": "羽",
+      "onyomi": [
+        "ウ"
+      ],
+      "kunyomi": [
+        "は",
+        "わ",
+        "はね"
+      ],
+      "arti": "bulu; sayap; satuan hitung untuk burung dan kelinci"
+    },
+    {
+      "no": 85,
+      "kanji": "虫",
+      "onyomi": [
+        "チュウ",
+        "キ"
+      ],
+      "kunyomi": [
+        "むし"
+      ],
+      "arti": "serangga; kutu; ulat; hama; temperamen"
+    },
+    {
+      "no": 86,
+      "kanji": "卵",
+      "onyomi": [
+        "ラン"
+      ],
+      "kunyomi": [
+        "たまご"
+      ],
+      "arti": "telur; ovum; telur ikan; calon; bakal"
+    },
+    {
+      "no": 87,
+      "kanji": "季",
+      "onyomi": [
+        "キ"
+      ],
+      "kunyomi": [],
+      "arti": "musim"
+    },
+    {
+      "no": 88,
+      "kanji": "岩",
+      "onyomi": [
+        "ガン"
+      ],
+      "kunyomi": [
+        "いわ"
+      ],
+      "arti": "batu; batu besar; tebing"
+    },
+    {
+      "no": 89,
+      "kanji": "岸",
+      "onyomi": [
+        "ガン"
+      ],
+      "kunyomi": [
+        "きし"
+      ],
+      "arti": "pantai; pesisir; tepi sungai; tepian"
+    },
+    {
+      "no": 90,
+      "kanji": "林",
+      "onyomi": [
+        "リン"
+      ],
+      "kunyomi": [
+        "はやし"
+      ],
+      "arti": "hutan kecil; hutan"
+    },
+    {
+      "no": 91,
+      "kanji": "枚",
+      "onyomi": [
+        "マイ",
+        "バイ"
+      ],
+      "kunyomi": [],
+      "arti": "lembar; helai; satuan untuk benda tipis dan datar"
+    },
+    {
+      "no": 92,
+      "kanji": "枝",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "えだ"
+      ],
+      "arti": "dahan; cabang; ranting; penggolong untuk cabang"
+    },
+    {
+      "no": 93,
+      "kanji": "河",
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [
+        "かわ"
+      ],
+      "arti": "sungai"
+    },
+    {
+      "no": 94,
+      "kanji": "沸",
+      "onyomi": [
+        "フツ"
+      ],
+      "kunyomi": [
+        "わ.く",
+        "わ.かす"
+      ],
+      "arti": "mendidih; bergolak; memanas; keributan"
+    },
+    {
+      "no": 95,
+      "kanji": "油",
+      "onyomi": [
+        "ユ",
+        "ユウ"
+      ],
+      "kunyomi": [
+        "あぶら"
+      ],
+      "arti": "minyak; lemak"
+    },
+    {
+      "no": 96,
+      "kanji": "波",
+      "onyomi": [
+        "ハ"
+      ],
+      "kunyomi": [
+        "なみ"
+      ],
+      "arti": "ombak; gelombang; Polandia"
+    },
+    {
+      "no": 97,
+      "kanji": "泥",
+      "onyomi": [
+        "デイ",
+        "ナイ",
+        "デ",
+        "ニ"
+      ],
+      "kunyomi": [
+        "どろ",
+        "なず.む"
+      ],
+      "arti": "lumpur; becek; melekat; menempel"
+    },
+    {
+      "no": 98,
+      "kanji": "泉",
+      "onyomi": [
+        "セン"
+      ],
+      "kunyomi": [
+        "いずみ"
+      ],
+      "arti": "mata air; air mancur; sumber"
+    },
+    {
+      "no": 99,
+      "kanji": "浅",
+      "onyomi": [
+        "セン"
+      ],
+      "kunyomi": [
+        "あさ.い"
+      ],
+      "arti": "dangkal; superfisial; sepele; tercela; memalukan"
+    },
+    {
+      "no": 100,
+      "kanji": "炭",
+      "onyomi": [
+        "タン"
+      ],
+      "kunyomi": [
+        "すみ"
+      ],
+      "arti": "arang; batu bara; karbon"
+    },
+    {
+      "no": 101,
+      "kanji": "星",
+      "onyomi": [
+        "セイ",
+        "ショウ"
+      ],
+      "kunyomi": [
+        "ほし",
+        "-ぼし"
+      ],
+      "arti": "bintang; benda langit; titik; tanda"
+    },
+    {
+      "no": 102,
+      "kanji": "枯",
+      "onyomi": [
+        "コ"
+      ],
+      "kunyomi": [
+        "か.れる",
+        "か.らす"
+      ],
+      "arti": "layu; mengering; mati; kering (kayu)"
+    },
+    {
+      "no": 103,
+      "kanji": "根",
+      "onyomi": [
+        "コン"
+      ],
+      "kunyomi": [
+        "ね",
+        "-ね"
+      ],
+      "arti": "akar; dasar; sumber; radikal; ketekunan; mata jerawat"
+    },
+    {
+      "no": 104,
+      "kanji": "浴",
+      "onyomi": [
+        "ヨク"
+      ],
+      "kunyomi": [
+        "あ.びる",
+        "あ.びせる"
+      ],
+      "arti": "mandi; bermandikan; berjemur; menerima (perhatian/kritik)"
+    },
+    {
+      "no": 105,
+      "kanji": "涙",
+      "onyomi": [
+        "ルイ",
+        "レイ"
+      ],
+      "kunyomi": [
+        "なみだ"
+      ],
+      "arti": "air mata; simpati"
+    },
+    {
+      "no": 106,
+      "kanji": "涼",
+      "onyomi": [
+        "リョウ"
+      ],
+      "kunyomi": [
+        "すず.しい",
+        "すず.む",
+        "すず.やか",
+        "うす.い",
+        "ひや.す",
+        "まことに"
+      ],
+      "arti": "sejuk; menyegarkan"
+    },
+    {
+      "no": 107,
+      "kanji": "液",
+      "onyomi": [
+        "エキ"
+      ],
+      "kunyomi": [],
+      "arti": "cairan; fluida; getah; sekresi"
+    },
+    {
+      "no": 108,
+      "kanji": "混",
+      "onyomi": [
+        "コン"
+      ],
+      "kunyomi": [
+        "ま.じる",
+        "-ま.じり",
+        "ま.ざる",
+        "ま.ぜる",
+        "こ.む"
+      ],
+      "arti": "mencampur; bercampur; kacau; membingungkan"
+    },
+    {
+      "no": 109,
+      "kanji": "清",
+      "onyomi": [
+        "セイ",
+        "ショウ",
+        "シン"
+      ],
+      "kunyomi": [
+        "きよ.い",
+        "きよ.まる",
+        "きよ.める"
+      ],
+      "arti": "murni; suci; jernih; bersih; menyucikan; membersihkan; mengusir roh jahat; dinasti qing"
+    },
+    {
+      "no": 110,
+      "kanji": "湖",
+      "onyomi": [
+        "コ"
+      ],
+      "kunyomi": [
+        "みずうみ"
+      ],
+      "arti": "danau"
+    },
+    {
+      "no": 111,
+      "kanji": "湯",
+      "onyomi": [
+        "トウ"
+      ],
+      "kunyomi": [
+        "ゆ"
+      ],
+      "arti": "air panas; mandi; mata air panas; pemandian air panas"
+    },
+    {
+      "no": 112,
+      "kanji": "湾",
+      "onyomi": [
+        "ワン"
+      ],
+      "kunyomi": [
+        "いりえ"
+      ],
+      "arti": "teluk"
+    },
+    {
+      "no": 113,
+      "kanji": "湿",
+      "onyomi": [
+        "シツ",
+        "シュウ"
+      ],
+      "kunyomi": [
+        "しめ.る",
+        "しめ.す",
+        "うるお.う",
+        "うるお.す"
+      ],
+      "arti": "lembap; basah"
+    },
+    {
+      "no": 114,
+      "kanji": "雲",
+      "onyomi": [
+        "ウン"
+      ],
+      "kunyomi": [
+        "くも",
+        "-ぐも"
+      ],
+      "arti": "awan"
+    },
+    {
+      "no": 115,
+      "kanji": "零",
+      "onyomi": [
+        "レイ"
+      ],
+      "kunyomi": [
+        "ぜろ",
+        "こぼ.す",
+        "こぼ.れる"
+      ],
+      "arti": "nol; kosong; tumpah; tetes; kecil; sisa; jatuh miskin"
+    },
+    {
+      "no": 116,
+      "kanji": "曇",
+      "onyomi": [
+        "ドン"
+      ],
+      "kunyomi": [
+        "くも.る"
+      ],
+      "arti": "mendung; berawan; menjadi mendung; mengabut; kusam"
+    },
+    {
+      "no": 117,
+      "kanji": "濃",
+      "onyomi": [
+        "ノウ"
+      ],
+      "kunyomi": [
+        "こ.い"
+      ],
+      "arti": "pekat; kental; gelap; terkonsentrasi; tidak diencerkan; tebal"
+    },
+    {
+      "no": 118,
+      "kanji": "燃",
+      "onyomi": [
+        "ネン"
+      ],
+      "kunyomi": [
+        "も.える",
+        "も.やす",
+        "も.す"
+      ],
+      "arti": "membakar; terbakar; menyala; berkobar"
+    },
+    {
+      "no": 119,
+      "kanji": "燥",
+      "onyomi": [
+        "ソウ"
+      ],
+      "kunyomi": [
+        "はしゃ.ぐ"
+      ],
+      "arti": "kering; mengering; mengeringkan"
+    },
+    {
+      "no": 120,
+      "kanji": "爆",
+      "onyomi": [
+        "バク"
+      ],
+      "kunyomi": [
+        "は.ぜる"
+      ],
+      "arti": "bom; meledak; meletus; meletup; pecah; terbelah"
+    },
+    {
+      "no": 121,
+      "kanji": "宇",
+      "onyomi": [
+        "ウ"
+      ],
+      "kunyomi": [],
+      "arti": "atap; tepi atap; rumah; langit; alam semesta"
+    },
+    {
+      "no": 122,
+      "kanji": "谷",
+      "onyomi": [
+        "コク"
+      ],
+      "kunyomi": [
+        "たに",
+        "きわ.まる"
+      ],
+      "arti": "lembah"
+    },
+    {
+      "no": 123,
+      "kanji": "咲",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "さ.く",
+        "-ざき"
+      ],
+      "arti": "mekar; berbunga"
+    },
+    {
+      "no": 124,
+      "kanji": "秒",
+      "onyomi": [
+        "ビョウ"
+      ],
+      "kunyomi": [],
+      "arti": "detik"
+    },
+    {
+      "no": 125,
+      "kanji": "翌",
+      "onyomi": [
+        "ヨク"
+      ],
+      "kunyomi": [],
+      "arti": "berikutnya; keesokan harinya; selanjutnya"
+    },
+    {
+      "no": 126,
+      "kanji": "森",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "もり"
+      ],
+      "arti": "hutan; rimba"
+    },
+    {
+      "no": 127,
+      "kanji": "温",
+      "onyomi": [
+        "オン"
+      ],
+      "kunyomi": [
+        "あたた.か",
+        "あたた.かい",
+        "あたた.まる",
+        "あたた.める",
+        "ぬく"
+      ],
+      "arti": "hangat; ramah; menghangatkan"
+    },
+    {
+      "no": 128,
+      "kanji": "滴",
+      "onyomi": [
+        "テキ"
+      ],
+      "kunyomi": [
+        "しずく",
+        "したた.る"
+      ],
+      "arti": "tetesan; menetes; tetes"
+    },
+    {
+      "no": 129,
+      "kanji": "象",
+      "onyomi": [
+        "ショウ",
+        "ゾウ"
+      ],
+      "kunyomi": [
+        "かたど.る"
+      ],
+      "arti": "gajah; bentuk; gambaran; citra; meniru; mencontoh; tanda; pertanda zaman"
+    },
+    {
+      "no": 130,
+      "kanji": "甘",
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [
+        "あま.い",
+        "あま.える",
+        "あま.やかす",
+        "うま.い"
+      ],
+      "arti": "manis; bergula; membujuk; memanjakan; kurang tegas; naif; pasrah"
+    },
+    {
+      "no": 131,
+      "kanji": "皮",
+      "onyomi": [
+        "ヒ"
+      ],
+      "kunyomi": [
+        "かわ"
+      ],
+      "arti": "kulit; permukaan; kulit hewan; kulit buah; kulit kayu"
+    },
+    {
+      "no": 132,
+      "kanji": "皿",
+      "onyomi": [
+        "ベイ"
+      ],
+      "kunyomi": [
+        "さら"
+      ],
+      "arti": "piring; hidangan; porsi"
+    },
+    {
+      "no": 133,
+      "kanji": "貝",
+      "onyomi": [
+        "バイ"
+      ],
+      "kunyomi": [
+        "かい"
+      ],
+      "arti": "kerang; cangkang; kerang-kerangan"
+    },
+    {
+      "no": 134,
+      "kanji": "麦",
+      "onyomi": [
+        "バク"
+      ],
+      "kunyomi": [
+        "むぎ"
+      ],
+      "arti": "gandum; jelai"
+    },
+    {
+      "no": 135,
+      "kanji": "毒",
+      "onyomi": [
+        "ドク"
+      ],
+      "kunyomi": [],
+      "arti": "racun; bisa; virus; kuman; bahaya; niat jahat"
+    },
+    {
+      "no": 136,
+      "kanji": "柔",
+      "onyomi": [
+        "ジュウ",
+        "ニュウ"
+      ],
+      "kunyomi": [
+        "やわ.らか",
+        "やわ.らかい",
+        "やわ",
+        "やわ.ら"
+      ],
+      "arti": "lembut; lunak; lentur; kelembutan"
+    },
+    {
+      "no": 137,
+      "kanji": "畑",
+      "onyomi": [],
+      "kunyomi": [
+        "はた",
+        "はたけ",
+        "-ばたけ"
+      ],
+      "arti": "ladang; kebun; bidang keahlian"
+    },
+    {
+      "no": 138,
+      "kanji": "砂",
+      "onyomi": [
+        "サ",
+        "シャ"
+      ],
+      "kunyomi": [
+        "すな"
+      ],
+      "arti": "pasir"
+    },
+    {
+      "no": 139,
+      "kanji": "紅",
+      "onyomi": [
+        "コウ",
+        "ク"
+      ],
+      "kunyomi": [
+        "べに",
+        "くれない",
+        "あか.い"
+      ],
+      "arti": "merah kirmizi; merah tua"
+    },
+    {
+      "no": 140,
+      "kanji": "荒",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "あ.らす",
+        "あ.れる",
+        "あら.い",
+        "すさ.ぶ",
+        "すさ.む",
+        "あ.らし"
+      ],
+      "arti": "kasar; liar; tandus; rusak; bergelora"
+    },
+    {
+      "no": 141,
+      "kanji": "畜",
+      "onyomi": [
+        "チク"
+      ],
+      "kunyomi": [],
+      "arti": "hewan ternak; ternak"
+    },
+    {
+      "no": 142,
+      "kanji": "粉",
+      "onyomi": [
+        "フン"
+      ],
+      "kunyomi": [
+        "デシメートル",
+        "こ",
+        "こな"
+      ],
+      "arti": "tepung; bubuk; debu"
+    },
+    {
+      "no": 143,
+      "kanji": "純",
+      "onyomi": [
+        "ジュン"
+      ],
+      "kunyomi": [],
+      "arti": "murni; asli; polos; bersih; tulus"
+    },
+    {
+      "no": 144,
+      "kanji": "耕",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "たがや.す"
+      ],
+      "arti": "mengolah tanah; membajak; bercocok tanam; mencangkul"
+    },
+    {
+      "no": 145,
+      "kanji": "荷",
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [
+        "に"
+      ],
+      "arti": "barang bawaan; muatan; beban; kargo; pikulan"
+    },
+    {
+      "no": 146,
+      "kanji": "菓",
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [],
+      "arti": "permen; kue; camilan manis; buah"
+    },
+    {
+      "no": 147,
+      "kanji": "菜",
+      "onyomi": [
+        "サイ"
+      ],
+      "kunyomi": [
+        "な"
+      ],
+      "arti": "sayur; sayuran; lauk; hidangan sampingan; sayuran hijau"
+    },
+    {
+      "no": 148,
+      "kanji": "粒",
+      "onyomi": [
+        "リュウ"
+      ],
+      "kunyomi": [
+        "つぶ"
+      ],
+      "arti": "butir; butiran; tetes; partikel"
+    },
+    {
+      "no": 149,
+      "kanji": "細",
+      "onyomi": [
+        "サイ"
+      ],
+      "kunyomi": [
+        "ほそ.い",
+        "ほそ.る",
+        "こま.か",
+        "こま.かい"
+      ],
+      "arti": "rinci; teliti; ramping; sempit; halus; menjadi kurus; meruncing"
+    },
+    {
+      "no": 150,
+      "kanji": "黄",
+      "onyomi": [
+        "コウ",
+        "オウ"
+      ],
+      "kunyomi": [
+        "き",
+        "こ-"
+      ],
+      "arti": "kuning"
+    },
+    {
+      "no": 151,
+      "kanji": "塩",
+      "onyomi": [
+        "エン"
+      ],
+      "kunyomi": [
+        "しお"
+      ],
+      "arti": "garam"
+    },
+    {
+      "no": 152,
+      "kanji": "蒸",
+      "onyomi": [
+        "ジョウ",
+        "セイ"
+      ],
+      "kunyomi": [
+        "む.す",
+        "む.れる",
+        "む.らす"
+      ],
+      "arti": "mengukus; kukus; uap; menguap; gerah; pengap; menghasut; apak"
+    },
+    {
+      "no": 153,
+      "kanji": "豊",
+      "onyomi": [
+        "ホウ",
+        "ブ"
+      ],
+      "kunyomi": [
+        "ゆた.か",
+        "とよ"
+      ],
+      "arti": "melimpah; makmur; kaya"
+    },
+    {
+      "no": 154,
+      "kanji": "農",
+      "onyomi": [
+        "ノウ"
+      ],
+      "kunyomi": [],
+      "arti": "pertanian; petani"
+    },
+    {
+      "no": 155,
+      "kanji": "漁",
+      "onyomi": [
+        "ギョ",
+        "リョウ"
+      ],
+      "kunyomi": [
+        "あさ.る"
+      ],
+      "arti": "penangkapan ikan; menangkap ikan; perikanan"
+    },
+    {
+      "no": 156,
+      "kanji": "綿",
+      "onyomi": [
+        "メン"
+      ],
+      "kunyomi": [
+        "わた"
+      ],
+      "arti": "kapas; katun"
+    },
+    {
+      "no": 157,
+      "kanji": "緑",
+      "onyomi": [
+        "リョク",
+        "ロク"
+      ],
+      "kunyomi": [
+        "みどり"
+      ],
+      "arti": "hijau"
+    },
+    {
+      "no": 158,
+      "kanji": "銅",
+      "onyomi": [
+        "ドウ"
+      ],
+      "kunyomi": [
+        "あかがね"
+      ],
+      "arti": "tembaga"
+    },
+    {
+      "no": 159,
+      "kanji": "鉄",
+      "onyomi": [
+        "テツ"
+      ],
+      "kunyomi": [
+        "くろがね"
+      ],
+      "arti": "besi"
+    },
+    {
+      "no": 160,
+      "kanji": "鉱",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "あらがね"
+      ],
+      "arti": "mineral; bijih"
+    },
+    {
+      "no": 161,
+      "kanji": "薄",
+      "onyomi": [
+        "ハク"
+      ],
+      "kunyomi": [
+        "うす.い",
+        "うす-",
+        "-うす",
+        "うす.める",
+        "うす.まる",
+        "うす.らぐ",
+        "うす.ら-",
+        "うす.れる",
+        "すすき"
+      ],
+      "arti": "tipis; encer; hambar; pudar; rumput pampas"
+    },
+    {
+      "no": 162,
+      "kanji": "磨",
+      "onyomi": [
+        "マ"
+      ],
+      "kunyomi": [
+        "みが.く",
+        "す.る"
+      ],
+      "arti": "menggosok; memoles; mengasah; menyikat (gigi); menggiling; meningkatkan"
+    },
+    {
+      "no": 163,
+      "kanji": "革",
+      "onyomi": [
+        "カク"
+      ],
+      "kunyomi": [
+        "かわ"
+      ],
+      "arti": "kulit; reformasi; pembaruan; menjadi serius"
+    },
+    {
+      "no": 164,
+      "kanji": "喫",
+      "onyomi": [
+        "キツ"
+      ],
+      "kunyomi": [
+        "の.む"
+      ],
+      "arti": "minum; makan; merokok; mengonsumsi; menderita"
+    },
+    {
+      "no": 165,
+      "kanji": "区",
+      "onyomi": [
+        "ク",
+        "オウ",
+        "コウ"
+      ],
+      "kunyomi": [],
+      "arti": "distrik; wilayah; bagian"
+    },
+    {
+      "no": 166,
+      "kanji": "戸",
+      "onyomi": [
+        "コ"
+      ],
+      "kunyomi": [
+        "と"
+      ],
+      "arti": "pintu; satuan hitung rumah; radikal pintu"
+    },
+    {
+      "no": 167,
+      "kanji": "庁",
+      "onyomi": [
+        "チョウ",
+        "テイ"
+      ],
+      "kunyomi": [
+        "やくしょ"
+      ],
+      "arti": "kantor pemerintahan; kantor pemerintah; instansi pemerintah"
+    },
+    {
+      "no": 168,
+      "kanji": "寺",
+      "onyomi": [
+        "ジ"
+      ],
+      "kunyomi": [
+        "てら"
+      ],
+      "arti": "kuil Buddha; wihara; kuil"
+    },
+    {
+      "no": 169,
+      "kanji": "州",
+      "onyomi": [
+        "シュウ",
+        "ス"
+      ],
+      "kunyomi": [
+        "す"
+      ],
+      "arti": "negara bagian; provinsi; gosong pasir"
+    },
+    {
+      "no": 170,
+      "kanji": "机",
+      "onyomi": [
+        "キ"
+      ],
+      "kunyomi": [
+        "つくえ"
+      ],
+      "arti": "meja; meja tulis; meja kerja"
+    },
+    {
+      "no": 171,
+      "kanji": "坂",
+      "onyomi": [
+        "ハン"
+      ],
+      "kunyomi": [
+        "さか"
+      ],
+      "arti": "lereng; tanjakan; turunan; bukit"
+    },
+    {
+      "no": 172,
+      "kanji": "坊",
+      "onyomi": [
+        "ボウ",
+        "ボッ"
+      ],
+      "kunyomi": [],
+      "arti": "anak laki-laki; biksu; kediaman biksu"
+    },
+    {
+      "no": 173,
+      "kanji": "床",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "とこ",
+        "ゆか"
+      ],
+      "arti": "lantai; tempat tidur; tatami; alas; satuan ranjang"
+    },
+    {
+      "no": 174,
+      "kanji": "村",
+      "onyomi": [
+        "ソン"
+      ],
+      "kunyomi": [
+        "むら"
+      ],
+      "arti": "desa; kampung; dusun"
+    },
+    {
+      "no": 175,
+      "kanji": "府",
+      "onyomi": [
+        "フ"
+      ],
+      "kunyomi": [],
+      "arti": "prefektur; kantor pemerintah; badan perwakilan; gudang; distrik kota"
+    },
+    {
+      "no": 176,
+      "kanji": "門",
+      "onyomi": [
+        "モン"
+      ],
+      "kunyomi": [
+        "かど",
+        "と"
+      ],
+      "arti": "gerbang; pintu gerbang; portal; kata bantu bilangan untuk meriam; keluarga; golongan"
+    },
+    {
+      "no": 177,
+      "kanji": "城",
+      "onyomi": [
+        "ジョウ",
+        "セイ"
+      ],
+      "kunyomi": [
+        "しろ"
+      ],
+      "arti": "kastil; benteng"
+    },
+    {
+      "no": 178,
+      "kanji": "郊",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [],
+      "arti": "pinggiran kota; luar kota; pinggiran"
+    },
+    {
+      "no": 179,
+      "kanji": "庫",
+      "onyomi": [
+        "コ",
+        "ク"
+      ],
+      "kunyomi": [
+        "くら"
+      ],
+      "arti": "gudang; tempat penyimpanan"
+    },
+    {
+      "no": 180,
+      "kanji": "島",
+      "onyomi": [
+        "トウ"
+      ],
+      "kunyomi": [
+        "しま"
+      ],
+      "arti": "pulau"
+    },
+    {
+      "no": 181,
+      "kanji": "帯",
+      "onyomi": [
+        "タイ"
+      ],
+      "kunyomi": [
+        "お.びる",
+        "おび"
+      ],
+      "arti": "obi; sabuk; ikat pinggang; selempang; zona; kawasan; wilayah"
+    },
+    {
+      "no": 182,
+      "kanji": "域",
+      "onyomi": [
+        "イキ"
+      ],
+      "kunyomi": [],
+      "arti": "wilayah; kawasan; batasan; jangkauan; tahap; tingkat"
+    },
+    {
+      "no": 183,
+      "kanji": "陸",
+      "onyomi": [
+        "リク",
+        "ロク"
+      ],
+      "kunyomi": [
+        "おか"
+      ],
+      "arti": "daratan; enam"
+    },
+    {
+      "no": 184,
+      "kanji": "隅",
+      "onyomi": [
+        "グウ"
+      ],
+      "kunyomi": [
+        "すみ"
+      ],
+      "arti": "sudut; pojok; penjuru; ceruk"
+    },
+    {
+      "no": 185,
+      "kanji": "階",
+      "onyomi": [
+        "カイ"
+      ],
+      "kunyomi": [
+        "きざはし"
+      ],
+      "arti": "lantai; tingkat; tangga; jenjang; tahap"
+    },
+    {
+      "no": 186,
+      "kanji": "殿",
+      "onyomi": [
+        "デン",
+        "テン"
+      ],
+      "kunyomi": [
+        "との",
+        "-どの"
+      ],
+      "arti": "tuan; istana; kuil; kediaman; aula; bangsawan"
+    },
+    {
+      "no": 187,
+      "kanji": "境",
+      "onyomi": [
+        "キョウ",
+        "ケイ"
+      ],
+      "kunyomi": [
+        "さかい"
+      ],
+      "arti": "batas; perbatasan; wilayah; daerah; keadaan"
+    },
+    {
+      "no": 188,
+      "kanji": "層",
+      "onyomi": [
+        "ソウ"
+      ],
+      "kunyomi": [],
+      "arti": "lapisan; strata; kelas sosial; tingkat; lantai"
+    },
+    {
+      "no": 189,
+      "kanji": "塔",
+      "onyomi": [
+        "トウ"
+      ],
+      "kunyomi": [],
+      "arti": "menara; pagoda; stupa"
+    },
+    {
+      "no": 190,
+      "kanji": "奥",
+      "onyomi": [
+        "オウ"
+      ],
+      "kunyomi": [
+        "おく",
+        "おく.まる",
+        "くま"
+      ],
+      "arti": "bagian dalam; interior; inti; kedalaman; istri"
+    },
+    {
+      "no": 191,
+      "kanji": "署",
+      "onyomi": [
+        "ショ"
+      ],
+      "kunyomi": [],
+      "arti": "tanda tangan; kantor pemerintah; kantor polisi"
+    },
+    {
+      "no": 192,
+      "kanji": "蔵",
+      "onyomi": [
+        "ゾウ",
+        "ソウ"
+      ],
+      "kunyomi": [
+        "くら",
+        "おさ.める",
+        "かく.れる"
+      ],
+      "arti": "gudang; menyimpan; memiliki; menyembunyikan"
+    },
+    {
+      "no": 193,
+      "kanji": "泊",
+      "onyomi": [
+        "ハク"
+      ],
+      "kunyomi": [
+        "と.まる",
+        "と.める"
+      ],
+      "arti": "menginap; bermalam; berlabuh"
+    },
+    {
+      "no": 194,
+      "kanji": "領",
+      "onyomi": [
+        "リョウ"
+      ],
+      "kunyomi": [
+        "えり"
+      ],
+      "arti": "wilayah; kekuasaan; daerah; yurisdiksi; penguasaan; kerah"
+    },
+    {
+      "no": 195,
+      "kanji": "冊",
+      "onyomi": [
+        "サツ",
+        "サク"
+      ],
+      "kunyomi": [
+        "ふみ"
+      ],
+      "arti": "jilid; volume; eksemplar"
+    },
+    {
+      "no": 196,
+      "kanji": "刊",
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [],
+      "arti": "menerbitkan; terbitan; publikasi; mengukir"
+    },
+    {
+      "no": 197,
+      "kanji": "札",
+      "onyomi": [
+        "サツ"
+      ],
+      "kunyomi": [
+        "ふだ"
+      ],
+      "arti": "label; uang kertas; tag; papan nama; kartu"
+    },
+    {
+      "no": 198,
+      "kanji": "印",
+      "onyomi": [
+        "イン"
+      ],
+      "kunyomi": [
+        "しるし",
+        "-じるし",
+        "しる.す"
+      ],
+      "arti": "tanda; stempel; cap; segel; simbol; lambang; merek; bukti"
+    },
+    {
+      "no": 199,
+      "kanji": "刷",
+      "onyomi": [
+        "サツ"
+      ],
+      "kunyomi": [
+        "す.る",
+        "-ず.り",
+        "-ずり",
+        "は.く"
+      ],
+      "arti": "mencetak; cetak; menggosok"
+    },
+    {
+      "no": 200,
+      "kanji": "券",
+      "onyomi": [
+        "ケン"
+      ],
+      "kunyomi": [],
+      "arti": "tiket; karcis; kupon; voucher; surat bukti; sertifikat"
+    },
+    {
+      "no": 201,
+      "kanji": "版",
+      "onyomi": [
+        "ハン"
+      ],
+      "kunyomi": [],
+      "arti": "edisi; versi; cetakan; pelat cetak; blok cetak; label"
+    },
+    {
+      "no": 202,
+      "kanji": "述",
+      "onyomi": [
+        "ジュツ"
+      ],
+      "kunyomi": [
+        "の.べる"
+      ],
+      "arti": "menyebutkan; menyatakan; menguraikan; menceritakan"
+    },
+    {
+      "no": 203,
+      "kanji": "訓",
+      "onyomi": [
+        "クン",
+        "キン"
+      ],
+      "kunyomi": [
+        "おし.える",
+        "よ.む",
+        "くん.ずる"
+      ],
+      "arti": "instruksi; penjelasan; ajaran; bacaan jepang pada kanji"
+    },
+    {
+      "no": 204,
+      "kanji": "章",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [],
+      "arti": "bab; lencana; komposisi; puisi; desain"
+    },
+    {
+      "no": 205,
+      "kanji": "符",
+      "onyomi": [
+        "フ"
+      ],
+      "kunyomi": [],
+      "arti": "tanda; token; simbol; jimat; bukti; hitungan"
+    },
+    {
+      "no": 206,
+      "kanji": "紹",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [],
+      "arti": "memperkenalkan; mewarisi; meneruskan; membantu"
+    },
+    {
+      "no": 207,
+      "kanji": "著",
+      "onyomi": [
+        "チョ",
+        "チャク"
+      ],
+      "kunyomi": [
+        "あらわ.す",
+        "いちじる.しい"
+      ],
+      "arti": "ternama; mempublikasikan; menulis; menonjol; luar biasa; memakai"
+    },
+    {
+      "no": 208,
+      "kanji": "詞",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "ことば"
+      ],
+      "arti": "kelas kata; kata; puisi"
+    },
+    {
+      "no": 209,
+      "kanji": "誌",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [],
+      "arti": "dokumen; catatan; jurnal; majalah; rekaman"
+    },
+    {
+      "no": 210,
+      "kanji": "課",
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [],
+      "arti": "bab; pelajaran; bagian; departemen; divisi; satuan hitung untuk bab"
+    },
+    {
+      "no": 211,
+      "kanji": "講",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [],
+      "arti": "ceramah; kuliah; klub; asosiasi"
+    },
+    {
+      "no": 212,
+      "kanji": "録",
+      "onyomi": [
+        "ロク"
+      ],
+      "kunyomi": [
+        "しる.す",
+        "と.る"
+      ],
+      "arti": "merekam; mencatat; rekaman; catatan; pendaftaran"
+    },
+    {
+      "no": 213,
+      "kanji": "編",
+      "onyomi": [
+        "ヘン"
+      ],
+      "kunyomi": [
+        "あ.む",
+        "-あ.み"
+      ],
+      "arti": "kompilasi; penyuntingan; rajutan; anyaman; tenunan; kepang; jilid; karangan"
+    },
+    {
+      "no": 214,
+      "kanji": "設",
+      "onyomi": [
+        "セツ"
+      ],
+      "kunyomi": [
+        "もう.ける"
+      ],
+      "arti": "mendirikan; menyediakan; mempersiapkan; menetapkan; membangun"
+    },
+    {
+      "no": 215,
+      "kanji": "賞",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "ほ.める"
+      ],
+      "arti": "hadiah; penghargaan; pujian"
+    },
+    {
+      "no": 216,
+      "kanji": "諸",
+      "onyomi": [
+        "ショ"
+      ],
+      "kunyomi": [
+        "もろ"
+      ],
+      "arti": "berbagai; banyak; beberapa; bersama-sama"
+    },
+    {
+      "no": 217,
+      "kanji": "技",
+      "onyomi": [
+        "ギ"
+      ],
+      "kunyomi": [
+        "わざ"
+      ],
+      "arti": "keterampilan; keahlian; teknik; seni; kerajinan; kepiawaian"
+    },
+    {
+      "no": 218,
+      "kanji": "歴",
+      "onyomi": [
+        "レキ",
+        "レッキ"
+      ],
+      "kunyomi": [],
+      "arti": "riwayat; sejarah; perjalanan waktu; kelanjutan"
+    },
+    {
+      "no": 219,
+      "kanji": "算",
+      "onyomi": [
+        "サン"
+      ],
+      "kunyomi": [
+        "そろ"
+      ],
+      "arti": "menghitung; perhitungan; kalkulasi; angka; sempoa; probabilitas; meramal"
+    },
+    {
+      "no": 220,
+      "kanji": "練",
+      "onyomi": [
+        "レン"
+      ],
+      "kunyomi": [
+        "ね.る",
+        "ね.り"
+      ],
+      "arti": "latihan; praktik; mengasah; memoles; menyempurnakan; pelatihan"
+    },
+    {
+      "no": 221,
+      "kanji": "辺",
+      "onyomi": [
+        "ヘン"
+      ],
+      "kunyomi": [
+        "あた.り",
+        "ほと.り",
+        "-べ"
+      ],
+      "arti": "sekitar; lingkungan; batas; perbatasan"
+    },
+    {
+      "no": 222,
+      "kanji": "届",
+      "onyomi": [
+        "カイ"
+      ],
+      "kunyomi": [
+        "とど.ける",
+        "-とど.け",
+        "とど.く"
+      ],
+      "arti": "sampai; mengantarkan; menyampaikan; melaporkan; pemberitahuan"
+    },
+    {
+      "no": 223,
+      "kanji": "延",
+      "onyomi": [
+        "エン"
+      ],
+      "kunyomi": [
+        "の.びる",
+        "の.べる",
+        "の.べ",
+        "の.ばす"
+      ],
+      "arti": "memperpanjang; mengulur; menunda; membentangkan"
+    },
+    {
+      "no": 224,
+      "kanji": "昇",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "のぼ.る"
+      ],
+      "arti": "naik; meningkat"
+    },
+    {
+      "no": 225,
+      "kanji": "逆",
+      "onyomi": [
+        "ギャク",
+        "ゲキ"
+      ],
+      "kunyomi": [
+        "さか",
+        "さか.さ",
+        "さか.らう"
+      ],
+      "arti": "terbalik; kebalikan; berlawanan; menentang; sebaliknya"
+    },
+    {
+      "no": 226,
+      "kanji": "航",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [],
+      "arti": "berlayar; mengarungi; terbang; navigasi; penerbangan"
+    },
+    {
+      "no": 227,
+      "kanji": "軒",
+      "onyomi": [
+        "ケン"
+      ],
+      "kunyomi": [
+        "のき"
+      ],
+      "arti": "birai atap; emperan; satuan untuk menghitung rumah; apartemen"
+    },
+    {
+      "no": 228,
+      "kanji": "郵",
+      "onyomi": [
+        "ユウ"
+      ],
+      "kunyomi": [],
+      "arti": "pos; perposan; surat pos"
+    },
+    {
+      "no": 229,
+      "kanji": "復",
+      "onyomi": [
+        "フク"
+      ],
+      "kunyomi": [
+        "また"
+      ],
+      "arti": "memulihkan; kembali; mengembalikan; melanjutkan; mengulang"
+    },
+    {
+      "no": 230,
+      "kanji": "超",
+      "onyomi": [
+        "チョウ"
+      ],
+      "kunyomi": [
+        "こ.える",
+        "こ.す"
+      ],
+      "arti": "melampaui; melebihi; super; ultra; sangat"
+    },
+    {
+      "no": 231,
+      "kanji": "軽",
+      "onyomi": [
+        "ケイ",
+        "キョウ",
+        "キン"
+      ],
+      "kunyomi": [
+        "かる.い",
+        "かろ.やか",
+        "かろ.んじる"
+      ],
+      "arti": "ringan; sepele; tidak penting"
+    },
+    {
+      "no": 232,
+      "kanji": "順",
+      "onyomi": [
+        "ジュン"
+      ],
+      "kunyomi": [],
+      "arti": "urutan; giliran; patuh; taat; urut; tertib; penurut"
+    },
+    {
+      "no": 233,
+      "kanji": "跡",
+      "onyomi": [
+        "セキ"
+      ],
+      "kunyomi": [
+        "あと"
+      ],
+      "arti": "jejak; bekas; tanda; peninggalan; kesan"
+    },
+    {
+      "no": 234,
+      "kanji": "輸",
+      "onyomi": [
+        "ユ",
+        "シュ"
+      ],
+      "kunyomi": [],
+      "arti": "mengangkut; mengirim; memindahkan; kalah"
+    },
+    {
+      "no": 235,
+      "kanji": "輪",
+      "onyomi": [
+        "リン"
+      ],
+      "kunyomi": [
+        "わ"
+      ],
+      "arti": "roda; lingkaran; cincin; mata rantai; gelung; kuntum"
+    },
+    {
+      "no": 236,
+      "kanji": "駐",
+      "onyomi": [
+        "チュウ"
+      ],
+      "kunyomi": [],
+      "arti": "parkir; menetap; tinggal; berhenti; berada"
+    },
+    {
+      "no": 237,
+      "kanji": "導",
+      "onyomi": [
+        "ドウ"
+      ],
+      "kunyomi": [
+        "みちび.く"
+      ],
+      "arti": "bimbingan; tuntunan; memandu; mengarahkan; memimpin"
+    },
+    {
+      "no": 238,
+      "kanji": "介",
+      "onyomi": [
+        "カイ"
+      ],
+      "kunyomi": [],
+      "arti": "memediasi; perantara; membantu; ikut campur; kerang; terjepit"
+    },
+    {
+      "no": 239,
+      "kanji": "仏",
+      "onyomi": [
+        "ブツ",
+        "フツ"
+      ],
+      "kunyomi": [
+        "ほとけ"
+      ],
+      "arti": "Buddha; agama Buddha; Prancis; mendiang"
+    },
+    {
+      "no": 240,
+      "kanji": "匹",
+      "onyomi": [
+        "ヒツ"
+      ],
+      "kunyomi": [
+        "ひき"
+      ],
+      "arti": "ekor; setara; sebanding; pasangan; tandingan; gulung kain"
+    },
+    {
+      "no": 241,
+      "kanji": "圧",
+      "onyomi": [
+        "アツ",
+        "エン",
+        "オウ"
+      ],
+      "kunyomi": [
+        "お.す",
+        "へ.す",
+        "おさ.える",
+        "お.さえる"
+      ],
+      "arti": "tekanan; menekan; menindas; tindasan; mendominasi"
+    },
+    {
+      "no": 242,
+      "kanji": "布",
+      "onyomi": [
+        "フ",
+        "ホ"
+      ],
+      "kunyomi": [
+        "ぬの",
+        "し.く",
+        "きれ"
+      ],
+      "arti": "kain; linen; membentangkan; menyebarkan; mengedarkan"
+    },
+    {
+      "no": 243,
+      "kanji": "材",
+      "onyomi": [
+        "ザイ"
+      ],
+      "kunyomi": [],
+      "arti": "bahan; kayu; material; bakat"
+    },
+    {
+      "no": 244,
+      "kanji": "芸",
+      "onyomi": [
+        "ゲイ",
+        "ウン"
+      ],
+      "kunyomi": [
+        "う.える",
+        "のり",
+        "わざ"
+      ],
+      "arti": "seni; teknik; keahlian; pertunjukan; akting; trik; atraksi"
+    },
+    {
+      "no": 245,
+      "kanji": "角",
+      "onyomi": [
+        "カク"
+      ],
+      "kunyomi": [
+        "かど",
+        "つの"
+      ],
+      "arti": "sudut; pojok; segi; tanduk"
+    },
+    {
+      "no": 246,
+      "kanji": "防",
+      "onyomi": [
+        "ボウ"
+      ],
+      "kunyomi": [
+        "ふせ.ぐ"
+      ],
+      "arti": "mencegah; melindungi; menangkal; bertahan; menangkis"
+    },
+    {
+      "no": 247,
+      "kanji": "効",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "き.く",
+        "ききめ",
+        "なら.う"
+      ],
+      "arti": "khasiat; manfaat; kemanjuran; efisiensi; guna; keampuhan; efikasi"
+    },
+    {
+      "no": 248,
+      "kanji": "卒",
+      "onyomi": [
+        "ソツ",
+        "シュツ"
+      ],
+      "kunyomi": [
+        "そっ.する",
+        "お.える",
+        "お.わる",
+        "ついに",
+        "にわか"
+      ],
+      "arti": "lulus; prajurit; tamtama; tamat; mati; mendadak"
+    },
+    {
+      "no": 249,
+      "kanji": "協",
+      "onyomi": [
+        "キョウ"
+      ],
+      "kunyomi": [],
+      "arti": "kerja sama; kolaborasi; ko-"
+    },
+    {
+      "no": 250,
+      "kanji": "委",
+      "onyomi": [
+        "イ"
+      ],
+      "kunyomi": [
+        "ゆだ.ねる"
+      ],
+      "arti": "mempercayakan; menyerahkan; mengamanatkan; komite; panitia"
+    },
+    {
+      "no": 251,
+      "kanji": "宝",
+      "onyomi": [
+        "ホウ"
+      ],
+      "kunyomi": [
+        "たから"
+      ],
+      "arti": "harta karun; barang berharga; kekayaan"
+    },
+    {
+      "no": 252,
+      "kanji": "承",
+      "onyomi": [
+        "ショウ",
+        "ジョウ"
+      ],
+      "kunyomi": [
+        "うけたまわ.る",
+        "う.ける"
+      ],
+      "arti": "menerima; menyetujui; mendengar; mengetahui; mewarisi"
+    },
+    {
+      "no": 253,
+      "kanji": "欧",
+      "onyomi": [
+        "オウ"
+      ],
+      "kunyomi": [
+        "うた.う",
+        "は.く"
+      ],
+      "arti": "Eropa"
+    },
+    {
+      "no": 254,
+      "kanji": "武",
+      "onyomi": [
+        "ブ",
+        "ム"
+      ],
+      "kunyomi": [
+        "たけ",
+        "たけ.し"
+      ],
+      "arti": "prajurit; militer; senjata; kesatria"
+    },
+    {
+      "no": 255,
+      "kanji": "省",
+      "onyomi": [
+        "セイ",
+        "ショウ"
+      ],
+      "kunyomi": [
+        "かえり.みる",
+        "はぶ.く"
+      ],
+      "arti": "kementerian; menghemat; melewatkan; menghilangkan; merenungkan; introspeksi"
+    },
+    {
+      "no": 256,
+      "kanji": "県",
+      "onyomi": [
+        "ケン"
+      ],
+      "kunyomi": [
+        "か.ける"
+      ],
+      "arti": "prefektur"
+    },
+    {
+      "no": 257,
+      "kanji": "軍",
+      "onyomi": [
+        "グン"
+      ],
+      "kunyomi": [
+        "いくさ"
+      ],
+      "arti": "tentara; pasukan; militer; angkatan"
+    },
+    {
+      "no": 258,
+      "kanji": "党",
+      "onyomi": [
+        "トウ"
+      ],
+      "kunyomi": [
+        "なかま",
+        "むら"
+      ],
+      "arti": "partai; fraksi; klik; golongan"
+    },
+    {
+      "no": 259,
+      "kanji": "将",
+      "onyomi": [
+        "ショウ",
+        "ソウ"
+      ],
+      "kunyomi": [
+        "まさ.に",
+        "はた",
+        "まさ",
+        "ひきい.る",
+        "もって"
+      ],
+      "arti": "pemimpin; komandan; jenderal; laksamana; atau; lagi; segera; mulai sekarang"
+    },
+    {
+      "no": 260,
+      "kanji": "貨",
+      "onyomi": [
+        "カ"
+      ],
+      "kunyomi": [
+        "たから"
+      ],
+      "arti": "kargo; barang; muatan; uang; harta benda"
+    },
+    {
+      "no": 261,
+      "kanji": "販",
+      "onyomi": [
+        "ハン"
+      ],
+      "kunyomi": [],
+      "arti": "menjual; penjualan; perdagangan; pemasaran"
+    },
+    {
+      "no": 262,
+      "kanji": "募",
+      "onyomi": [
+        "ボ"
+      ],
+      "kunyomi": [
+        "つの.る"
+      ],
+      "arti": "merekrut; menggalang dana; mengajak bergabung; berkampanye; semakin hebat"
+    },
+    {
+      "no": 263,
+      "kanji": "営",
+      "onyomi": [
+        "エイ"
+      ],
+      "kunyomi": [
+        "いとな.む",
+        "いとな.み"
+      ],
+      "arti": "menjalankan (bisnis); mengelola; beroperasi; perkemahan; membangun"
+    },
+    {
+      "no": 264,
+      "kanji": "敬",
+      "onyomi": [
+        "ケイ",
+        "キョウ"
+      ],
+      "kunyomi": [
+        "うやま.う"
+      ],
+      "arti": "menghormati; rasa hormat; memuliakan; menghargai"
+    },
+    {
+      "no": 265,
+      "kanji": "税",
+      "onyomi": [
+        "ゼイ"
+      ],
+      "kunyomi": [],
+      "arti": "pajak; bea"
+    },
+    {
+      "no": 266,
+      "kanji": "貯",
+      "onyomi": [
+        "チョ"
+      ],
+      "kunyomi": [
+        "た.める",
+        "たくわ.える"
+      ],
+      "arti": "menabung; tabungan; simpanan; menyimpan; menimbun"
+    },
+    {
+      "no": 267,
+      "kanji": "貿",
+      "onyomi": [
+        "ボウ"
+      ],
+      "kunyomi": [],
+      "arti": "perdagangan; pertukaran"
+    },
+    {
+      "no": 268,
+      "kanji": "雇",
+      "onyomi": [
+        "コ"
+      ],
+      "kunyomi": [
+        "やと.う"
+      ],
+      "arti": "mempekerjakan; menyewa; mengupah; menggaji"
+    },
+    {
+      "no": 269,
+      "kanji": "勢",
+      "onyomi": [
+        "セイ",
+        "ゼイ"
+      ],
+      "kunyomi": [
+        "いきお.い",
+        "はずみ"
+      ],
+      "arti": "kekuatan; tenaga; semangat; pasukan; momentum; pengaruh"
+    },
+    {
+      "no": 270,
+      "kanji": "損",
+      "onyomi": [
+        "ソン"
+      ],
+      "kunyomi": [
+        "そこ.なう",
+        "そこな.う",
+        "-そこ.なう",
+        "そこ.ねる",
+        "-そこ.ねる"
+      ],
+      "arti": "kerugian; rugi; kerusakan; merusak; melukai"
+    },
+    {
+      "no": 271,
+      "kanji": "禁",
+      "onyomi": [
+        "キン"
+      ],
+      "kunyomi": [],
+      "arti": "larangan; melarang; pantangan"
+    },
+    {
+      "no": 272,
+      "kanji": "群",
+      "onyomi": [
+        "グン"
+      ],
+      "kunyomi": [
+        "む.れる",
+        "む.れ",
+        "むら",
+        "むら.がる"
+      ],
+      "arti": "kelompok; kawanan; kerumunan; kumpulan; gerombolan"
+    },
+    {
+      "no": 273,
+      "kanji": "預",
+      "onyomi": [
+        "ヨ"
+      ],
+      "kunyomi": [
+        "あず.ける",
+        "あず.かる"
+      ],
+      "arti": "menitipkan; mempercayakan; menyimpan; penitipan; pengawasan; deposito"
+    },
+    {
+      "no": 274,
+      "kanji": "像",
+      "onyomi": [
+        "ゾウ"
+      ],
+      "kunyomi": [],
+      "arti": "patung; citra; gambaran; potret; sosok; figur"
+    },
+    {
+      "no": 275,
+      "kanji": "劇",
+      "onyomi": [
+        "ゲキ"
+      ],
+      "kunyomi": [],
+      "arti": "drama; teater; sandiwara; lakon"
+    },
+    {
+      "no": 276,
+      "kanji": "暴",
+      "onyomi": [
+        "ボウ",
+        "バク"
+      ],
+      "kunyomi": [
+        "あば.く",
+        "あば.れる"
+      ],
+      "arti": "kekerasan; mengamuk; kekejaman; membongkar"
+    },
+    {
+      "no": 277,
+      "kanji": "績",
+      "onyomi": [
+        "セキ"
+      ],
+      "kunyomi": [],
+      "arti": "prestasi; pencapaian; hasil kerja; jasa; memintal benang; mengurai kepompong"
+    },
+    {
+      "no": 278,
+      "kanji": "競",
+      "onyomi": [
+        "キョウ",
+        "ケイ"
+      ],
+      "kunyomi": [
+        "きそ.う",
+        "せ.る",
+        "くら.べる"
+      ],
+      "arti": "bersaing; berlomba; berkompetisi; bertanding; menawar; lelang"
+    },
+    {
+      "no": 279,
+      "kanji": "祭",
+      "onyomi": [
+        "サイ"
+      ],
+      "kunyomi": [
+        "まつ.る",
+        "まつ.り",
+        "まつり"
+      ],
+      "arti": "perayaan; ritual; merayakan; memuja; menyembah; festival"
+    },
+    {
+      "no": 280,
+      "kanji": "栄",
+      "onyomi": [
+        "エイ",
+        "ヨウ"
+      ],
+      "kunyomi": [
+        "さか.える",
+        "は.え",
+        "-ば.え",
+        "は.える",
+        "え"
+      ],
+      "arti": "makmur; berjaya; kehormatan; kejayaan; kemegahan"
+    },
+    {
+      "no": 281,
+      "kanji": "包",
+      "onyomi": [
+        "ホウ"
+      ],
+      "kunyomi": [
+        "つつ.む",
+        "くる.む"
+      ],
+      "arti": "bungkus; kemas; balut; sampul; menyembunyikan; menyelubungi"
+    },
+    {
+      "no": 282,
+      "kanji": "占",
+      "onyomi": [
+        "セン"
+      ],
+      "kunyomi": [
+        "し.める",
+        "うらな.う"
+      ],
+      "arti": "meramal; ramalan; menduduki; menempati; memegang; menguasai"
+    },
+    {
+      "no": 283,
+      "kanji": "召",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "め.す"
+      ],
+      "arti": "memanggil; mengundang; memakai; makan; minum; naik; membeli; memikat"
+    },
+    {
+      "no": 284,
+      "kanji": "叫",
+      "onyomi": [
+        "キョウ"
+      ],
+      "kunyomi": [
+        "さけ.ぶ"
+      ],
+      "arti": "berteriak; berseru; menjerit"
+    },
+    {
+      "no": 285,
+      "kanji": "含",
+      "onyomi": [
+        "ガン"
+      ],
+      "kunyomi": [
+        "ふく.む",
+        "ふく.める"
+      ],
+      "arti": "mengandung; termasuk; memasukkan; menahan di mulut; mengingat; memahami; menyayangi"
+    },
+    {
+      "no": 286,
+      "kanji": "改",
+      "onyomi": [
+        "カイ"
+      ],
+      "kunyomi": [
+        "あらた.める",
+        "あらた.まる"
+      ],
+      "arti": "mengubah; memperbaiki; memperbarui; memeriksa; menyelidiki; perubahan; reformasi"
+    },
+    {
+      "no": 287,
+      "kanji": "沈",
+      "onyomi": [
+        "チン",
+        "ジン"
+      ],
+      "kunyomi": [
+        "しず.む",
+        "しず.める"
+      ],
+      "arti": "tenggelam; terendam; terbenam; mereda; murung; gaharu"
+    },
+    {
+      "no": 288,
+      "kanji": "依",
+      "onyomi": [
+        "イ",
+        "エ"
+      ],
+      "kunyomi": [
+        "よ.る"
+      ],
+      "arti": "bergantung; bersandar pada; berdasarkan; karena; oleh karena itu"
+    },
+    {
+      "no": 289,
+      "kanji": "刺",
+      "onyomi": [
+        "シ"
+      ],
+      "kunyomi": [
+        "さ.す",
+        "さ.さる",
+        "さ.し",
+        "さし",
+        "とげ"
+      ],
+      "arti": "menusuk; duri; menyengat; menikam; kartu nama"
+    },
+    {
+      "no": 290,
+      "kanji": "担",
+      "onyomi": [
+        "タン"
+      ],
+      "kunyomi": [
+        "かつ.ぐ",
+        "にな.う"
+      ],
+      "arti": "memikul; menanggung; membawa; mengangkat"
+    },
+    {
+      "no": 291,
+      "kanji": "拝",
+      "onyomi": [
+        "ハイ"
+      ],
+      "kunyomi": [
+        "おが.む",
+        "おろが.む"
+      ],
+      "arti": "menyembah; memuja; berdoa kepada; memberi hormat"
+    },
+    {
+      "no": 292,
+      "kanji": "拾",
+      "onyomi": [
+        "シュウ",
+        "ジュウ"
+      ],
+      "kunyomi": [
+        "ひろ.う"
+      ],
+      "arti": "memungut; mengambil; mengumpulkan; menemukan; berjalan kaki; sepuluh"
+    },
+    {
+      "no": 293,
+      "kanji": "挟",
+      "onyomi": [
+        "キョウ",
+        "ショウ"
+      ],
+      "kunyomi": [
+        "はさ.む",
+        "はさ.まる",
+        "わきばさ.む",
+        "さしはさ.む"
+      ],
+      "arti": "menjepit; mengapit; menyisipkan; menyelipkan; terjepit; di antara"
+    },
+    {
+      "no": 294,
+      "kanji": "査",
+      "onyomi": [
+        "サ"
+      ],
+      "kunyomi": [],
+      "arti": "menyelidiki; memeriksa; penyelidikan; pemeriksaan"
+    },
+    {
+      "no": 295,
+      "kanji": "祈",
+      "onyomi": [
+        "キ"
+      ],
+      "kunyomi": [
+        "いの.る"
+      ],
+      "arti": "berdoa; memohon; berharap"
+    },
+    {
+      "no": 296,
+      "kanji": "祝",
+      "onyomi": [
+        "シュク",
+        "シュウ"
+      ],
+      "kunyomi": [
+        "いわ.う"
+      ],
+      "arti": "merayakan; memberi selamat; perayaan; ucapan selamat"
+    },
+    {
+      "no": 297,
+      "kanji": "捜",
+      "onyomi": [
+        "ソウ",
+        "シュ",
+        "シュウ"
+      ],
+      "kunyomi": [
+        "さが.す"
+      ],
+      "arti": "mencari; melacak; menyelidiki"
+    },
+    {
+      "no": 298,
+      "kanji": "捨",
+      "onyomi": [
+        "シャ"
+      ],
+      "kunyomi": [
+        "す.てる"
+      ],
+      "arti": "membuang; meninggalkan; menyingkirkan; melepas; menolak; mengorbankan; mengundurkan diri; menyerah"
+    },
+    {
+      "no": 299,
+      "kanji": "掃",
+      "onyomi": [
+        "ソウ",
+        "シュ"
+      ],
+      "kunyomi": [
+        "は.く"
+      ],
+      "arti": "menyapu; membersihkan; menyapu bersih"
+    },
+    {
+      "no": 300,
+      "kanji": "掘",
+      "onyomi": [
+        "クツ"
+      ],
+      "kunyomi": [
+        "ほ.る"
+      ],
+      "arti": "menggali; mengorek; mengeruk"
+    },
+    {
+      "no": 301,
+      "kanji": "採",
+      "onyomi": [
+        "サイ"
+      ],
+      "kunyomi": [
+        "と.る"
+      ],
+      "arti": "memetik; mengambil; memilih; menjemput"
+    },
+    {
+      "no": 302,
+      "kanji": "接",
+      "onyomi": [
+        "セツ",
+        "ショウ"
+      ],
+      "kunyomi": [
+        "つ.ぐ"
+      ],
+      "arti": "menyentuh; kontak; menyambung; berhubungan; berdampingan"
+    },
+    {
+      "no": 303,
+      "kanji": "移",
+      "onyomi": [
+        "イ"
+      ],
+      "kunyomi": [
+        "うつ.る",
+        "うつ.す"
+      ],
+      "arti": "berpindah; memindahkan; beralih; berubah; menular; menjalar"
+    },
+    {
+      "no": 304,
+      "kanji": "植",
+      "onyomi": [
+        "ショク"
+      ],
+      "kunyomi": [
+        "う.える",
+        "う.わる"
+      ],
+      "arti": "menanam; tanaman"
+    },
+    {
+      "no": 305,
+      "kanji": "測",
+      "onyomi": [
+        "ソク"
+      ],
+      "kunyomi": [
+        "はか.る"
+      ],
+      "arti": "mengukur; memperkirakan; menduga; menyelami; merencanakan"
+    },
+    {
+      "no": 306,
+      "kanji": "焼",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "や.く",
+        "や.き",
+        "や.き-",
+        "-や.き",
+        "や.ける"
+      ],
+      "arti": "memanggang; membakar"
+    },
+    {
+      "no": 307,
+      "kanji": "替",
+      "onyomi": [
+        "タイ"
+      ],
+      "kunyomi": [
+        "か.える",
+        "か.え-",
+        "か.わる"
+      ],
+      "arti": "mengganti; menukar; pengganti; pertukaran; cadangan"
+    },
+    {
+      "no": 308,
+      "kanji": "換",
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [
+        "か.える",
+        "-か.える",
+        "か.わる"
+      ],
+      "arti": "menukar; mengganti; pertukaran; pergantian; konversi"
+    },
+    {
+      "no": 309,
+      "kanji": "減",
+      "onyomi": [
+        "ゲン"
+      ],
+      "kunyomi": [
+        "へ.る",
+        "へ.らす"
+      ],
+      "arti": "berkurang; mengurangi; menyusut; menurun; memangkas; lapar"
+    },
+    {
+      "no": 310,
+      "kanji": "絡",
+      "onyomi": [
+        "ラク"
+      ],
+      "kunyomi": [
+        "から.む",
+        "から.まる"
+      ],
+      "arti": "melilit; membelit; terjerat; menjerat"
+    },
+    {
+      "no": 311,
+      "kanji": "補",
+      "onyomi": [
+        "ホ"
+      ],
+      "kunyomi": [
+        "おぎな.う"
+      ],
+      "arti": "melengkapi; tambahan; mengimbangi; kompensasi; asisten; menambal"
+    },
+    {
+      "no": 312,
+      "kanji": "触",
+      "onyomi": [
+        "ショク"
+      ],
+      "kunyomi": [
+        "ふ.れる",
+        "さわ.る",
+        "さわ"
+      ],
+      "arti": "sentuh; kontak; merasakan; meraba; berbenturan; mengumumkan; menyinggung; melanggar"
+    },
+    {
+      "no": 313,
+      "kanji": "詰",
+      "onyomi": [
+        "キツ",
+        "キチ"
+      ],
+      "kunyomi": [
+        "つ.める",
+        "つ.め",
+        "-づ.め",
+        "つ.まる",
+        "つ.む"
+      ],
+      "arti": "penuh; padat; sesak; menjejalkan; menyalahkan"
+    },
+    {
+      "no": 314,
+      "kanji": "踊",
+      "onyomi": [
+        "ヨウ"
+      ],
+      "kunyomi": [
+        "おど.る"
+      ],
+      "arti": "tari; dansa; loncat; melompat"
+    },
+    {
+      "no": 315,
+      "kanji": "築",
+      "onyomi": [
+        "チク"
+      ],
+      "kunyomi": [
+        "きず.く"
+      ],
+      "arti": "membangun; mendirikan"
+    },
+    {
+      "no": 316,
+      "kanji": "濯",
+      "onyomi": [
+        "タク"
+      ],
+      "kunyomi": [
+        "すす.ぐ",
+        "ゆす.ぐ"
+      ],
+      "arti": "mencuci; membilas; mencuci pakaian; menyiram"
+    },
+    {
+      "no": 317,
+      "kanji": "贈",
+      "onyomi": [
+        "ゾウ",
+        "ソウ"
+      ],
+      "kunyomi": [
+        "おく.る"
+      ],
+      "arti": "memberikan; menganugerahkan; hadiah; pemberian; kado"
+    },
+    {
+      "no": 318,
+      "kanji": "被",
+      "onyomi": [
+        "ヒ"
+      ],
+      "kunyomi": [
+        "こうむ.る",
+        "おお.う",
+        "かぶ.る",
+        "かぶ.せる"
+      ],
+      "arti": "menderita; terkena; menutupi; mengenakan; terpapar; melindungi"
+    },
+    {
+      "no": 319,
+      "kanji": "造",
+      "onyomi": [
+        "ゾウ"
+      ],
+      "kunyomi": [
+        "つく.る",
+        "つく.り",
+        "-づく.り"
+      ],
+      "arti": "membuat; menciptakan; struktur; fisik"
+    },
+    {
+      "no": 320,
+      "kanji": "丸",
+      "onyomi": [
+        "ガン"
+      ],
+      "kunyomi": [
+        "まる",
+        "まる.める",
+        "まる.い"
+      ],
+      "arti": "bulat; bundar; penuh; utuh; pil; membulatkan; menggulung; meringkuk"
+    },
+    {
+      "no": 321,
+      "kanji": "干",
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [
+        "ほ.す",
+        "ほ.し-",
+        "-ぼ.し",
+        "ひ.る"
+      ],
+      "arti": "menjemur; mengeringkan; kering; surut; ikut campur"
+    },
+    {
+      "no": 322,
+      "kanji": "双",
+      "onyomi": [
+        "ソウ"
+      ],
+      "kunyomi": [
+        "ふた",
+        "たぐい",
+        "ならぶ",
+        "ふたつ"
+      ],
+      "arti": "pasangan; sepasang; set; perbandingan; penghitung untuk benda berpasangan; kedua belah pihak"
+    },
+    {
+      "no": 323,
+      "kanji": "片",
+      "onyomi": [
+        "ヘン"
+      ],
+      "kunyomi": [
+        "かた-",
+        "かた"
+      ],
+      "arti": "sebelah; satu sisi; lembar; potongan; serpihan"
+    },
+    {
+      "no": 324,
+      "kanji": "玉",
+      "onyomi": [
+        "ギョク"
+      ],
+      "kunyomi": [
+        "たま",
+        "たま-",
+        "-だま"
+      ],
+      "arti": "permata; bola; mutiara; butiran; tetesan"
+    },
+    {
+      "no": 325,
+      "kanji": "衣",
+      "onyomi": [
+        "イ",
+        "エ"
+      ],
+      "kunyomi": [
+        "ころも",
+        "きぬ",
+        "-ぎ"
+      ],
+      "arti": "pakaian; baju; busana; balutan"
+    },
+    {
+      "no": 326,
+      "kanji": "舟",
+      "onyomi": [
+        "シュウ"
+      ],
+      "kunyomi": [
+        "ふね",
+        "ふな-",
+        "-ぶね"
+      ],
+      "arti": "perahu; kapal"
+    },
+    {
+      "no": 327,
+      "kanji": "板",
+      "onyomi": [
+        "ハン",
+        "バン"
+      ],
+      "kunyomi": [
+        "いた"
+      ],
+      "arti": "papan; lempengan; pelat; panggung"
+    },
+    {
+      "no": 328,
+      "kanji": "柱",
+      "onyomi": [
+        "チュウ"
+      ],
+      "kunyomi": [
+        "はしら"
+      ],
+      "arti": "tiang; pilar; silinder; penyangga"
+    },
+    {
+      "no": 329,
+      "kanji": "巻",
+      "onyomi": [
+        "カン",
+        "ケン"
+      ],
+      "kunyomi": [
+        "ま.く",
+        "まき",
+        "ま.き"
+      ],
+      "arti": "jilid; menggulung; gulungan; melilit; kumparan"
+    },
+    {
+      "no": 330,
+      "kanji": "針",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "はり"
+      ],
+      "arti": "jarum; sengat; peniti; staples; kail"
+    },
+    {
+      "no": 331,
+      "kanji": "隻",
+      "onyomi": [
+        "セキ"
+      ],
+      "kunyomi": [],
+      "arti": "kata bantu bilangan untuk kapal; salah satu dari sepasang; sebuah (untuk kapal); sebelah"
+    },
+    {
+      "no": 332,
+      "kanji": "瓶",
+      "onyomi": [
+        "ビン",
+        "ヘイ"
+      ],
+      "kunyomi": [
+        "かめ"
+      ],
+      "arti": "botol; toples; guci; kendi; tempayan"
+    },
+    {
+      "no": 333,
+      "kanji": "袋",
+      "onyomi": [
+        "タイ",
+        "ダイ"
+      ],
+      "kunyomi": [
+        "ふくろ"
+      ],
+      "arti": "kantong; tas; karung"
+    },
+    {
+      "no": 334,
+      "kanji": "帽",
+      "onyomi": [
+        "ボウ",
+        "モウ"
+      ],
+      "kunyomi": [
+        "ずきん",
+        "おお.う"
+      ],
+      "arti": "topi; penutup kepala"
+    },
+    {
+      "no": 335,
+      "kanji": "幅",
+      "onyomi": [
+        "フク"
+      ],
+      "kunyomi": [
+        "はば"
+      ],
+      "arti": "lebar; rentang; gulungan dinding"
+    },
+    {
+      "no": 336,
+      "kanji": "棒",
+      "onyomi": [
+        "ボウ"
+      ],
+      "kunyomi": [],
+      "arti": "batang; tongkat; tiang; stik; garis; pentung"
+    },
+    {
+      "no": 337,
+      "kanji": "筆",
+      "onyomi": [
+        "ヒツ"
+      ],
+      "kunyomi": [
+        "ふで"
+      ],
+      "arti": "kuas tulis; tulisan; kuas lukis; tulisan tangan"
+    },
+    {
+      "no": 338,
+      "kanji": "筒",
+      "onyomi": [
+        "トウ"
+      ],
+      "kunyomi": [
+        "つつ"
+      ],
+      "arti": "tabung; pipa; silinder; selongsong; laras senapan"
+    },
+    {
+      "no": 339,
+      "kanji": "裏",
+      "onyomi": [
+        "リ"
+      ],
+      "kunyomi": [
+        "うら"
+      ],
+      "arti": "bagian belakang; bagian dalam; sisi sebaliknya; telapak; sol; di balik"
+    },
+    {
+      "no": 340,
+      "kanji": "橋",
+      "onyomi": [
+        "キョウ"
+      ],
+      "kunyomi": [
+        "はし"
+      ],
+      "arti": "jembatan"
+    },
+    {
+      "no": 341,
+      "kanji": "械",
+      "onyomi": [
+        "カイ"
+      ],
+      "kunyomi": [
+        "かせ"
+      ],
+      "arti": "mesin; alat; instrumen; perkakas; belenggu"
+    },
+    {
+      "no": 342,
+      "kanji": "畳",
+      "onyomi": [
+        "ジョウ",
+        "チョウ"
+      ],
+      "kunyomi": [
+        "たた.む",
+        "たたみ",
+        "かさ.なる"
+      ],
+      "arti": "tikar tatami; melipat; kata bilangan untuk tatami; menumpuk; menutup usaha; membungkam; menghapuskan"
+    },
+    {
+      "no": 343,
+      "kanji": "装",
+      "onyomi": [
+        "ソウ",
+        "ショウ"
+      ],
+      "kunyomi": [
+        "よそお.う",
+        "よそお.い"
+      ],
+      "arti": "pakaian; busana; berpakaian; samaran; berpura-pura; menyamar; mengaku"
+    },
+    {
+      "no": 344,
+      "kanji": "管",
+      "onyomi": [
+        "カン"
+      ],
+      "kunyomi": [
+        "くだ"
+      ],
+      "arti": "pipa; tabung; alat musik tiup; kendali; pengelolaan; yurisdiksi; omongan mabuk"
+    },
+    {
+      "no": 345,
+      "kanji": "線",
+      "onyomi": [
+        "セン"
+      ],
+      "kunyomi": [
+        "すじ"
+      ],
+      "arti": "garis; jalur; lintasan"
+    },
+    {
+      "no": 346,
+      "kanji": "比",
+      "onyomi": [
+        "ヒ"
+      ],
+      "kunyomi": [
+        "くら.べる"
+      ],
+      "arti": "membandingkan; perbandingan; rasio; perlombaan; Filipina"
+    },
+    {
+      "no": 347,
+      "kanji": "毛",
+      "onyomi": [
+        "モウ"
+      ],
+      "kunyomi": [
+        "け"
+      ],
+      "arti": "bulu; rambut"
+    },
+    {
+      "no": 348,
+      "kanji": "辛",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "から.い",
+        "つら.い",
+        "-づら.い",
+        "かのと"
+      ],
+      "arti": "pedas; menyakitkan; berat; keras; pahit"
+    },
+    {
+      "no": 349,
+      "kanji": "乱",
+      "onyomi": [
+        "ラン",
+        "ロン"
+      ],
+      "kunyomi": [
+        "みだ.れる",
+        "みだ.る",
+        "みだ.す",
+        "みだ",
+        "おさ.める",
+        "わた.る"
+      ],
+      "arti": "kekacauan; kerusuhan; gangguan; pemberontakan; keonaran"
+    },
+    {
+      "no": 350,
+      "kanji": "希",
+      "onyomi": [
+        "キ",
+        "ケ"
+      ],
+      "kunyomi": [
+        "まれ",
+        "こいねが.う"
+      ],
+      "arti": "harapan; berharap; langka; jarang; permohonan; encer"
+    },
+    {
+      "no": 351,
+      "kanji": "底",
+      "onyomi": [
+        "テイ"
+      ],
+      "kunyomi": [
+        "そこ"
+      ],
+      "arti": "dasar; bagian bawah; kedalaman; lubuk; sol; alas; harga terendah; jenis"
+    },
+    {
+      "no": 352,
+      "kanji": "厚",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "あつ.い",
+        "あか"
+      ],
+      "arti": "tebal; kental; berat; ramah; baik hati; hangat; tidak tahu malu"
+    },
+    {
+      "no": 353,
+      "kanji": "封",
+      "onyomi": [
+        "フウ",
+        "ホウ"
+      ],
+      "kunyomi": [],
+      "arti": "segel; menyegel; penutupan"
+    },
+    {
+      "no": 354,
+      "kanji": "専",
+      "onyomi": [
+        "セン"
+      ],
+      "kunyomi": [
+        "もっぱ.ら"
+      ],
+      "arti": "spesialisasi; khusus; eksklusif; semata-mata; terutama"
+    },
+    {
+      "no": 355,
+      "kanji": "律",
+      "onyomi": [
+        "リツ",
+        "リチ",
+        "レツ"
+      ],
+      "kunyomi": [],
+      "arti": "hukum; peraturan; aturan; irama; kendali; ukuran"
+    },
+    {
+      "no": 356,
+      "kanji": "珍",
+      "onyomi": [
+        "チン"
+      ],
+      "kunyomi": [
+        "めずら.しい",
+        "たから"
+      ],
+      "arti": "langka; jarang; unik; aneh"
+    },
+    {
+      "no": 357,
+      "kanji": "香",
+      "onyomi": [
+        "コウ",
+        "キョウ"
+      ],
+      "kunyomi": [
+        "か",
+        "かお.り",
+        "かお.る"
+      ],
+      "arti": "harum; wangi; aroma; dupa; parfum"
+    },
+    {
+      "no": 358,
+      "kanji": "凍",
+      "onyomi": [
+        "トウ"
+      ],
+      "kunyomi": [
+        "こお.る",
+        "こご.える",
+        "こご.る",
+        "い.てる",
+        "し.みる"
+      ],
+      "arti": "membeku; membekukan; sangat dingin; kaku karena dingin"
+    },
+    {
+      "no": 359,
+      "kanji": "埋",
+      "onyomi": [
+        "マイ"
+      ],
+      "kunyomi": [
+        "う.める",
+        "う.まる",
+        "う.もれる",
+        "うず.める",
+        "うず.まる",
+        "い.ける"
+      ],
+      "arti": "mengubur; menimbun; mengisi; tertimbun; memendam; menanam"
+    },
+    {
+      "no": 360,
+      "kanji": "乾",
+      "onyomi": [
+        "カン",
+        "ケン"
+      ],
+      "kunyomi": [
+        "かわ.く",
+        "かわ.かす",
+        "ほ.す",
+        "ひ.る",
+        "いぬい"
+      ],
+      "arti": "kering; mengeringkan; kekeringan; menghabiskan minuman; langit; kaisar"
+    },
+    {
+      "no": 361,
+      "kanji": "停",
+      "onyomi": [
+        "テイ"
+      ],
+      "kunyomi": [
+        "と.める",
+        "と.まる"
+      ],
+      "arti": "berhenti; penghentian; setop; jeda"
+    },
+    {
+      "no": 362,
+      "kanji": "短",
+      "onyomi": [
+        "タン"
+      ],
+      "kunyomi": [
+        "みじか.い"
+      ],
+      "arti": "pendek; singkat; kekurangan; kelemahan; cacat; kesalahan"
+    },
+    {
+      "no": 363,
+      "kanji": "硬",
+      "onyomi": [
+        "コウ"
+      ],
+      "kunyomi": [
+        "かた.い"
+      ],
+      "arti": "kaku; keras"
+    },
+    {
+      "no": 364,
+      "kanji": "鈍",
+      "onyomi": [
+        "ドン"
+      ],
+      "kunyomi": [
+        "にぶ.い",
+        "にぶ.る",
+        "にぶ-",
+        "なま.る",
+        "なまく.ら"
+      ],
+      "arti": "tumpul; lambat; tidak peka; bodoh"
+    },
+    {
+      "no": 365,
+      "kanji": "傾",
+      "onyomi": [
+        "ケイ"
+      ],
+      "kunyomi": [
+        "かたむ.く",
+        "かたむ.ける",
+        "かたぶ.く",
+        "かた.げる",
+        "かし.げる"
+      ],
+      "arti": "miring; condong; kecenderungan; keberpihakan; mencurahkan; menurun; runtuh"
+    },
+    {
+      "no": 366,
+      "kanji": "塗",
+      "onyomi": [
+        "ト"
+      ],
+      "kunyomi": [
+        "ぬ.る",
+        "ぬ.り",
+        "まみ.れる"
+      ],
+      "arti": "mengecat; mengoles; melumuri; melapisi; memplester"
+    },
+    {
+      "no": 367,
+      "kanji": "溶",
+      "onyomi": [
+        "ヨウ"
+      ],
+      "kunyomi": [
+        "と.ける",
+        "と.かす",
+        "と.く"
+      ],
+      "arti": "meleleh; larut; mencair"
+    },
+    {
+      "no": 368,
+      "kanji": "照",
+      "onyomi": [
+        "ショウ"
+      ],
+      "kunyomi": [
+        "て.る",
+        "て.らす",
+        "て.れる"
+      ],
+      "arti": "menerangi; menyinari; bersinar; membandingkan; mencocokkan; malu-malu"
+    },
+    {
+      "no": 369,
+      "kanji": "鋭",
+      "onyomi": [
+        "エイ"
+      ],
+      "kunyomi": [
+        "するど.い"
+      ],
+      "arti": "tajam; runcing; peka"
+    },
+    {
+      "no": 370,
+      "kanji": "震",
+      "onyomi": [
+        "シン"
+      ],
+      "kunyomi": [
+        "ふる.う",
+        "ふる.える",
+        "ふる.わせる",
+        "ふる.わす"
+      ],
+      "arti": "gemetar; menggigil; bergetar; gempa; gentar"
+    },
+    {
+      "no": 371,
+      "kanji": "固",
+      "onyomi": [
+        "コ"
+      ],
+      "kunyomi": [
+        "かた.める",
+        "かた.まる",
+        "かた.まり",
+        "かた.い"
+      ],
+      "arti": "mengeras; keras; padat; menggumpal; teguh"
+    },
+    {
+      "no": 372,
+      "kanji": "軟",
+      "onyomi": [
+        "ナン"
+      ],
+      "kunyomi": [
+        "やわ.らか",
+        "やわ.らかい"
+      ],
+      "arti": "lunak; lembut; empuk; fleksibel"
+    },
+    {
+      "no": 373,
+      "kanji": "普",
+      "onyomi": [
+        "フ"
+      ],
+      "kunyomi": [
+        "あまね.く",
+        "あまねし"
+      ],
+      "arti": "umum; universal; secara luas; secara umum; prusia"
+    }
+  ]
+}
