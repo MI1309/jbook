@@ -139,7 +139,7 @@ export const CluePanel = () => {
             <span className={clsx("block font-semibold leading-snug", isCompleted ? "text-gray-600 dark:text-gray-400" : "text-foreground")}>{word.clue}</span>
             <span className="mt-1 flex items-center gap-2">
               {gameState.mode !== 'kanji' && hasKanji && (
-                <span 
+                <span
                   onClick={(e) => {
                     e.stopPropagation();
                     toast.info(

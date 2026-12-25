@@ -128,7 +128,7 @@ export const CrosswordGrid = () => {
 
       <div className="flex w-full max-w-full justify-center overflow-x-auto rounded-2xl bg-[var(--background)]/70 p-2">
         <div 
-          className="grid gap-px rounded-xl border border-slate-400/40 bg-slate-300/80 p-px shadow-xl shadow-slate-950/10 dark:border-slate-700 dark:bg-slate-700/80"
+          className="grid gap-px rounded-xl border border-slate-400/70 bg-slate-300 p-px shadow-xl shadow-slate-950/10 dark:border-slate-500/60 dark:bg-slate-500"
           style={{ 
             gridTemplateColumns: `repeat(${gameState.grid.width}, ${cellSize}px)`,
             gridTemplateRows: `repeat(${gameState.grid.height}, ${cellSize}px)`,

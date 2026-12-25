@@ -924,3 +924,124 @@ class AddMissingN4VocabularyTests(TestCase):
         existing.refresh_from_db()
         self.assertEqual(existing.meaning, 'unchanged')
         self.assertEqual(Vocab.objects.filter(jlpt_level=4).count(), 1)
+
+
+class ReplaceN3VocabularyTests(TestCase):
+    def _write_source(self, records):
+        temporary_file = tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', suffix='.json', delete=False)
+        with temporary_file:
+            json.dump(
+                {'level': 'n3', 'tipe': 'kosakata', 'total': len(records), 'data': records},
+                temporary_file,
+                ensure_ascii=False,
+            )
+        self.addCleanup(Path(temporary_file.name).unlink, missing_ok=True)
+        return temporary_file.name
+
+    def _source_rows(self):
+        return [
+            {
+                'kanji': f'語{index}',
+                'kana': f'ご{index}',
+                'arti': f'arti {index}',
+                'no': index + 1,
+                'word_type': 'noun',
+            }
+            for index in range(1800)
+        ]
+
+    def test_replaces_n3_data_exactly_and_preserves_matched_ids(self):
+        source_rows = self._source_rows()
+        source_rows[1] = {
+            **source_rows[1],
+            'kanji': source_rows[0]['kanji'],
+            'kana': source_rows[0]['kana'],
+        }
+        source_rows[1]['arti'] = 'sense kedua'
+        source_path = self._write_source(source_rows)
+        matched = Vocab.objects.create(
+            word=source_rows[0]['kanji'],
+            reading=source_rows[0]['kana'],
+            meaning='old meaning',
+            word_type=WordType.PARTICLE,
+            jlpt_level=3,
+            examples=[{'jp': 'preserve'}],
+        )
+        obsolete = Vocab.objects.create(
+            word='obsolete',
+            reading='obsolete',
+            meaning='not in source',
+            jlpt_level=3,
+        )
+        n2_vocab = Vocab.objects.create(
+            word='N2 word',
+            reading='N2 reading',
+            meaning='N2 meaning',
+            jlpt_level=2,
+        )
+
+        call_command('replace_n3_vocab_from_source', source=source_path)
+        call_command('replace_n3_vocab_from_source', source=source_path)
+
+        matched.refresh_from_db()
+        self.assertEqual(Vocab.objects.filter(jlpt_level=3).count(), 1800)
+        self.assertEqual(matched.meaning, source_rows[0]['arti'])
+        self.assertEqual(matched.word_type, 'noun')
+        self.assertEqual(matched.examples, [{'jp': 'preserve'}])
+        self.assertTrue(Vocab.objects.filter(pk=matched.pk).exists())
+        self.assertFalse(Vocab.objects.filter(pk=obsolete.pk).exists())
+        self.assertTrue(Vocab.objects.filter(pk=n2_vocab.pk).exists())
+        self.assertEqual(
+            Vocab.objects.filter(
+                jlpt_level=3,
+                word=source_rows[0]['kanji'],
+                reading=source_rows[0]['kana'],
+            ).count(),
+            2,
+        )
+
+    def test_duplicate_source_entry_is_rejected_before_writes(self):
+        source_rows = self._source_rows()
+        source_rows[1] = {**source_rows[0], 'no': source_rows[1]['no']}
+        source_path = self._write_source(source_rows)
+        existing = Vocab.objects.create(
+            word='keep',
+            reading='keep',
+            meaning='unchanged',
+            jlpt_level=3,
+        )
+
+        with self.assertRaises(CommandError):
+            call_command('replace_n3_vocab_from_source', source=source_path)
+
+        existing.refresh_from_db()
+        self.assertEqual(existing.meaning, 'unchanged')
+        self.assertEqual(Vocab.objects.filter(jlpt_level=3).count(), 1)
+
+    def test_obsolete_row_with_learning_data_blocks_replacement(self):
+        from learning.models import UserVocabulary
+
+        source_rows = self._source_rows()
+        source_path = self._write_source(source_rows)
+        existing = Vocab.objects.create(
+            word=source_rows[0]['kanji'],
+            reading=source_rows[0]['kana'],
+            meaning='old meaning',
+            jlpt_level=3,
+        )
+        obsolete = Vocab.objects.create(
+            word='obsolete',
+            reading='obsolete',
+            meaning='not in source',
+            jlpt_level=3,
+        )
+        user = get_user_model().objects.create_user(username='n3-import-linked')
+        UserVocabulary.objects.create(user=user, vocabulary=obsolete)
+
+        with self.assertRaises(CommandError):
+            call_command('replace_n3_vocab_from_source', source=source_path)
+
+        existing.refresh_from_db()
+        self.assertEqual(existing.meaning, 'old meaning')
+        self.assertTrue(Vocab.objects.filter(pk=obsolete.pk).exists())
+        self.assertEqual(Vocab.objects.filter(jlpt_level=3).count(), 2)

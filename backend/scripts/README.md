@@ -81,6 +81,12 @@ Run from `backend/` with `python manage.py add_missing_n4_vocab --dry-run` to co
 
 Existing N4 rows are never updated or deleted; matching entries are skipped, including words whose old reading was split across the word and reading fields when the source meaning confirms the match. New entries keep the source meaning and `word_type`. The command rejects repeated source word/reading identities that are not already in the database.
 
+## Replace Curated N3 Vocabulary
+
+Run from `backend/` with `python manage.py replace_n3_vocab_from_source --dry-run` to validate and preview the 1,800 entries in `../dataset_jbook/jlpt_n3_kosakata.json`. After reviewing the matched, created, updated, and obsolete rows, run `python manage.py replace_n3_vocab_from_source` to apply the replacement.
+
+The command updates matching N3 records in place from the source (including meaning and `word_type`), creates missing entries, and removes obsolete N3 rows so the final set exactly matches the source. It preserves IDs and supplemental fields on matched records, leaves all other JLPT levels untouched, allows separate meanings for a shared word/reading, rejects duplicate source entries, and refuses to remove obsolete rows that still have related learning or curriculum data. Re-running it is idempotent.
+
 ## Future Management Command Candidates
 
 Prioritize repeatable Django ORM imports, syncs, and cleanup operations, after comparing input contracts and behavior with existing commands: `cleanup_duplicates.py`, `cleanup_n4_vocab.py`, `import_jsho_batch.py`, `import_kotoba_ji_to_tadoshi.py`, `import_n4.py`, `fix_svg.py`, `insert_svg.py`, the grammar/vocab/Kanji/particle/Minna population scripts, `populate_kanji_types.py`, `sync_pdf_vocab.py`, `batch_translate.py`, `cleanup_vocab.py`, `sync_n5.py`, and `translate_vocab.py`. Related commands already exist for some work, including `cleanup_n4_kotoba`, `import_bunpo`, `populate_kanji`, and `translate_vocab`; do not assume they are behaviorally interchangeable. No migration or file move is part of this inventory step.

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, BookOpen, Database, EyeOff, Fingerprint, KeyRound, LockKeyhole, MapPin, ShieldCheck, UserRoundCheck } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BookOpen, Cookie, Database, EyeOff, Fingerprint, KeyRound, LockKeyhole, MapPin, ShieldCheck, UserRoundCheck } from 'lucide-react';
 
 export const metadata = {
   title: 'Kebijakan Privasi & Keamanan',
@@ -40,6 +40,16 @@ const sections = [
     title: 'Email di aplikasi',
     paragraphs: [
       'API aplikasi hanya mengirim email tersamarkan, misalnya p***@contoh.com. Penyedia email tetap memproses alamat tujuan saat email reset dikirim.',
+    ],
+  },
+  {
+    id: 'penyimpanan-browser',
+    icon: Cookie,
+    title: 'Cookie dan penyimpanan browser',
+    paragraphs: [
+      'Saat kamu masuk, JBook menyimpan token akses dan token penyegaran dalam cookie browser untuk menjaga sesi akun dan memperbaruinya saat diperlukan. Keluar dari akun akan menghapus cookie tersebut.',
+      'JBook juga menyimpan preferensi tampilan, pilihan furigana, kartu pengulangan berjeda (SRS), serta statistik dan riwayat latihan tamu di penyimpanan browser. Sesi latihan sementara dapat disimpan di browser agar latihan bisa dilanjutkan. Data latihan pengguna yang masuk dikirim ke akun untuk menyediakan statistik dan riwayat belajar.',
+      'Kamu dapat menghapus cookie dan data situs melalui pengaturan browser. Menghapusnya dapat mengeluarkanmu dari akun serta menghapus preferensi dan data latihan yang hanya tersimpan di perangkat.',
     ],
   },
   {
@@ -92,7 +102,7 @@ export default function PrivacySecurityPage() {
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base">
             Ketahui data yang digunakan JBook, cara akun dan alamat email dilindungi, serta kontrol yang tersedia untukmu.
           </p>
-          <p className="mt-4 text-xs font-medium text-gray-500">Terakhir diperbarui: 6 November 2026</p>
+          <p className="mt-4 text-xs font-medium text-gray-500">Terakhir diperbarui: 25 Desember 2026</p>
         </header>
 
         <div className="grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">

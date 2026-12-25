@@ -30,7 +30,7 @@ export const CrosswordCell = ({
     return (
       <div
         style={{ width: cellSize, height: cellSize }}
-        className="border border-slate-700/10 bg-slate-800 shadow-inner dark:border-black/20 dark:bg-slate-950"
+        className="border border-slate-700 bg-slate-800 shadow-inner dark:border-slate-500/60 dark:bg-slate-700"
       />
     );
   }
@@ -78,9 +78,9 @@ export const CrosswordCell = ({
   } else if (isSelected) {
     stateClass = "bg-accent-blue/15 border-accent-blue text-accent-blue shadow-[0_0_0_2px_var(--accent-blue)] z-10 font-bold";
   } else if (isHighlighted) {
-    stateClass = "bg-sky-500/10 dark:bg-sky-950/30 border-sky-400/60 dark:border-sky-700 text-foreground font-semibold";
+    stateClass = "bg-sky-100 dark:bg-sky-900/70 border-sky-400 dark:border-sky-500 text-foreground font-semibold";
   } else {
-    stateClass = "bg-[var(--card-bg)] border-[var(--border-color)] text-foreground";
+    stateClass = "bg-white border-slate-300 text-slate-700 dark:bg-white dark:border-slate-300 dark:text-slate-700";
   }
 
   return (
