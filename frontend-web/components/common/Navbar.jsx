@@ -206,7 +206,7 @@ export default function Navbar() {
         <>
             <nav
                 className={`
-                    fixed top-0 left-0 right-0 z-50
+                    frontend-navbar fixed top-0 left-0 right-0 z-50
                     transition-all duration-300 ease-in-out
                     ${scrolled ? 'shadow-xl' : ''}
                     ${!mounted ? 'bg-white border-b border-gray-100' : 

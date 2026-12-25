@@ -100,7 +100,7 @@ const IconLock = (props) => (
 
 function Metric({ icon: Icon, label, value, detail, color, loading }) {
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-950">
+        <div className="ui-card rounded-xl p-5">
             <div className="flex items-start justify-between gap-3">
                 <div>
                     <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</p>
@@ -181,7 +181,7 @@ export default function Dashboard() {
     const displayRoadmap = activeIndex !== -1 ? roadmap.slice(activeIndex, activeIndex + 3) : [];
 
     return (
-        <section aria-labelledby="learning-dashboard-title" className="mb-10 space-y-6">
+        <section aria-labelledby="learning-dashboard-title" className="dashboard-content mb-10 space-y-6">
             {error ? (
                 <div role="alert" className="flex flex-col gap-4 rounded-xl border border-rose-200 bg-rose-50 p-5 text-rose-900 sm:flex-row sm:items-center sm:justify-between dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200">
                     <p className="text-sm">{error}</p>
@@ -196,24 +196,23 @@ export default function Dashboard() {
                 </div>
             ) : (
                 <>
-                    <header className="relative overflow-hidden rounded-xl border border-slate-800 bg-slate-950 px-6 py-7 text-white sm:px-8">
-                        <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-emerald-500/15 to-transparent" />
+                    <header className="ui-dashboard-hero">
                         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Ruang belajar personal</p>
+                                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ui-success)]">Ruang belajar personal</p>
                                 <h2 id="learning-dashboard-title" className="mt-2 text-2xl font-semibold sm:text-3xl">
                                     {loading ? 'Memuat progres...' : `Selamat belajar, ${stats?.username || 'Learner'}`}
                                 </h2>
-                                <p className="mt-2 max-w-xl text-sm text-slate-300">Satu langkah kecil hari ini membawa kamu lebih dekat ke target bahasa Jepang.</p>
+                                <p className="ui-text-muted mt-2 max-w-xl text-sm">Satu langkah kecil hari ini membawa kamu lebih dekat ke target bahasa Jepang.</p>
                             </div>
-                            <div className="flex min-w-64 items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3">
-                                <IconTrophy aria-hidden="true" className="h-6 w-6 text-amber-300" />
+                            <div className="ui-surface-muted flex w-full min-w-0 items-center gap-3 px-4 py-3 sm:min-w-64">
+                                <IconTrophy aria-hidden="true" className="h-6 w-6 text-amber-500 dark:text-amber-300" />
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-xs text-slate-300">Total Poin TTS</p>
+                                    <p className="ui-text-muted text-xs">Total Poin TTS</p>
                                     <p className="text-2xl font-semibold tabular-nums" aria-live="polite">{loading ? '—' : (stats?.total_tts_points ?? 0).toLocaleString('id-ID')}</p>
                                 </div>
-                                <div className="border-l border-white/15 pl-3">
-                                    <p className="text-xs text-slate-300">Akurasi kuis</p>
+                                <div className="border-l border-[var(--ui-border)] pl-3">
+                                    <p className="ui-text-muted text-xs">Akurasi kuis</p>
                                     <p className="text-lg font-semibold tabular-nums" aria-live="polite">{loading ? '—' : `${(stats?.accuracy_rate ?? 0).toLocaleString('id-ID')}%`}</p>
                                 </div>
                             </div>
@@ -284,11 +283,11 @@ export default function Dashboard() {
                         />
                     </div>
 
-                    <section aria-labelledby="roadmap-heading" className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-950">
+                    <section aria-labelledby="roadmap-heading" className="ui-card rounded-xl p-5 sm:p-6">
                         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
                             <div>
-                                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Peta perjalanan</p>
-                                <h3 id="roadmap-heading" className="mt-1 text-lg font-semibold text-slate-950 dark:text-white">Roadmap Belajar</h3>
+                                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ui-success)]">Peta perjalanan</p>
+                                <h3 id="roadmap-heading" className="mt-1 text-lg font-semibold text-[var(--ui-text)]">Roadmap Belajar</h3>
                             </div>
                             <p className="text-sm text-slate-500 dark:text-slate-400">
                                 {stats?.next_stage ? `Selanjutnya: ${stats.next_stage.title}` : 'Semua tahap tersedia telah selesai'}

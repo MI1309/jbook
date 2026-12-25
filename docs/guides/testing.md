@@ -57,6 +57,13 @@ cd frontend-web
 npm run lint
 ```
 
+Uji batas route visual frontend yang harus tetap dikecualikan:
+
+```bash
+cd frontend-web
+npm run test:frontend-refresh
+```
+
 **Rencana Test Case Frontend (Cypress/Jest):**
 - Render halaman Home.
 - Navigasi dari Home ke Kanji List.

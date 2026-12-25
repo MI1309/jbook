@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { PracticeProvider } from "@/context/PracticeContext";
@@ -9,9 +9,11 @@ import AnnouncementPopup from "@/components/common/AnnouncementPopup";
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
+const outfit = Outfit({
+    variable: "--font-outfit",
     subsets: ["latin"],
+    weight: ["300", "400", "500", "600", "700", "800"],
+    display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -115,6 +117,8 @@ export default function RootLayout({ children }) {
     return (
         <html lang="id-ID" suppressHydrationWarning className="preload">
             <head>
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 <script
                     dangerouslySetInnerHTML={{
                         __html: "try { if (localStorage.getItem('jbook-theme') === 'dark') document.documentElement.classList.add('dark'); if (localStorage.getItem('jbook-show-furigana') === 'false') document.documentElement.classList.add('hide-furigana'); } catch {}",
@@ -126,7 +130,7 @@ export default function RootLayout({ children }) {
                 <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
             </head>
             <body
-                className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen flex flex-col transition-colors duration-300`}
+                className={`${outfit.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen flex flex-col transition-colors duration-300`}
             >
                 <ThemeProvider>
                     <FuriganaProvider>

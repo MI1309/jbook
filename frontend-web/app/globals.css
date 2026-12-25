@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;500;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;500;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -93,13 +93,199 @@
   --color-admin-divider: var(--admin-divider);
   --color-admin-hover: var(--admin-hover);
   --font-serif: "Kaisei Tokumin", serif;
-  --font-sans: "Outfit", sans-serif;
+  --font-sans: var(--font-outfit), sans-serif;
+}
+
+.frontend-refresh {
+  --ui-surface: #ffffff;
+  --ui-surface-raised: #ffffff;
+  --ui-surface-muted: #f1f4f8;
+  --ui-border: #dce2ea;
+  --ui-text: #172033;
+  --ui-muted: #526078;
+  --ui-accent: #263b91;
+  --ui-accent-contrast: #ffffff;
+  --ui-success: #176b4a;
+  --ui-danger: #b42335;
+  --ui-focus: #3159c9;
+  display: contents;
+}
+
+.dark .frontend-refresh {
+  --ui-surface: #151a24;
+  --ui-surface-raised: #1b2230;
+  --ui-surface-muted: #202938;
+  --ui-border: #303b4d;
+  --ui-text: #eef2f8;
+  --ui-muted: #b1bdd0;
+  --ui-accent: #a9baff;
+  --ui-accent-contrast: #111a3b;
+  --ui-success: #77d8ad;
+  --ui-danger: #ff9eaa;
+  --ui-focus: #a9baff;
+}
+
+.frontend-refresh :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 3px;
+}
+
+.frontend-refresh :where(input, select, textarea) {
+  color-scheme: light;
+}
+
+.dark .frontend-refresh :where(input, select, textarea) {
+  color-scheme: dark;
+}
+
+.frontend-refresh :where(h1, h2, h3) {
+  text-wrap: pretty;
+}
+
+.frontend-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  transform: translateY(-160%);
+  border-radius: 0.75rem;
+  background: var(--ui-accent);
+  padding: 0.75rem 1rem;
+  color: var(--ui-accent-contrast);
+  font-weight: 700;
+  transition: transform 150ms ease;
+}
+
+.frontend-skip-link:focus {
+  transform: translateY(0);
+}
+
+.frontend-refresh :where(p) {
+  text-wrap: pretty;
+}
+
+.frontend-refresh .ui-card {
+  border: 1px solid var(--ui-border);
+  border-radius: 1rem;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: 0 8px 24px -18px rgb(15 23 42 / 35%);
+}
+
+.frontend-refresh .ui-surface-muted {
+  border: 1px solid var(--ui-border);
+  border-radius: 0.875rem;
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+}
+
+.frontend-refresh .ui-text-muted {
+  color: var(--ui-muted);
+}
+
+.frontend-refresh .ui-control {
+  min-height: 2.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.frontend-refresh .ui-primary-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--ui-accent);
+  padding: 0.625rem 1rem;
+  color: var(--ui-accent-contrast);
+  font-weight: 700;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.frontend-refresh .ui-primary-button:hover {
+  filter: brightness(1.08);
+}
+
+.frontend-refresh .ui-primary-button:active {
+  transform: translateY(1px);
+}
+
+.frontend-refresh .ui-page-title {
+  color: var(--ui-text);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.frontend-refresh .ui-text-muted {
+  color: var(--ui-muted);
+}
+
+.frontend-refresh .ui-dashboard-hero {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ui-accent) 24%, var(--ui-border));
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ui-success) 22%, transparent), transparent 48%),
+    linear-gradient(135deg, var(--ui-surface-raised), var(--ui-surface-muted));
+  padding: clamp(1.25rem, 4vw, 2rem);
+  color: var(--ui-text);
+  box-shadow: 0 16px 36px -30px rgb(15 23 42 / 45%);
+}
+
+.frontend-refresh .frontend-navbar {
+  border-color: var(--ui-border);
+  background-color: color-mix(in srgb, var(--ui-surface) 90%, transparent);
+  box-shadow: 0 8px 28px -20px rgb(15 23 42 / 55%);
+  backdrop-filter: blur(16px);
+}
+
+.frontend-refresh .frontend-footer {
+  border-color: var(--ui-border);
+  background-color: var(--ui-surface);
+}
+
+.frontend-refresh :where(button, a, input, select, textarea):disabled {
+  cursor: not-allowed;
+}
+
+.frontend-refresh .admin-shell {
+  --admin-surface: var(--ui-surface);
+  --admin-control: var(--ui-surface-muted);
+  --admin-muted: var(--ui-muted);
+  --admin-divider: var(--ui-border);
+  --admin-hover: color-mix(in srgb, var(--ui-surface-muted) 78%, var(--ui-accent));
+  --admin-danger: var(--ui-danger);
+  --admin-danger-bg: color-mix(in srgb, var(--ui-danger) 10%, transparent);
+  --admin-danger-border: color-mix(in srgb, var(--ui-danger) 35%, transparent);
+  --admin-success: var(--ui-success);
+  --admin-success-bg: color-mix(in srgb, var(--ui-success) 10%, transparent);
+  --admin-success-border: color-mix(in srgb, var(--ui-success) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frontend-refresh *,
+  .frontend-refresh *::before,
+  .frontend-refresh *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .frontend-skip-link {
+    transition: none;
+  }
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
@@ -340,6 +526,3 @@ body.hide-furigana .furigana-text {
 html.hide-furigana ruby {
   ruby-position: unset !important;
 }
-
-
-

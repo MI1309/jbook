@@ -7,11 +7,13 @@ import Footer from '@/components/common/Footer';
 import SakuraBackground from '@/components/common/SakuraBackground';
 import ChangelogNotification from '@/components/common/ChangelogNotification';
 import BackToTop from '@/components/common/BackToTop';
+import { isFrontendRefreshExcluded } from '@/lib/frontend-refresh.mjs';
 
 export default function ClientShell({ children }) {
     const pathname = usePathname();
     const isAdminRoute = pathname?.startsWith('/admin');
     const isAuthRoute = ['/login', '/register', '/forgot-password', '/reset-password'].includes(pathname);
+    const useFrontendRefresh = !isFrontendRefreshExcluded(pathname);
 
     useEffect(() => {
         const cleanupLegacyOfflineData = async () => {
@@ -52,15 +54,22 @@ export default function ClientShell({ children }) {
     }, []);
 
     return (
-        <>
+        <div className={useFrontendRefresh ? 'frontend-refresh' : undefined}>
+            {useFrontendRefresh && (
+                <a className="frontend-skip-link" href="#main-content">Lewati ke konten utama</a>
+            )}
             {!isAdminRoute && !isAuthRoute && <SakuraBackground />}
             {!isAdminRoute && !isAuthRoute && <Navbar />}
-            <main className={pathname === '/' || isAuthRoute ? '' : 'flex-grow'}>
+            <main
+                id={useFrontendRefresh ? 'main-content' : undefined}
+                tabIndex={useFrontendRefresh ? -1 : undefined}
+                className={pathname === '/' || isAuthRoute ? '' : 'flex-grow'}
+            >
                 {children}
             </main>
             {!isAdminRoute && !isAuthRoute && <Footer />}
             {!isAdminRoute && !isAuthRoute && <BackToTop />}
             {!isAdminRoute && !isAuthRoute && <ChangelogNotification />}
-        </>
+        </div>
     );
 }

@@ -81,7 +81,7 @@ export default function Footer() {
     if (!mounted) return null;
 
     return (
-        <footer className="w-full bg-[var(--card-bg)] border-t border-[var(--border-color)] transition-colors duration-500">
+        <footer className="frontend-footer w-full bg-[var(--card-bg)] border-t border-[var(--border-color)] transition-colors duration-500">
             <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-7 px-4 py-8 md:grid-cols-[1fr_auto_1fr] md:gap-8 px-4 sm:px-6 lg:px-8">
                 {/* Brand Section */}
                 <div className="min-w-0 text-center md:text-left md:justify-self-start">

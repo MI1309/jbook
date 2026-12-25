@@ -30,7 +30,7 @@ export const CrosswordCell = ({
     return (
       <div
         style={{ width: cellSize, height: cellSize }}
-        className="border border-slate-700 bg-slate-800 shadow-inner dark:border-slate-500/60 dark:bg-slate-700"
+        className="border border-slate-900 bg-slate-950 shadow-inner transition-colors duration-300 ease-in-out motion-reduce:transition-none dark:border-slate-500/60 dark:bg-slate-700"
       />
     );
   }
@@ -64,7 +64,7 @@ export const CrosswordCell = ({
     }
   };
 
-  const baseClasses = "relative border flex items-center justify-center font-medium transition-all duration-150 cursor-pointer outline-none select-none";
+  const baseClasses = "relative border flex items-center justify-center font-medium transition-all duration-300 ease-in-out motion-reduce:transition-none cursor-pointer outline-none select-none";
 
   let stateClass = "";
   if (cell.validationState === 'wrong') {

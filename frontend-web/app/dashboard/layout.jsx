@@ -32,10 +32,6 @@ export default function DashboardLayout({ children }) {
     }
 
     const tc = (dark, light) => !mounted ? light : (theme === 'dark' ? dark : light);
-    const textPrimary = tc('text-white', 'text-gray-900');
-    const textSecondary = tc('text-gray-400', 'text-gray-600');
-    const borderStyle = tc('border-blue-900/20', 'border-gray-100');
-
     const navigationItems = [
         { name: 'Ringkasan', path: '/dashboard' },
         { name: 'Review Hari Ini', path: '/dashboard/review' },
@@ -47,11 +43,11 @@ export default function DashboardLayout({ children }) {
     ];
 
     return (
-        <div className="container mx-auto px-4 py-8 max-w-5xl">
+        <div className="dashboard-shell container mx-auto max-w-5xl px-4 py-8">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                 <div>
-                    <h1 className={`text-3xl font-black mb-2 transition-colors ${textPrimary}`}>Dashboard</h1>
-                    <p className={`transition-colors ${textSecondary}`}>
+                    <h1 className="ui-page-title mb-2">Dashboard</h1>
+                    <p className="ui-text-muted">
                         Statistik, analisis, dan manajemen data dari latihan kamu.
                     </p>
                 </div>
@@ -80,7 +76,7 @@ export default function DashboardLayout({ children }) {
             </div>
 
             {/* Sub-navigation Tabs */}
-            <nav aria-label="Navigasi dashboard" className={`-mx-4 mb-8 overflow-x-auto border-b-2 px-4 transition-colors sm:mx-0 sm:overflow-visible sm:px-0 ${borderStyle}`}>
+            <nav aria-label="Navigasi dashboard" className="-mx-4 mb-8 overflow-x-auto border-b px-4 transition-colors sm:mx-0 sm:overflow-visible sm:px-0" style={{ borderColor: 'var(--ui-border)' }}>
                 <div className="flex w-max min-w-full gap-2 pb-4 sm:w-auto sm:flex-wrap">
                 {navigationItems.map((item) => {
                     const isActive = pathname === item.path;
@@ -116,10 +112,10 @@ export default function DashboardLayout({ children }) {
                             aria-current={isActive ? 'page' : undefined}
                             className={`min-h-11 shrink-0 rounded-xl px-4 py-2 text-sm font-black transition-all ${
                                 isActive
-                                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20 scale-[1.02]'
+                                    ? 'bg-[var(--ui-accent)] text-[var(--ui-accent-contrast)] shadow-lg shadow-blue-500/20'
                                     : tc(
-                                          'bg-black/40 text-gray-400 hover:text-white hover:bg-black/60',
-                                          'bg-gray-100 text-gray-600 hover:text-gray-900 hover:bg-gray-200'
+                                          'bg-[var(--ui-surface-muted)] text-[var(--ui-muted)] hover:bg-[var(--ui-border)] hover:text-[var(--ui-text)]',
+                                          'bg-[var(--ui-surface-muted)] text-[var(--ui-muted)] hover:bg-[var(--ui-border)] hover:text-[var(--ui-text)]'
                                       )
                             }`}
                         >
