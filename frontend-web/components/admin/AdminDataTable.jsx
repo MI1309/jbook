@@ -20,8 +20,8 @@ export default function AdminDataTable({
     onSort,
     caption,
 }) {
-    if (loading) return <div className="admin-surface overflow-hidden rounded-xl border"><AdminSkeleton rows={5} /></div>;
-    if (!rows.length) return <div className="admin-surface rounded-xl border"><AdminEmptyState title={emptyTitle} message={emptyMessage} /></div>;
+    if (loading) return <div className="admin-data-table admin-surface overflow-hidden rounded-xl border"><AdminSkeleton rows={5} /></div>;
+    if (!rows.length) return <div className="admin-data-table admin-surface rounded-xl border"><AdminEmptyState title={emptyTitle} message={emptyMessage} /></div>;
 
     const handleSort = (key) => {
         if (!onSort) return;
@@ -35,8 +35,8 @@ export default function AdminDataTable({
     const actionFocusClass = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)]';
 
     return (
-        <div className="admin-surface overflow-hidden rounded-xl border">
-            <div className="overflow-x-auto">
+        <div className="admin-data-table admin-surface overflow-hidden rounded-xl border">
+            <div className="admin-data-table-scroll overflow-x-auto" tabIndex={caption ? 0 : undefined} aria-label={caption ? `Tabel ${caption}` : undefined}>
                 <table className="admin-table min-w-full divide-y divide-[var(--admin-divider)]">
                     {caption && <caption className="sr-only">{caption}</caption>}
                     <thead className="admin-table-head">
@@ -135,7 +135,7 @@ export default function AdminDataTable({
                 </table>
             </div>
             {pages > 1 && (
-                <div className="flex items-center justify-between border-t border-[var(--admin-divider)] px-4 py-3 text-sm">
+                <nav aria-label="Paginasi tabel" className="admin-data-table-pagination flex items-center justify-between border-t border-[var(--admin-divider)] px-4 py-3 text-sm">
                     <span className="text-[var(--admin-muted)]">Halaman {page} dari {pages}</span>
                     <div className="flex gap-2">
                         <button
@@ -155,7 +155,7 @@ export default function AdminDataTable({
                             Berikutnya
                         </button>
                     </div>
-                </div>
+                </nav>
             )}
         </div>
     );

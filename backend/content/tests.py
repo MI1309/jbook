@@ -546,6 +546,28 @@ class KanjiListApiTests(TestCase):
         self.assertTrue(response.json()['items'])
         self.assertTrue(all(item['jlpt_level'] == 4 for item in response.json()['items']))
 
+    def test_kanji_list_uses_one_vocab_query_for_word_types_and_example_fallbacks(self):
+        Vocab.objects.create(
+            word='四',
+            reading='よん',
+            meaning='empat',
+            word_type=WordType.NOUN,
+        )
+        Vocab.objects.create(
+            word='五つ',
+            reading='いつつ',
+            meaning='lima benda',
+            word_type=WordType.NOUN,
+        )
+
+        with self.assertNumQueries(4):
+            response = self.client.get('/api/content/kanji?level=4%2C5&limit=30&page=1', secure=True)
+
+        self.assertEqual(response.status_code, 200, response.content)
+        items = {item['character']: item for item in response.json()['items']}
+        self.assertEqual(items['四']['word_type'], WordType.NOUN)
+        self.assertEqual(items['五']['examples'][0]['word'], '五つ')
+
 
 class KanjiVisibilityDefaultsTests(TestCase):
     def test_all_levels_are_enabled_without_visibility_setting(self):

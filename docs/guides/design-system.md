@@ -22,6 +22,10 @@ The Kanji, Bunpo, and Kotoba route trees are intentionally excluded, including t
 
 The refresh scope provides a keyboard skip link, visible focus treatment, native light/dark control color schemes, and reduced-motion support. It is deliberately route-scoped: global defaults must not silently restyle excluded routes.
 
+## Admin data tables
+
+Admin data tables use the `admin-table-workspace` scope from `app/admin/layout.jsx`. Within that scope, table headers, row striping and hover, cell spacing, scroll behavior, and pagination share the same light/dark admin tokens. Narrow screens keep tables readable with horizontal scrolling instead of compressing data columns. Admin Kanji, Bunpo, and Kotoba routes do not receive this scope and retain their existing table appearance.
+
 ## Changelog Markdown
 
 Admins manage releases at `/admin/changelog`. A release has version, title, summary, date, category, optional badge, Markdown body, and draft/published status. The body editor has a preview and supports headings, paragraphs, ordered/unordered lists, blockquotes, links, emphasis, inline code, and fenced code blocks. Raw HTML is rendered as text; links are restricted to HTTP(S), mailto, and safe relative URLs. Admins can export each release as a `.md` file.

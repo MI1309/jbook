@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import changelogData from '@/data/changelog.json';
 import { API_URL } from '@/lib/api';
+import { fetchLatestChangelog } from '@/lib/changelog-notification.mjs';
 import { isFrontendRefreshExcluded } from '@/lib/frontend-refresh.mjs';
 
 const STORAGE_KEY = 'jbook_last_seen_changelog_version';
@@ -22,17 +23,12 @@ export default function ChangelogNotification() {
             let latest = changelogData[0];
             if (!isFrontendRefreshExcluded(pathname)) {
                 try {
-                    const response = await fetch(`${API_URL}/content/changelog`, { cache: 'no-store' });
-                    if (!response.ok) throw new Error(`Changelog request failed (${response.status})`);
-                    const releases = await response.json();
-                    if (!Array.isArray(releases)) throw new Error('Invalid changelog response');
-                    if (releases[0]) {
-                        latest = {
-                            version: releases[0].version,
-                            title: releases[0].title,
-                            description: releases[0].summary,
-                            date: releases[0].release_date,
-                        };
+                    const result = await fetchLatestChangelog(API_URL, latest);
+                    latest = result.release;
+                    if (result.endpointUnavailable) {
+                        console.warn(
+                            '[jbook] Public changelog endpoint returned 404; using bundled changelog data.',
+                        );
                     }
                 } catch (error) {
                     console.error('[jbook] Could not load latest changelog notification:', error);

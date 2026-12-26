@@ -280,6 +280,50 @@
   .frontend-skip-link {
     transition: none;
   }
+
+  .kanji-loading-ring,
+  .kanji-loading-glyph,
+  .kanji-loading-progress {
+    animation: none !important;
+  }
+}
+
+.kanji-loading-ring {
+  animation: kanji-loading-spin 1.4s linear infinite;
+}
+
+.kanji-loading-glyph {
+  animation: kanji-loading-float 1.2s ease-in-out infinite;
+}
+
+.kanji-loading-progress {
+  animation: kanji-loading-slide 1.6s ease-in-out infinite;
+}
+
+@keyframes kanji-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kanji-loading-float {
+  0%, 100% {
+    transform: translateY(2px) scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-3px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes kanji-loading-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
 }
 
 body {
@@ -326,6 +370,133 @@ body {
 
 .admin-table-row:hover {
   background-color: var(--admin-hover);
+}
+
+.admin-table-workspace {
+  --admin-table-surface: var(--admin-surface);
+  --admin-table-surface-alt: color-mix(in srgb, var(--admin-control) 58%, var(--admin-surface));
+  --admin-table-divider: var(--admin-divider);
+  --admin-table-muted: var(--admin-muted);
+  --admin-table-hover: color-mix(in srgb, var(--accent-blue) 7%, var(--admin-surface));
+}
+
+.admin-table-workspace .admin-data-table {
+  border-color: var(--admin-table-divider);
+  border-radius: 1rem;
+  background: var(--admin-table-surface);
+  box-shadow: 0 12px 28px -24px rgb(15 23 42 / 55%);
+}
+
+.admin-table-workspace .admin-data-table-scroll {
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--admin-table-divider) transparent;
+  scrollbar-width: thin;
+}
+
+.admin-table-workspace .admin-data-table-scroll:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: -2px;
+}
+
+.admin-table-workspace table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--foreground);
+}
+
+.admin-table-workspace thead {
+  background: var(--admin-control);
+}
+
+.admin-table-workspace thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--admin-table-divider);
+  background: var(--admin-control);
+  color: var(--admin-table-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.admin-table-workspace tbody tr {
+  background: var(--admin-table-surface);
+  transition: background-color 140ms ease;
+}
+
+.admin-table-workspace tbody tr:nth-child(even) {
+  background: var(--admin-table-surface-alt);
+}
+
+.admin-table-workspace tbody tr:hover {
+  background: var(--admin-table-hover);
+}
+
+.admin-table-workspace tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.admin-table-workspace tbody :is(th, td) {
+  border-top: 0;
+  border-bottom: 1px solid var(--admin-table-divider);
+  vertical-align: middle;
+  line-height: 1.5rem;
+}
+
+.admin-table-workspace tbody th[scope="row"] {
+  font-weight: 650;
+}
+
+.admin-table-workspace tbody td:last-child,
+.admin-table-workspace thead th:last-child {
+  white-space: nowrap;
+}
+
+.admin-table-workspace .admin-data-table-pagination {
+  border-color: var(--admin-table-divider);
+  background: var(--admin-table-surface);
+}
+
+.admin-table-workspace .admin-data-table-pagination button {
+  min-height: 2.5rem;
+  border-color: var(--admin-table-divider);
+  background: var(--admin-table-surface);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.admin-table-workspace .admin-data-table-pagination button:not(:disabled):hover {
+  border-color: var(--accent-blue);
+  background: var(--admin-table-hover);
+}
+
+.admin-table-workspace .admin-data-table-pagination button:disabled {
+  color: var(--admin-table-muted);
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .admin-table-workspace table {
+    min-width: 680px;
+  }
+
+  .admin-table-workspace .admin-data-table-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .admin-table-workspace .admin-data-table-pagination > div {
+    width: 100%;
+  }
+
+  .admin-table-workspace .admin-data-table-pagination button {
+    flex: 1;
+  }
 }
 
 .admin-shell a,

@@ -84,6 +84,7 @@ export default function AdminLayout({ children }) {
     const searchInputRef = useRef(null);
     const { theme, toggleTheme } = useTheme();
     const pathname = usePathname();
+    const isExcludedContentAdminRoute = isFrontendRefreshExcluded(pathname);
     const pageTitle = navItems.find(item => item.href === '/admin' ? pathname === item.href : pathname.startsWith(item.href))?.label ?? 'Admin';
     const isAuthorized = !loading && !!user?.is_staff;
 
@@ -162,7 +163,7 @@ export default function AdminLayout({ children }) {
                         <button type="button" title="Bantuan" className="hidden rounded-lg p-2 text-[var(--admin-muted)] transition-colors hover:bg-[var(--admin-hover)] hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-red)] sm:block"><CircleHelp size={18} /></button>
                     </div>
                 </header>
-                <main className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">{children}</main>
+                <main className={`min-w-0 flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 ${isExcludedContentAdminRoute ? '' : 'admin-table-workspace'}`}>{children}</main>
             </div>
         </div>
     );

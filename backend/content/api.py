@@ -599,12 +599,15 @@ def list_kanji(request,
                params: ListQuerySchema = Query(...),
                radical: Optional[str] = None,
                random_order: bool = False):
-    qs = Kanji.objects.exclude(jlpt_level__in=get_disabled_kanji_levels())
+    from django.db.models import Q
+
+    disabled_levels = get_disabled_kanji_levels()
+    qs = Kanji.objects.exclude(jlpt_level__in=disabled_levels)
     
     if params.level:
         levels = parse_levels(params.level)
         if levels:
-            valid_levels = [level for level in levels if level not in get_disabled_kanji_levels()]
+            valid_levels = [level for level in levels if level not in disabled_levels]
             if valid_levels:
                 qs = qs.filter(jlpt_level__in=valid_levels)
             else:
@@ -619,7 +622,6 @@ def list_kanji(request,
         
     if params.search:
         # Search in character, meaning, onyomi, kunyomi
-        from django.db.models import Q
         from utils.kana import to_romaji
         search_romaji = to_romaji(params.search)
         qs = qs.filter(
@@ -644,22 +646,36 @@ def list_kanji(request,
     results = list(qs[offset : offset + params.limit])
     
     from utils.kana import to_kana, to_katakana
-    
-    # Dynamically add word_type from Vocab and format readings
+
+    missing_example_chars = [
+        k.character for k in results
+        if not any(isinstance(ex, dict) and ex.get("word") for ex in (k.examples or []))
+    ]
+    vocab_query = Q(word__in=[
+        word
+        for k in results
+        for word in (k.character, f"～{k.character}")
+    ])
+    for character in missing_example_chars:
+        vocab_query |= Q(word__contains=character)
+
     from .models import Vocab
+    vocab_rows = list(
+        Vocab.objects.filter(vocab_query)
+        .only('word', 'word_type', 'reading', 'meaning')
+        .order_by('pk')
+    )
+    vocab_by_word = {}
+    for vocab in vocab_rows:
+        vocab_by_word.setdefault(vocab.word, vocab)
+
     for k in results:
-        v = Vocab.objects.filter(word=k.character).first()
-        if v:
-            k.word_type = v.word_type
-        else:
-            v_tilde = Vocab.objects.filter(word=f"～{k.character}").first()
-            if v_tilde:
-                k.word_type = v_tilde.word_type
-        
-        # Fallback 1 contoh vocab jika Kanji.examples kosong (tanpa menyimpan ke DB)
-        has_example = any(isinstance(ex, dict) and ex.get("word") for ex in (k.examples or []))
-        if not has_example:
-            vocab_ex = Vocab.objects.filter(word__contains=k.character).first()
+        vocab = vocab_by_word.get(k.character) or vocab_by_word.get(f"～{k.character}")
+        if vocab:
+            k.word_type = vocab.word_type
+
+        if k.character in missing_example_chars:
+            vocab_ex = next((item for item in vocab_rows if k.character in item.word), None)
             if vocab_ex:
                 k.examples = [{
                     "word": vocab_ex.word,

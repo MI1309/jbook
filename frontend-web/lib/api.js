@@ -259,10 +259,8 @@ export async function getBunpoLevelVisibility() {
 }
 
 export async function getKanjiList({ level, search, radical, limit = 50, page = 1, randomOrder = false } = {}) {
-    const visibility = await getKanjiLevelVisibility();
-    const enabledLevels = (visibility.enabled_levels || [4, 5]).map(Number);
     const requestedLevels = level
-        ? String(level).split(',').map(Number).filter(item => enabledLevels.includes(item))
+        ? String(level).split(',').map(Number).filter(item => Number.isInteger(item) && item >= 1 && item <= 5)
         : [];
     const hasExplicitLevel = level !== undefined && level !== null && String(level).trim() !== '';
     if (hasExplicitLevel && requestedLevels.length === 0) {
@@ -975,5 +973,4 @@ export async function importPracticeData(rawData) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
     return { imported: data.attempts?.length || 0, skipped: 0 };
 }
-
 
