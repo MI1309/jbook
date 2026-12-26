@@ -288,6 +288,11 @@ class AdminBunpoCrudRouteTests(TestCase):
             structure='N は N です',
             explanation='Old explanation',
             sections={'mainFunction': {'summary': 'Fungsi lama', 'points': []}},
+            source_data={
+                'kelompok': 'Partikel',
+                'url': 'https://example.com/old',
+                'detail': {'bagian': [{'judul': 'Topik lama', 'isi': ['Isi lama']}]},
+            },
             chapter=1,
             jlpt_level=5,
             sentences=[],
@@ -301,6 +306,14 @@ class AdminBunpoCrudRouteTests(TestCase):
         self.assertEqual(detail_response.json()['title'], 'Legacy title')
         self.assertEqual(detail_response.json()['slug'], 'legacy-title')
         self.assertEqual(detail_response.json()['sections']['mainFunction']['summary'], 'Fungsi lama')
+        self.assertEqual(detail_response.json()['source_data']['kelompok'], 'Partikel')
+
+        updated_source_data = {
+            'kelompok': 'Kata Sifat',
+            'url': 'https://example.com/new',
+            'judul_halaman': 'Judul halaman baru',
+            'detail': {'bagian': [{'judul': 'Topik baru', 'isi': ['Paragraf baru']}]},
+        }
 
         update_response = self.client.put(
             detail_url,
@@ -312,6 +325,7 @@ class AdminBunpoCrudRouteTests(TestCase):
                 'jlpt_level': 4,
                 'sentences': [],
                 'sections': {'mainFunction': {'summary': 'Fungsi baru', 'points': ['Poin']}},
+                'source_data': updated_source_data,
             }),
             content_type='application/json',
             secure=True,
@@ -322,6 +336,39 @@ class AdminBunpoCrudRouteTests(TestCase):
         self.assertEqual(grammar.title, 'Updated title')
         self.assertEqual(grammar.chapter, 2)
         self.assertEqual(grammar.sections['mainFunction']['summary'], 'Fungsi baru')
+        self.assertEqual(grammar.source_data, updated_source_data)
+
+    def test_update_without_source_data_preserves_existing_material(self):
+        admin = get_user_model().objects.create_user(username='bunpo-preserve-source-admin', is_staff=True)
+        grammar = Grammar.objects.create(
+            title='Bunpo materi',
+            structure='N が',
+            explanation='Penjelasan',
+            source_data={'kelompok': 'Partikel', 'detail': {'bagian': [{'judul': 'Topik', 'isi': ['Isi'] }]}},
+            chapter=0,
+            jlpt_level=5,
+            sentences=[],
+        )
+        token = RefreshToken.for_user(admin).access_token
+        headers = {'HTTP_AUTHORIZATION': f'Bearer {token}'}
+        response = self.client.put(
+            f'/api/admin/bunpo/{grammar.id}',
+            data=json.dumps({
+                'title': grammar.title,
+                'structure': grammar.structure,
+                'explanation': grammar.explanation,
+                'chapter': grammar.chapter,
+                'jlpt_level': grammar.jlpt_level,
+                'sentences': [],
+            }),
+            content_type='application/json',
+            secure=True,
+            **headers,
+        )
+
+        self.assertEqual(response.status_code, 200, response.content)
+        grammar.refresh_from_db()
+        self.assertEqual(grammar.source_data['detail']['bagian'][0]['isi'], ['Isi'])
 
 
 class AdminKanjiCrudRouteTests(TestCase):

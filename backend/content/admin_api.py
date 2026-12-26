@@ -515,6 +515,7 @@ class GrammarCreateSchema(BaseModel):
     jlpt_level: int = Field(..., ge=1, le=5)
     sentences: List[dict] = Field(default_factory=list)
     sections: Optional[dict] = None
+    source_data: Optional[dict] = None
 
 class GrammarSchema(BaseModel):
     title: str
@@ -614,6 +615,8 @@ def _create_or_update_bunpo(grammar, payload):
         data.pop('sections', None)
     elif isinstance(data.get('sections'), dict):
         data['sections'].pop('miniPractice', None)
+    if 'source_data' not in payload.model_fields_set:
+        data.pop('source_data', None)
     sentences = data.pop('sentences', [])
     if grammar is None:
         grammar = Grammar.objects.create(sentences=[], **data)

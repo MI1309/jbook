@@ -6,7 +6,7 @@ import { API_URL } from '@/lib/api';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { appToast as toast } from '@/components/common/AppMessage';
-import { ArrowLeft, Eye, Save, X } from 'lucide-react';
+import { ArrowLeft, Eye, Minus, Plus, Save, X } from 'lucide-react';
 import DynamicStringList from '@/components/admin/form/DynamicStringList';
 import DynamicObjectList from '@/components/admin/form/DynamicObjectList';
 import BunpoDetailUI from '@/components/bunpo/BunpoDetailUI';
@@ -73,6 +73,30 @@ function normalizeSections(value) {
     };
 }
 
+function normalizeSourceData(value) {
+    const sourceData = objectOrEmpty(value);
+    if (!Object.keys(sourceData).length) return null;
+    const detail = objectOrEmpty(sourceData.detail);
+    const materialSections = Array.isArray(detail.bagian)
+        ? detail.bagian
+        : Array.isArray(sourceData.bagian) ? sourceData.bagian : [];
+
+    return {
+        ...sourceData,
+        detail: {
+            ...detail,
+            bagian: materialSections.map((item) => {
+                const section = objectOrEmpty(item);
+                return {
+                    ...section,
+                    judul: textValue(section.judul),
+                    isi: Array.isArray(section.isi) ? section.isi.map(textValue) : [],
+                };
+            }),
+        },
+    };
+}
+
 const field = (name, label, type = 'text', options = {}) => ({ name, label, type, ...options });
 
 export default function BunpoForm({ id, isNew: isNewRoute = false }) {
@@ -94,6 +118,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
         explanation: '',
         chapter: '',
         jlpt_level: 5,
+        source_data: null,
         sections: normalizeSections({}),
         sentences: []
     });
@@ -147,6 +172,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                     explanation: data.explanation,
                     chapter: data.chapter > 0 ? String(data.chapter) : '',
                     jlpt_level: data.jlpt_level,
+                    source_data: normalizeSourceData(data.source_data),
                     sections: normalizeSections(data.sections),
                     sentences: (data.sentences || []).map((sentence) => ({
                         ...sentence,
@@ -242,17 +268,28 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
         }
     };
 
+    const updateSourceData = (updater) => {
+        setFormData((current) => {
+            const sourceData = normalizeSourceData(current.source_data) || { detail: { bagian: [] } };
+            return { ...current, source_data: updater(sourceData) };
+        });
+    };
+    const materialSections = formData.source_data?.detail?.bagian || [];
+    const showN5MaterialTab = Number(formData.jlpt_level) === 5;
+
     const tabHasContent = {
         basic: Boolean(formData.title.trim() && formData.structure.trim() && formData.explanation.trim()),
         function: Boolean(formData.sections.mainFunction.summary || formData.sections.mainFunction.points.length || formData.sections.sentencePattern.formula || formData.sections.coreExplanation.text || formData.sections.coreExplanation.summary),
         examples: Boolean(formData.sentences.length || formData.sections.examples.length || formData.sections.comparison.summary || formData.sections.comparison.items.length || formData.sections.nuance.summary || formData.sections.nuance.points.length),
         faq: Boolean(formData.sections.commonMistakes.length || formData.sections.faq.length),
         practice: Boolean(formData.sections.conceptMap.summary || formData.sections.conceptMap.nodes.length || formData.sections.conceptMap.edges.length),
+        material: Boolean(formData.source_data?.kelompok || materialSections.some((section) => section.judul || section.isi.some((text) => text.trim()))),
     };
 
     const tabs = [
         ['basic', 'Dasar'], ['function', 'Fungsi & Pola'], ['examples', 'Contoh & Perbandingan'],
         ['faq', 'Kesalahan & FAQ'], ['practice', 'Latihan & Peta'],
+        ...(showN5MaterialTab ? [['material', 'Materi N5']] : []),
     ];
     const basicErrors = [
         !formData.title.trim() && 'Judul',
@@ -336,7 +373,11 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-medium text-[var(--foreground)]" htmlFor="bunpo-level">Level JLPT</label>
-                            <select id="bunpo-level" className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--background)] p-3.5 text-sm text-[var(--foreground)] outline-none focus-visible:border-[var(--accent-blue)] focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)]/20" value={formData.jlpt_level} onChange={(e) => setFormData({ ...formData, jlpt_level: e.target.value })}>
+                            <select id="bunpo-level" className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--background)] p-3.5 text-sm text-[var(--foreground)] outline-none focus-visible:border-[var(--accent-blue)] focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)]/20" value={formData.jlpt_level} onChange={(e) => {
+                                const nextLevel = e.target.value;
+                                setFormData((current) => ({ ...current, jlpt_level: nextLevel }));
+                                if (Number(nextLevel) !== 5 && activeTab === 'material') setActiveTab('basic');
+                            }}>
                                 {[5, 4, 3, 2, 1].map((level) => <option key={level} value={level}>N{level}</option>)}
                             </select>
                         </div>
@@ -498,6 +539,141 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                         </details>
                     </div>
 
+                    </section>
+
+                    <section
+                        id="bunpo-panel-material"
+                        role="tabpanel"
+                        aria-labelledby="bunpo-tab-material"
+                        hidden={activeTab !== 'material' || !showN5MaterialTab}
+                        className="space-y-6"
+                    >
+                        <div className="space-y-1">
+                            <h2 className="text-base font-semibold text-[var(--foreground)]">Materi detail N5</h2>
+                            <p className="text-sm text-[var(--foreground)]/55">Judul materi tampil di detail Bunpo. Judul setiap topik menjadi tautan navigasi, dan isi ditampilkan di bawahnya.</p>
+                        </div>
+                        <label className="block space-y-1.5">
+                            <span className="text-sm font-medium text-[var(--foreground)]">Judul materi</span>
+                            <input
+                                type="text"
+                                className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--background)] p-3.5 text-sm text-[var(--foreground)] outline-none focus-visible:border-[var(--accent-blue)]"
+                                value={formData.source_data?.kelompok || ''}
+                                onChange={(event) => updateSourceData((sourceData) => ({ ...sourceData, kelompok: event.target.value }))}
+                            />
+                        </label>
+
+                        <div className="space-y-4">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <h3 className="text-sm font-semibold text-[var(--foreground)]">Topik navigasi dan isi</h3>
+                                <button
+                                    type="button"
+                                    onClick={() => updateSourceData((sourceData) => ({
+                                        ...sourceData,
+                                        detail: {
+                                            ...sourceData.detail,
+                                            bagian: [...sourceData.detail.bagian, { tingkat: 'h2', judul: '', isi: [''] }],
+                                        },
+                                    }))}
+                                    className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--background)]"
+                                >
+                                    <Plus size={16} /> Tambah topik
+                                </button>
+                            </div>
+
+                            {materialSections.length === 0 && (
+                                <p className="rounded-xl border border-dashed border-[var(--border-color)] p-4 text-sm text-[var(--foreground)]/55">Belum ada topik materi. Tambahkan topik untuk menampilkannya di detail Bunpo.</p>
+                            )}
+
+                            {materialSections.map((section, sectionIndex) => (
+                                <fieldset key={`material-${sectionIndex}`} className="min-w-0 space-y-4 rounded-xl border border-[var(--border-color)] p-4">
+                                    <legend className="px-2 text-sm font-semibold text-[var(--foreground)]">Topik {sectionIndex + 1}</legend>
+                                    <div className="flex flex-wrap items-end gap-3">
+                                        <label className="min-w-0 flex-1 space-y-1.5">
+                                            <span className="text-sm font-medium text-[var(--foreground)]">Judul navigasi / topik</span>
+                                            <input
+                                                type="text"
+                                                className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--background)] p-3 text-sm text-[var(--foreground)] outline-none focus-visible:border-[var(--accent-blue)]"
+                                                value={section.judul}
+                                                onChange={(event) => updateSourceData((sourceData) => ({
+                                                    ...sourceData,
+                                                    detail: {
+                                                        ...sourceData.detail,
+                                                        bagian: sourceData.detail.bagian.map((item, index) => index === sectionIndex ? { ...item, judul: event.target.value } : item),
+                                                    },
+                                                }))}
+                                            />
+                                        </label>
+                                        <button
+                                            type="button"
+                                            aria-label={`Hapus topik ${sectionIndex + 1}`}
+                                            onClick={() => updateSourceData((sourceData) => ({
+                                                ...sourceData,
+                                                detail: {
+                                                    ...sourceData.detail,
+                                                    bagian: sourceData.detail.bagian.filter((_, index) => index !== sectionIndex),
+                                                },
+                                            }))}
+                                            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-red-300 px-3 text-sm font-medium text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30"
+                                        >
+                                            <Minus size={16} /> Hapus topik
+                                        </button>
+                                    </div>
+
+                                    <div className="space-y-3">
+                                        {(section.isi || []).map((text, textIndex) => (
+                                            <div key={`paragraph-${sectionIndex}-${textIndex}`} className="flex min-w-0 items-start gap-2">
+                                                <label className="min-w-0 flex-1 space-y-1.5">
+                                                    <span className="text-sm font-medium text-[var(--foreground)]">Isi {textIndex + 1}</span>
+                                                    <textarea
+                                                        rows={4}
+                                                        className="w-full resize-y rounded-lg border border-[var(--border-color)] bg-[var(--background)] p-3 text-sm leading-6 text-[var(--foreground)] outline-none focus-visible:border-[var(--accent-blue)]"
+                                                        value={text}
+                                                        onChange={(event) => updateSourceData((sourceData) => ({
+                                                            ...sourceData,
+                                                            detail: {
+                                                                ...sourceData.detail,
+                                                                bagian: sourceData.detail.bagian.map((item, index) => index === sectionIndex
+                                                                    ? { ...item, isi: item.isi.map((value, paragraphIndex) => paragraphIndex === textIndex ? event.target.value : value) }
+                                                                    : item),
+                                                            },
+                                                        }))}
+                                                    />
+                                                </label>
+                                                <button
+                                                    type="button"
+                                                    aria-label={`Hapus isi ${textIndex + 1} dari topik ${sectionIndex + 1}`}
+                                                    onClick={() => updateSourceData((sourceData) => ({
+                                                        ...sourceData,
+                                                        detail: {
+                                                            ...sourceData.detail,
+                                                            bagian: sourceData.detail.bagian.map((item, index) => index === sectionIndex
+                                                                ? { ...item, isi: item.isi.filter((_, paragraphIndex) => paragraphIndex !== textIndex) }
+                                                                : item),
+                                                        },
+                                                    }))}
+                                                    className="mt-7 inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30"
+                                                >
+                                                    <Minus size={16} />
+                                                </button>
+                                            </div>
+                                        ))}
+                                        <button
+                                            type="button"
+                                            onClick={() => updateSourceData((sourceData) => ({
+                                                ...sourceData,
+                                                detail: {
+                                                    ...sourceData.detail,
+                                                    bagian: sourceData.detail.bagian.map((item, index) => index === sectionIndex ? { ...item, isi: [...item.isi, ''] } : item),
+                                                },
+                                            }))}
+                                            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--background)]"
+                                        >
+                                            <Plus size={16} /> Tambah isi
+                                        </button>
+                                    </div>
+                                </fieldset>
+                            ))}
+                        </div>
                     </section>
 
                     <div className="sticky bottom-0 -mx-5 -mb-5 flex flex-col-reverse gap-3 border-t border-[var(--border-color)] bg-[var(--card-bg)]/95 p-5 backdrop-blur sm:-mx-7 sm:-mb-7 sm:flex-row sm:justify-end sm:px-7">
