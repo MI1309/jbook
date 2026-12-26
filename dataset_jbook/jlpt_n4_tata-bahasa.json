@@ -1,0 +1,495 @@
+{
+  "level": "n4",
+  "tipe": "tata-bahasa",
+  "total": 61,
+  "data": [
+    {
+      "no": 1,
+      "id_materi": "0144",
+      "pola": "～させられる",
+      "arti": "Dipaksa / kausatif pasif",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0144/saserareru"
+    },
+    {
+      "no": 2,
+      "id_materi": "0143",
+      "pola": "～させる",
+      "arti": "Menyuruh / kausatif",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0143/saseru"
+    },
+    {
+      "no": 3,
+      "id_materi": "0142",
+      "pola": "～られる",
+      "arti": "Di... / bisa / pasif-potensial",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0142/rareru"
+    },
+    {
+      "no": 4,
+      "id_materi": "0145",
+      "pola": "～てしまう",
+      "arti": "Selesai / penyesalan",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0145/te-shimau"
+    },
+    {
+      "no": 5,
+      "id_materi": "0146",
+      "pola": "～てある",
+      "arti": "Keadaan yang sudah dibuat",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0146/te-aru"
+    },
+    {
+      "no": 6,
+      "id_materi": "0147",
+      "pola": "～ておく",
+      "arti": "Persiapan",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0147/te-oku"
+    },
+    {
+      "no": 7,
+      "id_materi": "0148",
+      "pola": "～てみる",
+      "arti": "Mencoba",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0148/te-miru"
+    },
+    {
+      "no": 8,
+      "id_materi": "0149",
+      "pola": "～ていく / ～てくる",
+      "arti": "Perubahan arah atau keadaan",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0149/verb-te-iku"
+    },
+    {
+      "no": 9,
+      "id_materi": "0151",
+      "pola": "～よう",
+      "arti": "Ayo / bentuk ajakan",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0151/verb-volitional-you"
+    },
+    {
+      "no": 10,
+      "id_materi": "0152",
+      "pola": "～おう",
+      "arti": "Ayo / bentuk ajakan grup 1",
+      "kelompok": "Bentuk Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0152/verb-volitional-ou"
+    },
+    {
+      "no": 11,
+      "id_materi": "0158",
+      "pola": "～たら",
+      "arti": "Kalau / setelah",
+      "kelompok": "Pengandaian",
+      "link": "https://bunpou.jepang.org/materi/0158/tara"
+    },
+    {
+      "no": 12,
+      "id_materi": "0159",
+      "pola": "なら",
+      "arti": "Kalau / topik",
+      "kelompok": "Pengandaian",
+      "link": "https://bunpou.jepang.org/materi/0159/nara"
+    },
+    {
+      "no": 13,
+      "id_materi": "0160",
+      "pola": "～ば / ～れば",
+      "arti": "Asalkan",
+      "kelompok": "Pengandaian",
+      "link": "https://bunpou.jepang.org/materi/0160/verb-ba-form"
+    },
+    {
+      "no": 14,
+      "id_materi": "0162",
+      "pola": "～と",
+      "arti": "Jika / hasil alami",
+      "kelompok": "Pengandaian",
+      "link": "https://bunpou.jepang.org/materi/0162/to-conditional"
+    },
+    {
+      "no": 15,
+      "id_materi": "0167",
+      "pola": "～てあげる",
+      "arti": "Melakukan untuk orang lain",
+      "kelompok": "Memberi dan Menerima",
+      "link": "https://bunpou.jepang.org/materi/0167/verb-te-ageru"
+    },
+    {
+      "no": 16,
+      "id_materi": "0168",
+      "pola": "～てくれる",
+      "arti": "Orang lain melakukan untuk saya",
+      "kelompok": "Memberi dan Menerima",
+      "link": "https://bunpou.jepang.org/materi/0168/verb-te-kureru"
+    },
+    {
+      "no": 17,
+      "id_materi": "0169",
+      "pola": "～てもらう",
+      "arti": "Menerima kebaikan",
+      "kelompok": "Memberi dan Menerima",
+      "link": "https://bunpou.jepang.org/materi/0169/verb-te-morau"
+    },
+    {
+      "no": 18,
+      "id_materi": "0174",
+      "pola": "～ていただけませんか",
+      "arti": "Maukah Anda...?",
+      "kelompok": "Memberi dan Menerima",
+      "link": "https://bunpou.jepang.org/materi/0174/verb-te-itadakemasenka"
+    },
+    {
+      "no": 19,
+      "id_materi": "0179",
+      "pola": "～し",
+      "arti": "Dan juga...",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0179/shi"
+    },
+    {
+      "no": 20,
+      "id_materi": "0180",
+      "pola": "～ながら",
+      "arti": "Sambil",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0180/nagara"
+    },
+    {
+      "no": 21,
+      "id_materi": "0181",
+      "pola": "～あいだ",
+      "arti": "Selama / sepanjang",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0181/aida"
+    },
+    {
+      "no": 22,
+      "id_materi": "0182",
+      "pola": "～ているあいだに",
+      "arti": "Selama / saat",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0182/aidani"
+    },
+    {
+      "no": 23,
+      "id_materi": "0183",
+      "pola": "～うちに",
+      "arti": "Selagi / mumpung",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0183/uchi-ni"
+    },
+    {
+      "no": 24,
+      "id_materi": "0190",
+      "pola": "のに",
+      "arti": "Padahal",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0190/noni"
+    },
+    {
+      "no": 25,
+      "id_materi": "0191",
+      "pola": "～ても",
+      "arti": "Walaupun",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0191/temo"
+    },
+    {
+      "no": 26,
+      "id_materi": "0085",
+      "pola": "～ないで",
+      "arti": "Tanpa",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0085/verb-naide"
+    },
+    {
+      "no": 27,
+      "id_materi": "0187",
+      "pola": "～ずに",
+      "arti": "Tanpa melakukan",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0187/zuni"
+    },
+    {
+      "no": 28,
+      "id_materi": "0192",
+      "pola": "～なくて",
+      "arti": "Karena tidak / keadaan negatif",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0192/nakute"
+    },
+    {
+      "no": 29,
+      "id_materi": "0184",
+      "pola": "～までに",
+      "arti": "Menjelang / sebelum",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0184/madeni"
+    },
+    {
+      "no": 30,
+      "id_materi": "0185",
+      "pola": "～ために",
+      "arti": "Untuk / demi",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0185/tame-ni"
+    },
+    {
+      "no": 31,
+      "id_materi": "0106",
+      "pola": "～がほしい",
+      "arti": "Ingin benda",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0106/ga-hoshii"
+    },
+    {
+      "no": 32,
+      "id_materi": "0201",
+      "pola": "～たがる",
+      "arti": "Dia ingin",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0201/tagaru"
+    },
+    {
+      "no": 33,
+      "id_materi": "0202",
+      "pola": "～てほしい",
+      "arti": "Ingin kamu melakukan",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0202/te-hoshii"
+    },
+    {
+      "no": 34,
+      "id_materi": "0203",
+      "pola": "～ことにする",
+      "arti": "Memutuskan",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0203/koto-ni-suru"
+    },
+    {
+      "no": 35,
+      "id_materi": "0205",
+      "pola": "～ようと思う",
+      "arti": "Berniat",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0205/you-to-omou"
+    },
+    {
+      "no": 36,
+      "id_materi": "0207",
+      "pola": "～予定だ",
+      "arti": "Rencana",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0207/yotei-da"
+    },
+    {
+      "no": 37,
+      "id_materi": "0057",
+      "pola": "～く/ ～にする",
+      "arti": "Membuat menjadi",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0057/ku-suru"
+    },
+    {
+      "no": 38,
+      "id_materi": "0163",
+      "pola": "～たらどうですか",
+      "arti": "Bagaimana kalau...?",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0163/tara-dou-desu-ka"
+    },
+    {
+      "no": 39,
+      "id_materi": "0164",
+      "pola": "～といいです",
+      "arti": "Semoga / sebaiknya",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0164/to-ii-desu"
+    },
+    {
+      "no": 40,
+      "id_materi": "0208",
+      "pola": "～ばよかった",
+      "arti": "Seharusnya / penyesalan",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0208/ba-yokatta"
+    },
+    {
+      "no": 41,
+      "id_materi": "0209",
+      "pola": "～てよかった",
+      "arti": "Syukurlah",
+      "kelompok": "Keinginan dan Saran",
+      "link": "https://bunpou.jepang.org/materi/0209/te-yokatta"
+    },
+    {
+      "no": 42,
+      "id_materi": "0210",
+      "pola": "～そうです",
+      "arti": "Kelihatannya / penampilan",
+      "kelompok": "Dugaan dan Kabar",
+      "link": "https://bunpou.jepang.org/materi/0210/souda-appearance"
+    },
+    {
+      "no": 43,
+      "id_materi": "0211",
+      "pola": "～そうです",
+      "arti": "Katanya / kabar",
+      "kelompok": "Dugaan dan Kabar",
+      "link": "https://bunpou.jepang.org/materi/0211/sou-da-hearsay"
+    },
+    {
+      "no": 44,
+      "id_materi": "0212",
+      "pola": "～はずです",
+      "arti": "Seharusnya / keyakinan",
+      "kelompok": "Dugaan dan Kabar",
+      "link": "https://bunpou.jepang.org/materi/0212/hazu-desu"
+    },
+    {
+      "no": 45,
+      "id_materi": "0214",
+      "pola": "～かもしれない",
+      "arti": "Mungkin",
+      "kelompok": "Dugaan dan Kabar",
+      "link": "https://bunpou.jepang.org/materi/0214/kamoshirenai"
+    },
+    {
+      "no": 46,
+      "id_materi": "0215",
+      "pola": "～みたい",
+      "arti": "Sepertinya / mirip",
+      "kelompok": "Dugaan dan Kabar",
+      "link": "https://bunpou.jepang.org/materi/0215/mitai"
+    },
+    {
+      "no": 47,
+      "id_materi": "0217",
+      "pola": "～のような / ～のように",
+      "arti": "Seperti",
+      "kelompok": "Dugaan dan Kabar",
+      "link": "https://bunpou.jepang.org/materi/0217/youna"
+    },
+    {
+      "no": 48,
+      "id_materi": "0219",
+      "pola": "～という",
+      "arti": "Yang disebut...",
+      "kelompok": "Dugaan dan Kabar",
+      "link": "https://bunpou.jepang.org/materi/0219/to-iu"
+    },
+    {
+      "no": 49,
+      "id_materi": "0200",
+      "pola": "～かどうか",
+      "arti": "Apakah ... atau tidak",
+      "kelompok": "Dugaan dan Kabar",
+      "link": "https://bunpou.jepang.org/materi/0200/ka-dou-ka"
+    },
+    {
+      "no": 50,
+      "id_materi": "0220",
+      "pola": "～やすい",
+      "arti": "Mudah",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0220/yasui"
+    },
+    {
+      "no": 51,
+      "id_materi": "0221",
+      "pola": "～にくい",
+      "arti": "Sulit",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0221/verb-nikui"
+    },
+    {
+      "no": 52,
+      "id_materi": "0223",
+      "pola": "～なくてもいい",
+      "arti": "Tidak perlu",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0223/nakutemo-ii"
+    },
+    {
+      "no": 53,
+      "id_materi": "0224",
+      "pola": "～ことがある",
+      "arti": "Kadang terjadi",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0224/koto-ga-aru-sometimes"
+    },
+    {
+      "no": 54,
+      "id_materi": "0195",
+      "pola": "～ばかり",
+      "arti": "Baru saja / hanya",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0195/bakari"
+    },
+    {
+      "no": 55,
+      "id_materi": "0050",
+      "pola": "しか～ない",
+      "arti": "Hanya / cuma",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0050/shika-nai"
+    },
+    {
+      "no": 56,
+      "id_materi": "0225",
+      "pola": "～なさい",
+      "arti": "Perintah",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0225/nasai"
+    },
+    {
+      "no": 57,
+      "id_materi": "0226",
+      "pola": "～なければならない",
+      "arti": "Harus / formal",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0226/nakereba-naranai"
+    },
+    {
+      "no": 58,
+      "id_materi": "0227",
+      "pola": "～なければいけない",
+      "arti": "Harus / umum",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0227/nakereba-ikenai"
+    },
+    {
+      "no": 59,
+      "id_materi": "0231",
+      "pola": "～てすみません",
+      "arti": "Maaf karena...",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0231/te-sumimasen"
+    },
+    {
+      "no": 60,
+      "id_materi": "0234",
+      "pola": "",
+      "arti": "Periode) に (Frekuensi",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0234/ni-frequency"
+    },
+    {
+      "no": 61,
+      "id_materi": "0235",
+      "pola": "",
+      "arti": "Angka) も (Sebanyak...",
+      "kelompok": "Potensial, Kesulitan, dan Lainnya",
+      "link": "https://bunpou.jepang.org/materi/0235/quantity-mo"
+    }
+  ]
+}

@@ -212,18 +212,12 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
         }
         setSaving(true);
         try {
-            const sectionsWithoutMiniPractice = { ...formData.sections };
-            delete sectionsWithoutMiniPractice.miniPractice;
-
             const payload = {
                 ...formData,
-                sections: sectionsWithoutMiniPractice,
+                sections: {},
                 chapter: formData.chapter === '' ? 0 : Number(formData.chapter),
                 jlpt_level: parseInt(formData.jlpt_level),
-                sentences: formData.sentences.map(({ expressions = [], ...sentence }) => ({
-                    ...sentence,
-                    expression_ids: expressions.map((expression) => expression.id),
-                })),
+                sentences: [],
             };
 
             const url = isNew
@@ -279,17 +273,12 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
 
     const tabHasContent = {
         basic: Boolean(formData.title.trim() && formData.structure.trim() && formData.explanation.trim()),
-        function: Boolean(formData.sections.mainFunction.summary || formData.sections.mainFunction.points.length || formData.sections.sentencePattern.formula || formData.sections.coreExplanation.text || formData.sections.coreExplanation.summary),
-        examples: Boolean(formData.sentences.length || formData.sections.examples.length || formData.sections.comparison.summary || formData.sections.comparison.items.length || formData.sections.nuance.summary || formData.sections.nuance.points.length),
-        faq: Boolean(formData.sections.commonMistakes.length || formData.sections.faq.length),
-        practice: Boolean(formData.sections.conceptMap.summary || formData.sections.conceptMap.nodes.length || formData.sections.conceptMap.edges.length),
         material: Boolean(formData.source_data?.kelompok || materialSections.some((section) => section.judul || section.isi.some((text) => text.trim()))),
     };
 
     const tabs = [
-        ['basic', 'Dasar'], ['function', 'Fungsi & Pola'], ['examples', 'Contoh & Perbandingan'],
-        ['faq', 'Kesalahan & FAQ'], ['practice', 'Latihan & Peta'],
-        ...(showN5MaterialTab ? [['material', 'Materi N5']] : []),
+        ['basic', 'Dasar'],
+        ...(showN5MaterialTab ? [['material', 'Materi']] : []),
     ];
     const basicErrors = [
         !formData.title.trim() && 'Judul',
@@ -326,7 +315,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                                 role="tab"
                                 id={`bunpo-tab-${tab}`}
                                 aria-selected={activeTab === tab}
-                                aria-controls="bunpo-panel-content"
+                                aria-controls={tab === 'material' ? 'bunpo-panel-material' : 'bunpo-panel-basic'}
                                 onClick={() => setActiveTab(tab)}
                                 className={`flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-red)] ${activeTab === tab ? 'border-[var(--brand-red)] text-[var(--brand-red)]' : 'border-transparent text-[var(--foreground)]/65 hover:text-[var(--foreground)]'}`}
                             >
@@ -383,7 +372,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                         </div>
                     </section>
 
-                    <section id="bunpo-panel-content" role="tabpanel" aria-labelledby={`bunpo-tab-${activeTab}`} hidden={activeTab === 'basic'} className="space-y-4">
+                    <section id="bunpo-panel-content" role="tabpanel" aria-labelledby="bunpo-tab-basic" hidden className="space-y-4">
                     <div className="space-y-3">
                         <h2 className="text-base font-semibold text-[var(--foreground)]">Materi Terstruktur</h2>
                         <p className="text-sm text-[var(--foreground)]/55">Bagian yang tidak digunakan boleh dibiarkan kosong.</p>

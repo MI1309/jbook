@@ -1,0 +1,639 @@
+{
+  "level": "n2",
+  "tipe": "tata-bahasa",
+  "total": 79,
+  "data": [
+    {
+      "no": 1,
+      "id_materi": "0353",
+      "pola": "それにしても",
+      "arti": "Walaupun begitu",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0353/sore-ni-shite-mo"
+    },
+    {
+      "no": 2,
+      "id_materi": "0354",
+      "pola": "くせに",
+      "arti": "Padahal / sok",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0354/kuseni"
+    },
+    {
+      "no": 3,
+      "id_materi": "0355",
+      "pola": "ものの",
+      "arti": "Walaupun / meskipun",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0355/monono"
+    },
+    {
+      "no": 4,
+      "id_materi": "0356",
+      "pola": "ものなら",
+      "arti": "Kalau bisa / kalau sampai",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0356/mono-nara"
+    },
+    {
+      "no": 5,
+      "id_materi": "0357",
+      "pola": "～上に",
+      "arti": "Selain itu / terlebih lagi",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0357/ue-ni"
+    },
+    {
+      "no": 6,
+      "id_materi": "0359",
+      "pola": "～のみならず",
+      "arti": "Tidak hanya..., tetapi juga...",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0359/nominarazu"
+    },
+    {
+      "no": 7,
+      "id_materi": "0363",
+      "pola": "ものですから",
+      "arti": "Soalnya / karena",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0363/mono-desu-kara"
+    },
+    {
+      "no": 8,
+      "id_materi": "0364",
+      "pola": "および",
+      "arti": "Dan / serta",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0364/oyobi"
+    },
+    {
+      "no": 9,
+      "id_materi": "0365",
+      "pola": "～といっても",
+      "arti": "Walaupun dikatakan...",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0365/to-itte-mo"
+    },
+    {
+      "no": 10,
+      "id_materi": "0371",
+      "pola": "いったん～ば",
+      "arti": "Sekali... maka...",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0371/ittan-ba"
+    },
+    {
+      "no": 11,
+      "id_materi": "0372",
+      "pola": "かたわら",
+      "arti": "Di samping / sambil",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0372/katawara"
+    },
+    {
+      "no": 12,
+      "id_materi": "0373",
+      "pola": "ゆえに",
+      "arti": "Oleh karena itu",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0373/yue-ni"
+    },
+    {
+      "no": 13,
+      "id_materi": "0368",
+      "pola": "一方では",
+      "arti": "Di satu sisi",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0368/ippou-de-wa"
+    },
+    {
+      "no": 14,
+      "id_materi": "0374",
+      "pola": "ことから",
+      "arti": "Karena fakta / dari hal itu",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0374/koto-kara"
+    },
+    {
+      "no": 15,
+      "id_materi": "0375",
+      "pola": "ことだから",
+      "arti": "Mengingat sifatnya",
+      "kelompok": "Kata Sambung",
+      "link": "https://bunpou.jepang.org/materi/0375/koto-dakara"
+    },
+    {
+      "no": 16,
+      "id_materi": "0377",
+      "pola": "なるべく",
+      "arti": "Sebisa mungkin",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0377/narubeku"
+    },
+    {
+      "no": 17,
+      "id_materi": "0378",
+      "pola": "せっかく",
+      "arti": "Sudah susah payah",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0378/sekkaku"
+    },
+    {
+      "no": 18,
+      "id_materi": "0379",
+      "pola": "なにしろ",
+      "arti": "Bagaimanapun juga",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0379/nanishiro"
+    },
+    {
+      "no": 19,
+      "id_materi": "0380",
+      "pola": "やっぱり",
+      "arti": "Memang / sepertinya",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0380/yappari"
+    },
+    {
+      "no": 20,
+      "id_materi": "0381",
+      "pola": "とうてい",
+      "arti": "Bagaimanapun juga tidak bisa",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0381/toutei"
+    },
+    {
+      "no": 21,
+      "id_materi": "0382",
+      "pola": "さすがに",
+      "arti": "Sebagaimana mestinya",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0382/sasuga-ni"
+    },
+    {
+      "no": 22,
+      "id_materi": "0383",
+      "pola": "ろくに",
+      "arti": "Tidak dengan benar",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0383/rokuni"
+    },
+    {
+      "no": 23,
+      "id_materi": "0384",
+      "pola": "たちまち",
+      "arti": "Dalam sekejap",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0384/tachimachi"
+    },
+    {
+      "no": 24,
+      "id_materi": "0385",
+      "pola": "まんいち",
+      "arti": "Jika sampai terjadi",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0385/manichi"
+    },
+    {
+      "no": 25,
+      "id_materi": "0335",
+      "pola": "～なかなか～ない",
+      "arti": "Tidak mudah / jarang",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0335/nakanaka"
+    },
+    {
+      "no": 26,
+      "id_materi": "0386",
+      "pola": "別に～ない",
+      "arti": "Tidak terlalu",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0386/betsuni-nai"
+    },
+    {
+      "no": 27,
+      "id_materi": "0387",
+      "pola": "いつのまにか",
+      "arti": "Tanpa disadari",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0387/itsunomanika"
+    },
+    {
+      "no": 28,
+      "id_materi": "0388",
+      "pola": "なんといっても",
+      "arti": "Bagaimanapun juga",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0388/nan-to-itte-mo"
+    },
+    {
+      "no": 29,
+      "id_materi": "0389",
+      "pola": "いよいよ",
+      "arti": "Akhirnya / semakin",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0389/iyoiyo"
+    },
+    {
+      "no": 30,
+      "id_materi": "0390",
+      "pola": "あえて",
+      "arti": "Berani / sengaja",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0390/aete"
+    },
+    {
+      "no": 31,
+      "id_materi": "0391",
+      "pola": "せめて",
+      "arti": "Setidaknya",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0391/semete"
+    },
+    {
+      "no": 32,
+      "id_materi": "0392",
+      "pola": "たしか",
+      "arti": "Kalau tidak salah",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0392/tashika"
+    },
+    {
+      "no": 33,
+      "id_materi": "0393",
+      "pola": "やむをえず",
+      "arti": "Terpaksa",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0393/yamu-o-ezu"
+    },
+    {
+      "no": 34,
+      "id_materi": "0394",
+      "pola": "よっぽど",
+      "arti": "Jauh lebih",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0394/yoppodo"
+    },
+    {
+      "no": 35,
+      "id_materi": "0619",
+      "pola": "思うように",
+      "arti": "Sesuai keinginan",
+      "kelompok": "Kata Keterangan",
+      "link": "https://bunpou.jepang.org/materi/0619/omou-you-ni"
+    },
+    {
+      "no": 36,
+      "id_materi": "0398",
+      "pola": "～にのぼる",
+      "arti": "Mencapai angka",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0398/ni-noboru"
+    },
+    {
+      "no": 37,
+      "id_materi": "0399",
+      "pola": "～を～にまかせる",
+      "arti": "Menyerahkan",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0399/wo-ni-makaseru"
+    },
+    {
+      "no": 38,
+      "id_materi": "0400",
+      "pola": "～かねる",
+      "arti": "Sulit untuk",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0400/kaneru"
+    },
+    {
+      "no": 39,
+      "id_materi": "0402",
+      "pola": "～からなる",
+      "arti": "Terdiri dari",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0402/kara-naru"
+    },
+    {
+      "no": 40,
+      "id_materi": "0403",
+      "pola": "～にあたる",
+      "arti": "Sesuai dengan / merupakan",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0403/ni-ataru"
+    },
+    {
+      "no": 41,
+      "id_materi": "0401",
+      "pola": "～かねない",
+      "arti": "Bisa berakibat buruk",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0401/kanenai"
+    },
+    {
+      "no": 42,
+      "id_materi": "0404",
+      "pola": "～ないで済む",
+      "arti": "Tidak perlu / cukup tanpa",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0404/naide-sumu"
+    },
+    {
+      "no": 43,
+      "id_materi": "0203",
+      "pola": "～ことにする",
+      "arti": "Memutuskan untuk",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0203/koto-ni-suru"
+    },
+    {
+      "no": 44,
+      "id_materi": "0405",
+      "pola": "～つつある",
+      "arti": "Sedang berangsur...",
+      "kelompok": "Kata Kerja",
+      "link": "https://bunpou.jepang.org/materi/0405/tsutsu-aru"
+    },
+    {
+      "no": 45,
+      "id_materi": "0415",
+      "pola": "～を通じて",
+      "arti": "Melalui",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0415/wo-tsuujite"
+    },
+    {
+      "no": 46,
+      "id_materi": "0417",
+      "pola": "～にいたるまで",
+      "arti": "Hingga ke",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0417/ni-itaru-made"
+    },
+    {
+      "no": 47,
+      "id_materi": "0418",
+      "pola": "～にかけては",
+      "arti": "Kalau soal",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0418/ni-kakete-wa"
+    },
+    {
+      "no": 48,
+      "id_materi": "0306",
+      "pola": "せいか",
+      "arti": "Mungkin karena",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0306/seika"
+    },
+    {
+      "no": 49,
+      "id_materi": "0489",
+      "pola": "がてら",
+      "arti": "Sekalian / sambil",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0489/gatera"
+    },
+    {
+      "no": 50,
+      "id_materi": "0620",
+      "pola": "～以外の",
+      "arti": "Selain / kecuali",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0620/igai-no"
+    },
+    {
+      "no": 51,
+      "id_materi": "0419",
+      "pola": "～をめぐって",
+      "arti": "Seputar / mengenai",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0419/o-megutte"
+    },
+    {
+      "no": 52,
+      "id_materi": "0420",
+      "pola": "～に基づいて",
+      "arti": "Berdasarkan",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0420/ni-motozuite"
+    },
+    {
+      "no": 53,
+      "id_materi": "0421",
+      "pola": "～に限らず",
+      "arti": "Tidak terbatas pada",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0421/ni-kagirazu"
+    },
+    {
+      "no": 54,
+      "id_materi": "0422",
+      "pola": "～にかかわらず",
+      "arti": "Tanpa memandang",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0422/ni-kakawarazu"
+    },
+    {
+      "no": 55,
+      "id_materi": "0423",
+      "pola": "～に際して",
+      "arti": "Pada saat / pada kesempatan",
+      "kelompok": "Partikel dan Sufiks",
+      "link": "https://bunpou.jepang.org/materi/0423/ni-saishite"
+    },
+    {
+      "no": 56,
+      "id_materi": "0448",
+      "pola": "～が気になる",
+      "arti": "Menjadi pikiran",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0448/ki-ni-naru"
+    },
+    {
+      "no": 57,
+      "id_materi": "0449",
+      "pola": "～でいいです",
+      "arti": "Cukup dengan...",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0449/de-ii-desu"
+    },
+    {
+      "no": 58,
+      "id_materi": "0450",
+      "pola": "～てたまらない",
+      "arti": "Sangat / tak tertahankan",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0450/te-tamaranai"
+    },
+    {
+      "no": 59,
+      "id_materi": "0452",
+      "pola": "さしつかえない",
+      "arti": "Tidak masalah",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0452/sashitsukaenai"
+    },
+    {
+      "no": 60,
+      "id_materi": "0453",
+      "pola": "～ではないだろうか",
+      "arti": "Bukankah / sepertinya",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0453/dewa-nai-darou-ka"
+    },
+    {
+      "no": 61,
+      "id_materi": "0454",
+      "pola": "～ばいいのに",
+      "arti": "Seandainya saja / seharusnya",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0454/ba-ii-noni"
+    },
+    {
+      "no": 62,
+      "id_materi": "0455",
+      "pola": "～しかない",
+      "arti": "Hanya / mau tidak mau",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0455/shikanai"
+    },
+    {
+      "no": 63,
+      "id_materi": "0456",
+      "pola": "～た上で",
+      "arti": "Setelah / atas dasar",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0456/ta-ue-de"
+    },
+    {
+      "no": 64,
+      "id_materi": "0457",
+      "pola": "～よりしかたがない",
+      "arti": "Tidak ada pilihan lain",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0457/yori-shikata-ga-nai"
+    },
+    {
+      "no": 65,
+      "id_materi": "0349",
+      "pola": "～わけです",
+      "arti": "Pantas saja",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0349/wake-da"
+    },
+    {
+      "no": 66,
+      "id_materi": "0458",
+      "pola": "～というわけではない",
+      "arti": "Bukan berarti",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0458/to-iu-wake-de-wa-nai"
+    },
+    {
+      "no": 67,
+      "id_materi": "0461",
+      "pola": "～は～に限る",
+      "arti": "Yang terbaik adalah...",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0461/ni-kagiru"
+    },
+    {
+      "no": 68,
+      "id_materi": "0462",
+      "pola": "～ないわけにはいかない",
+      "arti": "Mau tidak mau harus",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0462/nai-wake-ni-wa-ikanai"
+    },
+    {
+      "no": 69,
+      "id_materi": "0463",
+      "pola": "～ざるを得ない",
+      "arti": "Terpaksa harus",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0463/zaru-o-enai"
+    },
+    {
+      "no": 70,
+      "id_materi": "0464",
+      "pola": "～わけにはいかない",
+      "arti": "Tidak bisa / tidak boleh",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0464/wake-ni-wa-ikanai"
+    },
+    {
+      "no": 71,
+      "id_materi": "0465",
+      "pola": "～ないことには",
+      "arti": "Kalau tidak..., tidak bisa...",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0465/nai-koto-ni-wa"
+    },
+    {
+      "no": 72,
+      "id_materi": "0424",
+      "pola": "～にほかならない",
+      "arti": "Tidak lain adalah...",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0424/ni-hoka-naranai"
+    },
+    {
+      "no": 73,
+      "id_materi": "0466",
+      "pola": "～末に",
+      "arti": "Setelah... akhirnya",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0466/sue-ni"
+    },
+    {
+      "no": 74,
+      "id_materi": "0467",
+      "pola": "～次第だ",
+      "arti": "Tergantung...",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0467/noun-shidai-da"
+    },
+    {
+      "no": 75,
+      "id_materi": "0468",
+      "pola": "～つつ",
+      "arti": "Sambil / meskipun",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0468/tsutsu"
+    },
+    {
+      "no": 76,
+      "id_materi": "0469",
+      "pola": "～ような気がする",
+      "arti": "Rasanya seperti / firasat",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0469/yona-ki-ga-suru"
+    },
+    {
+      "no": 77,
+      "id_materi": "0470",
+      "pola": "～に越したことはない",
+      "arti": "Tidak ada yang lebih baik",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0470/ni-koshita-koto-wa-nai"
+    },
+    {
+      "no": 78,
+      "id_materi": "0621",
+      "pola": "ごとし",
+      "arti": "Seperti / bagaikan",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0621/gotoshi"
+    },
+    {
+      "no": 79,
+      "id_materi": "0622",
+      "pola": "～に気をつける",
+      "arti": "Berhati-hati",
+      "kelompok": "Idiom dan Ungkapan",
+      "link": "https://bunpou.jepang.org/materi/0622/ni-ki-o-tsukeru"
+    }
+  ]
+}

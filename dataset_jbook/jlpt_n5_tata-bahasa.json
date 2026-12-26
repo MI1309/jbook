@@ -1,0 +1,439 @@
+{
+  "level": "n5",
+  "tipe": "tata-bahasa",
+  "total": 54,
+  "data": [
+    {
+      "no": 1,
+      "id_materi": "0052",
+      "pola": "Kata Sifat-NA",
+      "arti": "Na-Adjective",
+      "kelompok": "Kata Sifat",
+      "link": "https://bunpou.jepang.org/materi/0052/na-adjectives"
+    },
+    {
+      "no": 2,
+      "id_materi": "0051",
+      "pola": "Kata Sifat-I",
+      "arti": "i-Adjective",
+      "kelompok": "Kata Sifat",
+      "link": "https://bunpou.jepang.org/materi/0051/i-adjectives"
+    },
+    {
+      "no": 3,
+      "id_materi": "0013",
+      "pola": "Ko-So-A-Do",
+      "arti": "Ini/Itu/Sana",
+      "kelompok": "Kata Tunjuk",
+      "link": "https://bunpou.jepang.org/materi/0013/kosoado"
+    },
+    {
+      "no": 4,
+      "id_materi": "0001",
+      "pola": "です",
+      "arti": "Kopula",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0001/desu"
+    },
+    {
+      "no": 5,
+      "id_materi": "0002",
+      "pola": "だ",
+      "arti": "Kopula Kasual",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0002/da"
+    },
+    {
+      "no": 6,
+      "id_materi": "0033",
+      "pola": "が",
+      "arti": "Partikel Subjek",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0033/ga"
+    },
+    {
+      "no": 7,
+      "id_materi": "0040",
+      "pola": "か",
+      "arti": "Tanya/Atau",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0040/ka"
+    },
+    {
+      "no": 8,
+      "id_materi": "0038",
+      "pola": "の",
+      "arti": "Kepemilikan",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0038/no"
+    },
+    {
+      "no": 9,
+      "id_materi": "0032",
+      "pola": "は",
+      "arti": "Partikel Topik",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0032/wa"
+    },
+    {
+      "no": 10,
+      "id_materi": "0039",
+      "pola": "も",
+      "arti": "Juga",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0039/mo"
+    },
+    {
+      "no": 11,
+      "id_materi": "0034",
+      "pola": "を",
+      "arti": "Partikel Objek",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0034/wo"
+    },
+    {
+      "no": 12,
+      "id_materi": "0035",
+      "pola": "で",
+      "arti": "Di/Dengan",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0035/de"
+    },
+    {
+      "no": 13,
+      "id_materi": "0049",
+      "pola": "だけ",
+      "arti": "Hanya / Cuma",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0049/dake"
+    },
+    {
+      "no": 14,
+      "id_materi": "0047",
+      "pola": "～まで / ～から～まで",
+      "arti": "Sampai / Dari ... sampai ...",
+      "kelompok": "Partikel Dasar",
+      "link": "https://bunpou.jepang.org/materi/0047/kara-made"
+    },
+    {
+      "no": 15,
+      "id_materi": "0068",
+      "pola": "～ません",
+      "arti": "Negatif Sopan",
+      "kelompok": "Konjugasi Kata Kerja Dasar",
+      "link": "https://bunpou.jepang.org/materi/0068/masen"
+    },
+    {
+      "no": 16,
+      "id_materi": "0069",
+      "pola": "～ました / ～ませんでした",
+      "arti": "Lampau Sopan",
+      "kelompok": "Konjugasi Kata Kerja Dasar",
+      "link": "https://bunpou.jepang.org/materi/0069/mashita"
+    },
+    {
+      "no": 17,
+      "id_materi": "0093",
+      "pola": "に/へ",
+      "arti": "Arah",
+      "kelompok": "Arah & Keberadaan",
+      "link": "https://bunpou.jepang.org/materi/0093/ni"
+    },
+    {
+      "no": 18,
+      "id_materi": "0095",
+      "pola": "に",
+      "arti": "Waktu/Lokasi",
+      "kelompok": "Arah & Keberadaan",
+      "link": "https://bunpou.jepang.org/materi/0095/ni-time-location"
+    },
+    {
+      "no": 19,
+      "id_materi": "0086",
+      "pola": "～があります",
+      "arti": "Ada - Benda Mati",
+      "kelompok": "Arah & Keberadaan",
+      "link": "https://bunpou.jepang.org/materi/0086/ga-arimasu"
+    },
+    {
+      "no": 20,
+      "id_materi": "0087",
+      "pola": "～がいます",
+      "arti": "Ada - Makhluk Hidup",
+      "kelompok": "Arah & Keberadaan",
+      "link": "https://bunpou.jepang.org/materi/0087/ga-imasu"
+    },
+    {
+      "no": 21,
+      "id_materi": "0088",
+      "pola": "Bedanya Arimasu & Imasu?",
+      "arti": null,
+      "kelompok": "Arah & Keberadaan",
+      "link": "https://bunpou.jepang.org/materi/0088/arimasu-vs-imasu"
+    },
+    {
+      "no": 22,
+      "id_materi": "0042",
+      "pola": "と",
+      "arti": "Dan/Bersama",
+      "kelompok": "Arah & Keberadaan",
+      "link": "https://bunpou.jepang.org/materi/0042/to"
+    },
+    {
+      "no": 23,
+      "id_materi": "0071",
+      "pola": "～てください",
+      "arti": "Tolong",
+      "kelompok": "Permintaan & Izin",
+      "link": "https://bunpou.jepang.org/materi/0071/verb-te-kudasai"
+    },
+    {
+      "no": 24,
+      "id_materi": "0074",
+      "pola": "～てはいけません",
+      "arti": "Dilarang",
+      "kelompok": "Permintaan & Izin",
+      "link": "https://bunpou.jepang.org/materi/0074/te-wa-ikemasen"
+    },
+    {
+      "no": 25,
+      "id_materi": "0073",
+      "pola": "～てもいいです",
+      "arti": "Boleh",
+      "kelompok": "Permintaan & Izin",
+      "link": "https://bunpou.jepang.org/materi/0073/temo-ii-desu"
+    },
+    {
+      "no": 26,
+      "id_materi": "0077",
+      "pola": "～ている",
+      "arti": "Sedang/Keadaan",
+      "kelompok": "Permintaan & Izin",
+      "link": "https://bunpou.jepang.org/materi/0077/te-iru"
+    },
+    {
+      "no": 27,
+      "id_materi": "0072",
+      "pola": "ないでください",
+      "arti": "Jangan",
+      "kelompok": "Permintaan & Izin",
+      "link": "https://bunpou.jepang.org/materi/0072/naide-kudasai"
+    },
+    {
+      "no": 28,
+      "id_materi": "0099",
+      "pola": "～ましょう",
+      "arti": "Ayo",
+      "kelompok": "Ajakan & Keinginan",
+      "link": "https://bunpou.jepang.org/materi/0099/verb-mashou"
+    },
+    {
+      "no": 29,
+      "id_materi": "0100",
+      "pola": "～ましょうか",
+      "arti": "Bagaimana kalau?",
+      "kelompok": "Ajakan & Keinginan",
+      "link": "https://bunpou.jepang.org/materi/0100/mashouka"
+    },
+    {
+      "no": 30,
+      "id_materi": "0101",
+      "pola": "～ませんか",
+      "arti": "Maukah?",
+      "kelompok": "Ajakan & Keinginan",
+      "link": "https://bunpou.jepang.org/materi/0101/masenka"
+    },
+    {
+      "no": 31,
+      "id_materi": "0102",
+      "pola": "～たいです",
+      "arti": "Ingin",
+      "kelompok": "Ajakan & Keinginan",
+      "link": "https://bunpou.jepang.org/materi/0102/tai-desu"
+    },
+    {
+      "no": 32,
+      "id_materi": "0108",
+      "pola": "つもりです",
+      "arti": "Berniat",
+      "kelompok": "Ajakan & Keinginan",
+      "link": "https://bunpou.jepang.org/materi/0108/tsumori"
+    },
+    {
+      "no": 33,
+      "id_materi": "0109",
+      "pola": "～のがすきです",
+      "arti": "Suka",
+      "kelompok": "Preferensi & Perbandingan",
+      "link": "https://bunpou.jepang.org/materi/0109/no-ga-suki-desu"
+    },
+    {
+      "no": 34,
+      "id_materi": "0111",
+      "pola": "～のがじょうずです",
+      "arti": "Pandai",
+      "kelompok": "Preferensi & Perbandingan",
+      "link": "https://bunpou.jepang.org/materi/0111/no-ga-jouzu"
+    },
+    {
+      "no": 35,
+      "id_materi": "0112",
+      "pola": "～のがへたです",
+      "arti": "Tidak Pandai",
+      "kelompok": "Preferensi & Perbandingan",
+      "link": "https://bunpou.jepang.org/materi/0112/no-ga-heta-desu"
+    },
+    {
+      "no": 36,
+      "id_materi": "0114",
+      "pola": "～のほうが～より",
+      "arti": "Lebih ... daripada ...",
+      "kelompok": "Preferensi & Perbandingan",
+      "link": "https://bunpou.jepang.org/materi/0114/no-hou-ga-yori"
+    },
+    {
+      "no": 37,
+      "id_materi": "0115",
+      "pola": "～のなかで～がいちばん～",
+      "arti": "Paling",
+      "kelompok": "Preferensi & Perbandingan",
+      "link": "https://bunpou.jepang.org/materi/0115/no-naka-de-ga-ichiban"
+    },
+    {
+      "no": 38,
+      "id_materi": "0081",
+      "pola": "～まえに",
+      "arti": "Sebelum",
+      "kelompok": "Urutan & Pengalaman",
+      "link": "https://bunpou.jepang.org/materi/0081/mae-ni"
+    },
+    {
+      "no": 39,
+      "id_materi": "0079",
+      "pola": "～てから",
+      "arti": "Setelah",
+      "kelompok": "Urutan & Pengalaman",
+      "link": "https://bunpou.jepang.org/materi/0079/verb-te-kara"
+    },
+    {
+      "no": 40,
+      "id_materi": "0083",
+      "pola": "まだ～ていません",
+      "arti": "Belum",
+      "kelompok": "Urutan & Pengalaman",
+      "link": "https://bunpou.jepang.org/materi/0083/mada-te-imasen"
+    },
+    {
+      "no": 41,
+      "id_materi": "0084",
+      "pola": "～たことがある",
+      "arti": "Pernah",
+      "kelompok": "Urutan & Pengalaman",
+      "link": "https://bunpou.jepang.org/materi/0084/ta-koto-ga-aru"
+    },
+    {
+      "no": 42,
+      "id_materi": "0082",
+      "pola": "～たり …～たりする",
+      "arti": "Melakukan ... dll",
+      "kelompok": "Urutan & Pengalaman",
+      "link": "https://bunpou.jepang.org/materi/0082/tari-tari-suru"
+    },
+    {
+      "no": 43,
+      "id_materi": "0118",
+      "pola": "～から",
+      "arti": "Karena",
+      "kelompok": "Alasan & Perubahan",
+      "link": "https://bunpou.jepang.org/materi/0118/kara-reason"
+    },
+    {
+      "no": 44,
+      "id_materi": "0119",
+      "pola": "ので",
+      "arti": "Karena - Sopan",
+      "kelompok": "Alasan & Perubahan",
+      "link": "https://bunpou.jepang.org/materi/0119/node"
+    },
+    {
+      "no": 45,
+      "id_materi": "0059",
+      "pola": "～く/ ～になる",
+      "arti": "Menjadi",
+      "kelompok": "Alasan & Perubahan",
+      "link": "https://bunpou.jepang.org/materi/0059/kunaru"
+    },
+    {
+      "no": 46,
+      "id_materi": "0096",
+      "pola": "～にいく",
+      "arti": "Pergi untuk",
+      "kelompok": "Alasan & Perubahan",
+      "link": "https://bunpou.jepang.org/materi/0096/ni-iku"
+    },
+    {
+      "no": 47,
+      "id_materi": "0097",
+      "pola": "～にくる",
+      "arti": "Datang untuk",
+      "kelompok": "Alasan & Perubahan",
+      "link": "https://bunpou.jepang.org/materi/0097/ni-kuru"
+    },
+    {
+      "no": 48,
+      "id_materi": "0043",
+      "pola": "や",
+      "arti": "Dan - dll",
+      "kelompok": "Alasan & Perubahan",
+      "link": "https://bunpou.jepang.org/materi/0043/ya"
+    },
+    {
+      "no": 49,
+      "id_materi": "0120",
+      "pola": "～んです",
+      "arti": "Penjelas",
+      "kelompok": "Lain-lain & Lanjutan",
+      "link": "https://bunpou.jepang.org/materi/0120/ndesu"
+    },
+    {
+      "no": 50,
+      "id_materi": "0061",
+      "pola": "～すぎる",
+      "arti": "Terlalu",
+      "kelompok": "Lain-lain & Lanjutan",
+      "link": "https://bunpou.jepang.org/materi/0061/sugiru"
+    },
+    {
+      "no": 51,
+      "id_materi": "0132",
+      "pola": "～ほうがいい",
+      "arti": "Sebaiknya",
+      "kelompok": "Lain-lain & Lanjutan",
+      "link": "https://bunpou.jepang.org/materi/0132/hou-ga-ii"
+    },
+    {
+      "no": 52,
+      "id_materi": "0134",
+      "pola": "～なくちゃいけない",
+      "arti": "Harus",
+      "kelompok": "Lain-lain & Lanjutan",
+      "link": "https://bunpou.jepang.org/materi/0134/nakucha-ikenai"
+    },
+    {
+      "no": 53,
+      "id_materi": "0122",
+      "pola": "でしょう",
+      "arti": "Mungkin",
+      "kelompok": "Lain-lain & Lanjutan",
+      "link": "https://bunpou.jepang.org/materi/0122/deshou"
+    },
+    {
+      "no": 54,
+      "id_materi": "0124",
+      "pola": "でも",
+      "arti": "Tapi",
+      "kelompok": "Lain-lain & Lanjutan",
+      "link": "https://bunpou.jepang.org/materi/0124/demo"
+    }
+  ]
+}

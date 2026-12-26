@@ -611,10 +611,7 @@ def _save_bunpo_sentences(grammar, sentences):
 
 def _create_or_update_bunpo(grammar, payload):
     data = payload.dict()
-    if 'sections' not in payload.model_fields_set:
-        data.pop('sections', None)
-    elif isinstance(data.get('sections'), dict):
-        data['sections'].pop('miniPractice', None)
+    data['sections'] = {}
     if 'source_data' not in payload.model_fields_set:
         data.pop('source_data', None)
     sentences = data.pop('sentences', [])

@@ -324,7 +324,6 @@ class AdminBunpoCrudRouteTests(TestCase):
                 'chapter': 2,
                 'jlpt_level': 4,
                 'sentences': [],
-                'sections': {'mainFunction': {'summary': 'Fungsi baru', 'points': ['Poin']}},
                 'source_data': updated_source_data,
             }),
             content_type='application/json',
@@ -335,7 +334,7 @@ class AdminBunpoCrudRouteTests(TestCase):
         grammar.refresh_from_db()
         self.assertEqual(grammar.title, 'Updated title')
         self.assertEqual(grammar.chapter, 2)
-        self.assertEqual(grammar.sections['mainFunction']['summary'], 'Fungsi baru')
+        self.assertEqual(grammar.sections, {})
         self.assertEqual(grammar.source_data, updated_source_data)
 
     def test_update_without_source_data_preserves_existing_material(self):

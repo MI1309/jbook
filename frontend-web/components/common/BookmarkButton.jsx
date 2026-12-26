@@ -27,6 +27,12 @@ export default function BookmarkButton({ type, contentId }) {
     }, [contentId, type, user]);
 
     const toggleBookmark = async () => {
+        if (authLoading) return;
+        if (!user) {
+            toast.warning('Silakan masuk ke akun JBook terlebih dahulu untuk menyimpan materi ini ke bookmark.');
+            return;
+        }
+
         const token = Cookies.get('access_token');
         setLoading(true);
         try {
@@ -43,7 +49,18 @@ export default function BookmarkButton({ type, contentId }) {
                     ...(!bookmarked ? { body: JSON.stringify({ type, content_id: contentId }) } : {}),
                 },
             );
-            if (!response.ok) throw new Error('Gagal memperbarui bookmark.');
+            if (response.status === 401) {
+                throw new Error('Sesi login berakhir. Silakan masuk kembali untuk mengelola bookmark.');
+            }
+            if (!response.ok) {
+                const errorPayload = await response.json().catch(() => null);
+                const message = errorPayload?.detail || errorPayload?.message;
+                throw new Error(
+                    typeof message === 'string'
+                        ? message
+                        : 'Bookmark gagal diperbarui. Silakan coba lagi.',
+                );
+            }
             const result = await response.json();
             setBookmarked(result.is_bookmarked);
             toast.success(result.is_bookmarked ? 'Materi disimpan.' : 'Bookmark dihapus.');
@@ -54,19 +71,33 @@ export default function BookmarkButton({ type, contentId }) {
         }
     };
 
-    if (authLoading || !user) return null;
-
     return (
         <button
             type="button"
             onClick={toggleBookmark}
-            disabled={loading || !contentId}
-            aria-pressed={bookmarked}
-            aria-label={bookmarked ? 'Hapus bookmark' : 'Simpan bookmark'}
-            title={bookmarked ? 'Hapus bookmark' : 'Simpan untuk dipelajari'}
+            disabled={loading || authLoading || !contentId}
+            aria-pressed={user ? bookmarked : undefined}
+            aria-label={
+                authLoading
+                    ? 'Memeriksa status akun'
+                    : !user
+                        ? 'Masuk untuk menyimpan bookmark'
+                        : bookmarked
+                            ? 'Hapus bookmark'
+                            : 'Simpan bookmark'
+            }
+            title={
+                authLoading
+                    ? 'Memeriksa status akun'
+                    : !user
+                        ? 'Masuk ke akun JBook untuk menyimpan materi ke bookmark'
+                        : bookmarked
+                            ? 'Hapus bookmark'
+                            : 'Simpan untuk dipelajari'
+            }
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)] text-accent-blue transition hover:bg-accent-blue/10 disabled:cursor-wait disabled:opacity-60"
         >
-            {bookmarked ? <BookmarkCheck className="h-5 w-5" /> : <Bookmark className="h-5 w-5" />}
+            {user && bookmarked ? <BookmarkCheck className="h-5 w-5" /> : <Bookmark className="h-5 w-5" />}
         </button>
     );
 }

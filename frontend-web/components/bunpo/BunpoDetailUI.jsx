@@ -97,11 +97,6 @@ export default function BunpoDetailUI({
                     ))}
                 </div>
             ))}
-            {grammar.source_data?.url && (
-                <a href={grammar.source_data.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-blue-600 hover:underline">
-                    Sumber materi
-                </a>
-            )}
         </section>
     );
 
@@ -148,12 +143,13 @@ export default function BunpoDetailUI({
                                 </p>
                             </div>
                         </header>
-                        <nav aria-label="Navigasi materi belajar" className={`sticky top-16 z-30 -mx-4 border-y px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:rounded-2xl lg:border lg:p-4 ${isDark ? 'border-gray-800 bg-[#111116]/95 lg:bg-[#111116]' : 'border-gray-200 bg-white/95 lg:bg-white'}`}>
+                        <nav aria-label="Navigasi materi belajar" className={`sticky top-16 z-30 mx-0 mb-6 rounded-2xl border p-2 shadow-sm backdrop-blur-md lg:static lg:mb-0 lg:p-4 ${isDark ? 'border-gray-800 bg-[#111116]/95 lg:bg-[#111116]' : 'border-gray-200 bg-white/95 lg:bg-white'}`}>
+                            <p className={`px-3 pt-1 text-[10px] font-black uppercase tracking-widest lg:hidden ${subTextColor}`}>Navigasi materi</p>
                             <div className="hidden border-b border-[var(--border-color)] pb-3 lg:mb-2 lg:block">
                                 <p className={`text-[10px] font-black uppercase tracking-widest ${subTextColor}`}>Panduan belajar</p>
                                 <p className={`mt-1 text-sm font-bold ${textColor}`}>Di halaman ini</p>
                             </div>
-                            <ul className="bunpo-section-nav-list flex gap-2 overflow-x-auto whitespace-nowrap py-2 text-sm lg:max-h-[calc(100vh-19rem)] lg:flex-col lg:gap-1 lg:overflow-y-auto lg:overscroll-contain lg:py-0">
+                            <ul className="bunpo-section-nav-list flex min-w-0 gap-2 overflow-x-auto whitespace-nowrap px-1 py-2 text-sm lg:max-h-[calc(100vh-19rem)] lg:flex-col lg:gap-1 lg:overflow-y-auto lg:overscroll-contain lg:px-0 lg:py-0">
                                 {sectionAnchors.filter(({ key }) => !key.startsWith('sourceSection:')).map(({ key, id, label }) => (
                                     <li key={id} className="shrink-0 lg:w-full">
                                         {key === 'practiceLink' ? (
@@ -168,16 +164,16 @@ export default function BunpoDetailUI({
                                     </li>
                                 ))}
                                 {sourceSectionAnchors.length > 0 && (
-                                    <li className="hidden lg:block">
-                                        <details className="rounded-lg">
-                                            <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-gray-600 transition-colors hover:bg-accent-blue/10 hover:text-accent-blue dark:text-gray-300">
+                                    <li className="relative shrink-0 lg:w-full">
+                                        <details className="group relative">
+                                            <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-full px-3 py-2 font-semibold text-gray-600 transition-colors hover:bg-accent-blue/10 hover:text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 dark:text-gray-300 lg:w-full lg:rounded-lg">
                                                 <span>Topik materi</span>
                                                 <span className="text-xs tabular-nums text-gray-400">{sourceSectionAnchors.length}</span>
                                             </summary>
-                                            <ul className="ml-2 space-y-1 border-l border-[var(--border-color)] pl-2">
+                                            <ul className={`absolute left-0 top-full z-40 mt-1 max-h-[55vh] w-[min(82vw,20rem)] space-y-1 overflow-y-auto rounded-xl border p-2 shadow-xl lg:static lg:ml-2 lg:mt-0 lg:max-h-none lg:w-auto lg:overflow-visible lg:rounded-none lg:border-0 lg:border-l lg:p-0 lg:pl-2 lg:shadow-none ${isDark ? 'border-gray-700 bg-[#111116] lg:bg-transparent' : 'border-gray-200 bg-white lg:bg-transparent'}`}>
                                                 {sourceSectionAnchors.map(({ id, label }) => (
                                                     <li key={id}>
-                                                        <a href={`#${id}`} className="flex min-h-9 items-center rounded-md px-2 py-1 text-xs leading-snug text-gray-600 transition-colors hover:bg-accent-blue/10 hover:text-accent-blue dark:text-gray-300">
+                                                        <a href={`#${id}`} className="flex min-h-10 items-center rounded-md px-3 py-2 text-left text-xs leading-snug text-gray-600 transition-colors hover:bg-accent-blue/10 hover:text-accent-blue dark:text-gray-300 lg:min-h-9 lg:px-2 lg:py-1">
                                                             {label}
                                                         </a>
                                                     </li>
@@ -304,7 +300,7 @@ export default function BunpoDetailUI({
                             if (!sectionHasContent(item.key)) return null;
                             const sectionId = sectionAnchors.find(({ key }) => key === item.key)?.id;
                             return (
-                            <section key={item.key} id={sectionId} aria-labelledby={`${sectionId}-heading`} className="min-w-0 scroll-mt-28 border-t border-[var(--border-color)] py-8 first:border-t-0 first:pt-0 sm:py-10">
+                            <section key={item.key} id={sectionId} aria-labelledby={`${sectionId}-heading`} className="min-w-0 scroll-mt-28 border-t border-[var(--border-color)] py-6 first:border-t-0 first:pt-0 sm:py-10">
                                 <header className="mb-3 flex min-w-0 items-start gap-3">
                                     <span className={`shrink-0 rounded-md px-2 py-1 text-sm font-black tabular-nums ${sectionNumber}`}>{String(index + 1).padStart(2, '0')}</span>
                                     <h2 id={`${sectionId}-heading`} className={`min-w-0 break-words text-xl font-bold leading-snug sm:text-2xl ${textColor}`}>{item.title}</h2>
