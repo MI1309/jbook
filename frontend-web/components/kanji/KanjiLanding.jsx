@@ -216,11 +216,6 @@ export default function KanjiLanding({ kanjiIndex = [], counts = {} }) {
                                                 <h3 className="text-base font-bold text-[var(--foreground)] sm:text-lg">
                                                     {item.title}
                                                 </h3>
-                                                {item.beta && (
-                                                    <span className="rounded-md border border-[var(--border-color)] bg-[var(--background)] px-2 py-0.5 text-[10px] font-bold text-gray-600 dark:text-gray-300">
-                                                        🔒 Beta / Segera
-                                                    </span>
-                                                )}
                                             </div>
                                             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                                                 {item.description}

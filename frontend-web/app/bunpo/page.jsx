@@ -17,8 +17,10 @@ export const metadata = {
 
 export default async function BunpoPage() {
     let patterns = [];
+    let catalogAvailable = false;
     try {
         patterns = await getBunpoCatalog();
+        catalogAvailable = true;
     } catch (error) {
         console.error('[bunpo] Failed to load catalog:', error.message);
     }
@@ -32,5 +34,5 @@ export default async function BunpoPage() {
         chapter,
     }));
 
-    return <BunpoLanding patterns={searchPatterns} />;
+    return <BunpoLanding patterns={searchPatterns} catalogAvailable={catalogAvailable} />;
 }

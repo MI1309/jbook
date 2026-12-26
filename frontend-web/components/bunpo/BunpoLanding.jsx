@@ -16,7 +16,7 @@ function normalize(value) {
     return String(value ?? '').toLocaleLowerCase('id');
 }
 
-export default function BunpoLanding({ patterns }) {
+export default function BunpoLanding({ patterns, catalogAvailable }) {
     const router = useRouter();
     const searchRef = useRef(null);
     const [query, setQuery] = useState('');
@@ -69,7 +69,9 @@ export default function BunpoLanding({ patterns }) {
                             Kuasai tata bahasa Jepang, dari N5 sampai N1.
                         </p>
                         <p className="mt-3 text-sm text-gray-500">
-                            {patterns.length} pola · 5 level · N5 → N1
+                            {catalogAvailable
+                                ? `${patterns.length} pola · 5 level · N5 → N1`
+                                : 'Katalog Bunpo belum dapat dimuat'}
                         </p>
                     </div>
 
@@ -154,13 +156,21 @@ export default function BunpoLanding({ patterns }) {
                         {BUNPO_LEVELS.map((item, index) => {
                             const Icon = icons[item.icon];
                             const count = counts[item.level];
+                            const hasPatterns = catalogAvailable && count > 0;
+                            const unavailableLabel = catalogAvailable ? 'Belum tersedia' : 'Data belum termuat';
+                            const cardClassName = `group relative flex min-h-40 items-start gap-4 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 shadow-sm transition sm:gap-6 sm:p-5 ${
+                                hasPatterns
+                                    ? `hover:-translate-y-0.5 hover:border-accent-blue/40 hover:shadow-lg ${focusRing}`
+                                    : 'cursor-not-allowed opacity-70'
+                            }`;
                             return (
                                 <li key={item.level}>
-                                    <Link
-                                        href={`/bunpo/${item.level}`}
-                                        aria-label={`Lihat semua pola Bunpo level ${item.level.toUpperCase()}, ${item.title}`}
-                                        className={`group relative flex min-h-40 items-start gap-4 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-accent-blue/40 hover:shadow-lg sm:gap-6 sm:p-5 ${focusRing}`}
-                                    >
+                                    {hasPatterns ? (
+                                        <Link
+                                            href={`/bunpo/${item.level}`}
+                                            aria-label={`Lihat ${count} pola Bunpo level ${item.level.toUpperCase()}, ${item.title}`}
+                                            className={cardClassName}
+                                        >
                                         <span className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--background)] text-sm font-black ${item.accent}`} aria-hidden="true">
                                             {sequence[index]}
                                         </span>
@@ -174,14 +184,38 @@ export default function BunpoLanding({ patterns }) {
                                             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                                                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-gray-300">
                                                     <Icon aria-hidden="true" className={`h-4 w-4 ${item.accent}`} />
-                                                    {count ? `${count} pola` : 'Lihat semua pola'}
+                                                    {count} pola tersedia
                                                 </span>
                                                 <span className={`inline-flex items-center gap-1 text-sm font-bold ${item.accent}`}>
                                                     Lihat Pola {item.level.toUpperCase()} <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                                                 </span>
                                             </div>
                                         </div>
-                                    </Link>
+                                        </Link>
+                                    ) : (
+                                        <div
+                                            aria-label={`Bunpo level ${item.level.toUpperCase()} belum tersedia`}
+                                            className={cardClassName}
+                                        >
+                                            <span className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--background)] text-sm font-black ${item.accent}`} aria-hidden="true">
+                                                {sequence[index]}
+                                            </span>
+                                            <div className="min-w-0 flex-1">
+                                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                                    <span className={`font-japanese text-2xl font-black ${item.accent}`}>{item.level.toUpperCase()}</span>
+                                                    <h3 className="text-base font-bold text-foreground sm:text-lg">{item.title}</h3>
+                                                    <span className="rounded border border-[var(--border-color)] bg-[var(--background)] px-2 py-0.5 text-[10px] font-bold text-gray-600 dark:text-gray-300">
+                                                        {unavailableLabel}
+                                                    </span>
+                                                </div>
+                                                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">{item.description}</p>
+                                                <div className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-500">
+                                                    <Icon aria-hidden="true" className={`h-4 w-4 ${item.accent}`} />
+                                                    {catalogAvailable ? 'Belum ada pola tersedia' : 'Coba muat ulang nanti'}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
                                 </li>
                             );
                         })}
