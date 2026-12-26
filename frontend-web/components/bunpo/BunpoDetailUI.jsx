@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useTheme } from '@/context/ThemeContext';
-import ConceptMap from './ConceptMap';
 import BookmarkButton from '@/components/common/BookmarkButton';
 
 export default function BunpoDetailUI({
@@ -14,6 +13,7 @@ export default function BunpoDetailUI({
     const { theme } = useTheme();
     if (!grammar) return null;
     const sourceSections = grammar.source_data?.detail?.bagian;
+    const hasSourceMaterial = Array.isArray(sourceSections) && sourceSections.length > 0;
     const sections = grammar.sections || {};
     const sectionHasContent = (key) => {
         const section = sections[key];
@@ -23,11 +23,21 @@ export default function BunpoDetailUI({
             typeof value === 'string' ? Boolean(value.trim()) : Array.isArray(value) && value.length > 0
         ));
     };
-    const hasEditorialSections = [
+    const hasEditorialSections = hasSourceMaterial || [
         'mainFunction', 'sentencePattern', 'examples', 'comparison', 'nuance',
-        'coreExplanation', 'commonMistakes', 'faq', 'miniPractice', 'conceptMap',
-    ].some((key) => key === 'miniPractice' || sectionHasContent(key));
+        'coreExplanation', 'commonMistakes', 'faq',
+    ].some(sectionHasContent);
+    const sourceSectionAnchors = (sourceSections || []).flatMap((section, index) => {
+        const label = String(section?.judul || '').trim();
+        return label ? [{
+            key: `sourceSection:${index}`,
+            id: `materi-bagian-${index + 1}`,
+            label,
+        }] : [];
+    });
     const sectionAnchors = [
+        ...(hasSourceMaterial ? [{ key: 'sourceMaterial', id: 'materi-lengkap', label: 'Materi' }] : []),
+        ...sourceSectionAnchors,
         { key: 'mainFunction', id: 'fungsi-utama', label: 'Fungsi' },
         { key: 'sentencePattern', id: 'pola-kalimat', label: 'Pola' },
         { key: 'examples', id: 'contoh-kalimat', label: 'Contoh' },
@@ -36,9 +46,13 @@ export default function BunpoDetailUI({
         { key: 'coreExplanation', id: 'penjelasan-inti', label: 'Inti' },
         { key: 'commonMistakes', id: 'kesalahan-umum', label: 'Kesalahan' },
         { key: 'faq', id: 'tanya-jawab', label: 'FAQ' },
-        { key: 'miniPractice', id: 'latihan-mini', label: 'Latihan' },
-        { key: 'conceptMap', id: 'peta-materi', label: 'Peta' },
-    ].filter(({ key }) => key === 'miniPractice' || sectionHasContent(key));
+        { key: 'practiceLink', id: 'latihan', label: 'Latihan' },
+    ].filter(({ key }) => (
+        key === 'practiceLink'
+        || key === 'sourceMaterial'
+        || key.startsWith('sourceSection:')
+        || sectionHasContent(key)
+    ));
 
     const isDark = theme === 'dark';
     const textColor = isDark ? 'text-white' : 'text-black';
@@ -52,67 +66,127 @@ export default function BunpoDetailUI({
     const expressionChip = isDark
         ? 'border-blue-900/30 bg-blue-950/20 text-blue-200 hover:bg-blue-900/30'
         : 'border-blue-100 bg-white text-blue-700 hover:bg-blue-50';
+    const sourceMaterial = hasSourceMaterial && (
+        <section id="materi-lengkap" aria-labelledby="materi-lengkap-heading" className="mb-8 min-w-0 scroll-mt-28 space-y-5">
+            <h2 id="materi-lengkap-heading" className={`break-words text-base font-black uppercase tracking-widest transition-colors sm:text-lg ${subTextColor}`}>
+                Materi Lengkap
+            </h2>
+            {sourceSections.map((section, sectionIndex) => (
+                <div
+                    key={`${section.judul}-${sectionIndex}`}
+                    id={section.judul ? `materi-bagian-${sectionIndex + 1}` : undefined}
+                    className={`min-w-0 scroll-mt-28 space-y-3 rounded-2xl border p-4 sm:p-5 ${mutedPanel}`}
+                >
+                    {section.judul && (
+                        <h3 className={`break-words text-base font-black leading-snug transition-colors sm:text-lg ${textColor}`}>
+                            {section.judul}
+                        </h3>
+                    )}
+                    {Array.isArray(section.isi) && section.isi.map((text, textIndex) => (
+                        typeof text === 'string' && (
+                            <p key={textIndex} className={`break-words text-sm leading-7 whitespace-pre-wrap transition-colors sm:text-base ${textColor}`}>
+                                {text}
+                            </p>
+                        )
+                    ))}
+                </div>
+            ))}
+            {grammar.source_data?.url && (
+                <a href={grammar.source_data.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-blue-600 hover:underline">
+                    Sumber materi
+                </a>
+            )}
+        </section>
+    );
 
     return (
         <div className={`${cardBg} min-h-screen py-6 sm:py-8 transition-colors duration-300`}>
-            <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+            <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             {onClose ? (
                 <button onClick={onClose} className={`mb-6 inline-flex min-h-11 items-center font-black transition-all hover:text-blue-600 sm:mb-8 ${subTextColor}`}>
                     &larr; {backLabel}
                 </button>
-            ) : (
+            ) : !hasEditorialSections ? (
+                <Link href={backHref} className={`mb-3 inline-flex min-h-11 items-center font-black transition-all hover:text-blue-600 ${subTextColor}`}>
+                    &larr; {backLabel}
+                </Link>
+            ) : null}
+
+            {hasEditorialSections && (
                 <>
-                    {!hasEditorialSections && (
-                        <Link href={backHref} className={`mb-3 inline-flex min-h-11 items-center font-black transition-all hover:text-blue-600 ${subTextColor}`}>
+                    {!onClose && (
+                        <Link href={backHref} className={`mb-4 inline-flex min-h-10 items-center text-sm font-bold transition-colors hover:text-accent-blue ${subTextColor}`}>
                             &larr; {backLabel}
                         </Link>
                     )}
+                    <header className={`mb-7 rounded-2xl border p-5 shadow-sm sm:mb-9 sm:p-7 ${innerBorder} ${isDark ? 'bg-[#111116]' : 'bg-white'}`}>
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="rounded-full bg-blue-600 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white">
+                                    JLPT N{grammar.jlpt_level}
+                                </span>
+                                {grammar.source_data?.kelompok && (
+                                    <span className={`text-xs font-bold uppercase tracking-wide ${subTextColor}`}>
+                                        {grammar.source_data.kelompok}
+                                    </span>
+                                )}
+                            </div>
+                            <BookmarkButton type="bunpo" contentId={grammar.id} />
+                        </div>
+                        <h1 className={`mt-4 break-words font-japanese text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl ${textColor}`}>
+                            {grammar.title}
+                        </h1>
+                        <div className={`mt-5 inline-flex max-w-full flex-col gap-1 rounded-xl border-l-4 border-blue-600 px-4 py-3 ${isDark ? 'bg-blue-950/20' : 'bg-blue-50/70'}`}>
+                            <span className={`text-[10px] font-black uppercase tracking-widest ${subTextColor}`}>Arti / Struktur</span>
+                            <span className={`break-words text-xl font-black sm:text-2xl ${emphasisText}`}>
+                                {grammar.meaning || grammar.structure}
+                            </span>
+                        </div>
+                    </header>
                 </>
             )}
 
-            <article className={hasEditorialSections ? 'min-w-0 lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-12' : 'min-w-0'}>
+            <article className={hasEditorialSections ? 'min-w-0 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-10' : 'min-w-0'}>
                 {hasEditorialSections ? (
-                    <aside className="min-w-0 lg:sticky lg:top-24 lg:h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
-                        {!onClose && (
-                            <Link href={backHref} className={`mb-4 inline-flex min-h-10 items-center text-sm font-bold transition-colors hover:text-accent-blue ${subTextColor}`}>
-                                &larr; {backLabel}
-                            </Link>
-                        )}
-                        <div className={`min-w-0 border-b pb-5 ${innerBorder}`}>
-                            <div className="mb-4 flex min-w-0 flex-wrap items-center gap-3">
-                                <BookmarkButton type="bunpo" contentId={grammar.id} />
-                                <span className="bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg shadow-blue-500/10 transition-colors">
-                                    JLPT N{grammar.jlpt_level}
-                                </span>
+                    <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+                        <nav aria-label="Navigasi materi belajar" className={`sticky top-16 z-30 -mx-4 border-y px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:rounded-2xl lg:border lg:p-4 ${isDark ? 'border-gray-800 bg-[#111116]/95 lg:bg-[#111116]' : 'border-gray-200 bg-white/95 lg:bg-white'}`}>
+                            <div className="hidden border-b border-[var(--border-color)] pb-3 lg:mb-2 lg:block">
+                                <p className={`text-[10px] font-black uppercase tracking-widest ${subTextColor}`}>Panduan belajar</p>
+                                <p className={`mt-1 text-sm font-bold ${textColor}`}>Di halaman ini</p>
                             </div>
-                            <h1 className={`mb-5 min-w-0 break-words font-japanese text-4xl font-black leading-tight tracking-tight transition-colors md:text-5xl lg:text-4xl ${textColor}`}>{grammar.title}</h1>
-                            {grammar.source_data?.kelompok && (
-                                <p className={`mb-3 text-xs font-black uppercase tracking-wide ${subTextColor}`}>
-                                    {grammar.source_data.kelompok}
-                                </p>
-                            )}
-                            <div className={`inline-block w-fit max-w-full min-w-0 break-words border-l-4 border-blue-600 py-2 pl-4 pr-3 ${isDark ? 'bg-blue-950/10' : 'bg-blue-50/70'}`}>
-                                <p className={`mb-1 text-[10px] font-black uppercase tracking-widest ${subTextColor}`}>Arti / Struktur</p>
-                                <p className={`break-words text-2xl font-black ${emphasisText}`}>
-                                    {grammar.meaning || grammar.structure}
-                                </p>
-                            </div>
-                        </div>
-                        <nav aria-label="Navigasi section" className="sticky top-16 z-30 -mx-4 mt-4 border-b border-[var(--border-color)] bg-[var(--background)]/90 px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:mt-5 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-                            <ul className="bunpo-section-nav-list flex gap-2 overflow-x-auto whitespace-nowrap py-2 text-sm lg:flex-col lg:gap-1 lg:overflow-visible lg:py-0">
-                                {sectionAnchors.map(({ id, label }) => (
+                            <ul className="bunpo-section-nav-list flex gap-2 overflow-x-auto whitespace-nowrap py-2 text-sm lg:flex-col lg:gap-1 lg:overflow-y-auto lg:py-0">
+                                {sectionAnchors.filter(({ key }) => !key.startsWith('sourceSection:')).map(({ key, id, label }) => (
                                     <li key={id} className="shrink-0 lg:w-full">
-                                        {id === 'latihan-mini' ? (
+                                        {key === 'practiceLink' ? (
                                             <Link href="/practice" className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 py-2 font-semibold text-gray-600 no-underline transition-colors hover:bg-accent-blue/10 hover:text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 dark:text-gray-300 lg:w-full lg:rounded-lg">
                                                 {label}
                                             </Link>
                                         ) : (
-                                            <a href={`#${id}`} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 py-2 font-semibold text-gray-600 no-underline transition-colors hover:bg-accent-blue/10 hover:text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 dark:text-gray-300 lg:w-full lg:rounded-lg">
+                                            <a href={`#${id}`} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 py-2 font-semibold text-gray-600 no-underline transition-colors hover:bg-accent-blue/10 hover:text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 dark:text-gray-300 lg:w-full lg:whitespace-normal lg:rounded-lg lg:text-left">
                                                 {label}
                                             </a>
                                         )}
                                     </li>
                                 ))}
+                                {sourceSectionAnchors.length > 0 && (
+                                    <li className="hidden lg:block">
+                                        <details className="rounded-lg">
+                                            <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-gray-600 transition-colors hover:bg-accent-blue/10 hover:text-accent-blue dark:text-gray-300">
+                                                <span>Topik materi</span>
+                                                <span className="text-xs tabular-nums text-gray-400">{sourceSectionAnchors.length}</span>
+                                            </summary>
+                                            <ul className="ml-2 space-y-1 border-l border-[var(--border-color)] pl-2">
+                                                {sourceSectionAnchors.map(({ id, label }) => (
+                                                    <li key={id}>
+                                                        <a href={`#${id}`} className="flex min-h-9 items-center rounded-md px-2 py-1 text-xs leading-snug text-gray-600 transition-colors hover:bg-accent-blue/10 hover:text-accent-blue dark:text-gray-300">
+                                                            {label}
+                                                        </a>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </details>
+                                    </li>
+                                )}
                             </ul>
                         </nav>
                     </aside>
@@ -121,6 +195,9 @@ export default function BunpoDetailUI({
                         <div className="mb-5 flex min-w-0 flex-wrap items-center justify-between gap-3">
                             <h1 className={`min-w-0 flex-1 break-words font-japanese text-4xl font-black leading-tight tracking-tight transition-colors md:text-5xl ${textColor}`}>{grammar.title}</h1>
                             <div className="flex shrink-0 flex-row flex-wrap items-center gap-3">
+                                <Link href="/practice" className="inline-flex min-h-11 items-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-bold text-blue-700 transition-colors hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/30">
+                                    Latihan
+                                </Link>
                                 <BookmarkButton type="bunpo" contentId={grammar.id} />
                                 <span className="bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg shadow-blue-500/10 transition-colors">
                                     JLPT N{grammar.jlpt_level}
@@ -150,6 +227,7 @@ export default function BunpoDetailUI({
 
                 {hasEditorialSections ? (
                     <div className="min-w-0">
+                        {sourceMaterial}
                         {[
                             {
                                 key: 'mainFunction', title: 'Fungsi Utama · 主な機能',
@@ -223,32 +301,8 @@ export default function BunpoDetailUI({
                                     <p className={`break-words pb-1 pt-2 text-sm leading-relaxed ${subTextColor}`}>{item.a}</p>
                                 </details>)}</div>,
                             },
-                            {
-                                key: 'miniPractice', title: 'Latihan Soal Interaktif',
-                                content: () => (
-                                    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] p-5 sm:p-6">
-                                        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-xl text-blue-700 dark:bg-blue-900/30 dark:text-blue-200" aria-hidden="true">
-                                            🎯
-                                        </div>
-                                        <h3 className={`text-base font-bold sm:text-lg ${textColor}`}>Latihan Soal Interaktif</h3>
-                                        <p className={`mt-2 text-sm leading-relaxed ${subTextColor}`}>
-                                            Uji pemahaman pola ini lewat latihan yang mencatat progres dan akurasi kamu.
-                                        </p>
-                                        <Link
-                                            href="/practice"
-                                            className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-blue)] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)] focus-visible:ring-offset-2 sm:w-auto"
-                                        >
-                                            Mulai Latihan <span aria-hidden="true">→</span>
-                                        </Link>
-                                    </div>
-                                ),
-                            },
-                            {
-                                key: 'conceptMap', title: 'Peta Materi · 学習マップ',
-                                content: (value) => <ConceptMap nodes={value?.nodes || []} edges={value?.edges || []} summary={value?.summary || ''} />,
-                            },
                         ].map((item, index) => {
-                            if (item.key !== 'miniPractice' && !sectionHasContent(item.key)) return null;
+                            if (!sectionHasContent(item.key)) return null;
                             const sectionId = sectionAnchors.find(({ key }) => key === item.key)?.id;
                             return (
                             <section key={item.key} id={sectionId} aria-labelledby={`${sectionId}-heading`} className="min-w-0 scroll-mt-28 border-t border-[var(--border-color)] py-8 first:border-t-0 first:pt-0 sm:py-10">
@@ -263,28 +317,7 @@ export default function BunpoDetailUI({
                     </div>
                 ) : (
                     <>
-                {Array.isArray(sourceSections) && sourceSections.length > 0 && (
-                    <section className="mb-8 space-y-5">
-                        <h2 className={`break-words text-base font-black uppercase tracking-widest transition-colors sm:text-lg ${subTextColor}`}>Materi Lengkap</h2>
-                        {sourceSections.map((section, sectionIndex) => (
-                            <div key={`${section.judul}-${sectionIndex}`} className={`min-w-0 space-y-3 border-t pt-4 ${innerBorder}`}>
-                                <h3 className={`break-words text-base font-black transition-colors sm:text-lg ${textColor}`}>{section.judul}</h3>
-                                {Array.isArray(section.isi) && section.isi.map((text, textIndex) => (
-                                    typeof text === 'string' && (
-                                        <p key={textIndex} className={`break-words text-sm leading-relaxed whitespace-pre-wrap transition-colors sm:text-base ${textColor}`}>
-                                            {text}
-                                        </p>
-                                    )
-                                ))}
-                            </div>
-                        ))}
-                        {grammar.source_data?.url && (
-                            <a href={grammar.source_data.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-blue-600 hover:underline">
-                                Sumber materi
-                            </a>
-                        )}
-                    </section>
-                )}
+                {sourceMaterial}
 
                 {Array.isArray(grammar.sentences) && (grammar.sentences.length > 0 || !sourceSections?.length) && (
                     <div>
