@@ -423,7 +423,11 @@ class AdminBunpoCrudRouteTests(TestCase):
         self.assertEqual(response.status_code, 200, response.content)
         grammar.refresh_from_db()
         self.assertEqual(grammar.source_data, source_data)
-        detail_response = self.client.get(f'/api/admin/bunpo/{grammar.id}', secure=True, **headers)
+        detail_response = self.client.get(
+            f'/api/admin/bunpo/{grammar.id}',
+            secure=True,
+            **headers,
+        )
         self.assertEqual(detail_response.status_code, 200, detail_response.content)
         saved_example = detail_response.json()['source_data']['detail']['bagian'][0]['isi'][0]
         self.assertEqual(saved_example['expressions'][0]['id'], str(expression.id))

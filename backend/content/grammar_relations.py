@@ -1,5 +1,7 @@
 from django.db.models import prefetch_related_objects
 import re
+import unicodedata
+from functools import lru_cache
 from urllib.parse import quote
 from uuid import UUID
 
@@ -50,8 +52,16 @@ def _default_furigana(text, reading=None):
     if not isinstance(text, str) or not _KANJI_PATTERN.search(text) or _LATIN_PATTERN.search(text):
         return ''
 
-    from utils.kotoba_sync import generate_furigana
-    return generate_furigana(text)
+    return ''.join(
+        item.get('hira', '')
+        for item in _furigana_converter().convert(unicodedata.normalize('NFKC', text))
+    )
+
+
+@lru_cache(maxsize=1)
+def _furigana_converter():
+    import pykakasi
+    return pykakasi.kakasi()
 
 
 def _serialize_source_material(source_data):
