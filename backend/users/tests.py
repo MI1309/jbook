@@ -13,6 +13,47 @@ from users.services import build_password_reset_url, get_client_ip, request_pass
 from users.models import UserProfile
 
 
+class TokenRefreshApiTests(TestCase):
+	def setUp(self):
+		self.user = get_user_model().objects.create_user(
+			username="refresh-user",
+			password="refresh-password-123",
+		)
+		self.refresh = str(RefreshToken.for_user(self.user))
+
+	def test_refresh_returns_rotated_refresh_and_access_tokens(self):
+		response = self.client.post(
+			"/api/auth/token/refresh",
+			data=json.dumps({"refresh": self.refresh}),
+			content_type="application/json",
+			secure=True,
+		)
+
+		self.assertEqual(response.status_code, 200, response.content)
+		tokens = response.json()
+		self.assertTrue(tokens["access"])
+		self.assertTrue(tokens["refresh"])
+		self.assertNotEqual(tokens["refresh"], self.refresh)
+
+		user_response = self.client.get(
+			"/api/auth/me",
+			HTTP_AUTHORIZATION=f"Bearer {tokens['access']}",
+			secure=True,
+		)
+		self.assertEqual(user_response.status_code, 200, user_response.content)
+		self.assertEqual(user_response.json()["username"], self.user.username)
+
+	def test_refresh_rejects_invalid_token_without_server_error(self):
+		response = self.client.post(
+			"/api/auth/token/refresh",
+			data=json.dumps({"refresh": "invalid-token"}),
+			content_type="application/json",
+			secure=True,
+		)
+
+		self.assertEqual(response.status_code, 401, response.content)
+
+
 @override_settings(EMAIL_ENCRYPTION_KEY="test-email-encryption-key")
 class ProfileImageApiTests(TestCase):
 	def setUp(self):

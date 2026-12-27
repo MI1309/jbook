@@ -1,5 +1,7 @@
 from ninja import Router
 from ninja_jwt.tokens import RefreshToken
+from ninja_jwt.exceptions import TokenError
+from ninja_jwt.settings import api_settings
 from django.contrib.auth import authenticate, get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import F
@@ -47,6 +49,13 @@ class RegisterSchema(BaseModel):
 class LoginSchema(BaseModel):
     identifier: str = Field(..., min_length=1, max_length=255)
     password: str = Field(..., min_length=1)
+
+class TokenRefreshSchema(BaseModel):
+    refresh: str = Field(..., min_length=1)
+
+class TokenRefreshResponse(BaseModel):
+    access: str
+    refresh: Optional[str] = None
 
 
 class ProfileUpdateSchema(BaseModel):
@@ -151,6 +160,31 @@ def login(request, data: LoginSchema):
         
     tokens = get_tokens_for_user(user)
     return {**tokens, "user": serialize_user(user)}
+
+
+@router.post("/token/refresh", response=TokenRefreshResponse)
+@rate_limit(key='ip', rate='60/m')
+def refresh_token(request, data: TokenRefreshSchema):
+    try:
+        refresh = RefreshToken(data.refresh)
+    except TokenError as exc:
+        raise HttpError(401, "Refresh token tidak valid atau sudah kedaluwarsa.") from exc
+
+    response = {"access": str(refresh.access_token)}
+    if api_settings.ROTATE_REFRESH_TOKENS:
+        if api_settings.BLACKLIST_AFTER_ROTATION:
+            try:
+                refresh.blacklist()
+            except AttributeError:
+                pass
+
+        refresh.set_jti()
+        refresh.set_exp()
+        refresh.set_iat()
+        response["refresh"] = str(refresh)
+
+    return response
+
 
 @router.post("/google", response=AuthResponse)
 @rate_limit(key='ip', rate='20/h')  # Max 20 google auth per IP per jam
@@ -315,4 +349,3 @@ def password_reset_confirm(request, data: PasswordResetConfirmSchema):
         return {"message": "Password has been reset with the new password."}
     else:
         raise HttpError(400, "Reset link is invalid or has expired.")
-
