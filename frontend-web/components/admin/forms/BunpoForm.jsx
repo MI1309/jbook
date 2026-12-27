@@ -269,7 +269,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
         });
     };
     const materialSections = formData.source_data?.detail?.bagian || [];
-    const showMaterialTab = [4, 5].includes(Number(formData.jlpt_level));
+    const showMaterialTab = [2, 3, 4, 5].includes(Number(formData.jlpt_level));
 
     const tabHasContent = {
         basic: Boolean(formData.title.trim() && formData.structure.trim() && formData.explanation.trim()),
