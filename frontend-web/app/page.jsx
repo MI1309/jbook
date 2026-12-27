@@ -38,9 +38,19 @@ const quickSearches = ['水', 'たべる', 'ている', 'belajar'];
 const trustPoints = ['Gratis', 'Penjelasan bahasa Indonesia', 'Bisa diinstal di HP'];
 
 const levels = [5, 4, 3, 2, 1];
-const HERO_KANJI_CACHE_KEY = 'jbook:hero-kanji-pool:v2';
+const HERO_KANJI_CACHE_KEY = 'jbook:hero-kanji-pool:v3';
 const HERO_KANJI_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
 let heroKanjiPoolRequest = null;
+
+// Ditampilkan langsung saat halaman pertama kali dibuka, sebelum API merespons.
+// Ini membuat kartu hero tidak pernah kosong atau berhenti lama di tanda “…”.
+const fallbackKanjiByLevel = {
+    5: [{ character: '日', meaning: 'matahari; hari', onyomi: ['ニチ', 'ジツ'], kunyomi: ['ひ', '-び'], strokes: 4, jlpt_level: 5, examples: [{ word: '日本', reading: 'にほん', meaning: 'Jepang' }] }],
+    4: [{ character: '会', meaning: 'bertemu; pertemuan', onyomi: ['カイ', 'エ'], kunyomi: ['あ'], strokes: 6, jlpt_level: 4, examples: [{ word: '会社', reading: 'かいしゃ', meaning: 'perusahaan' }] }],
+    3: [{ character: '働', meaning: 'bekerja', onyomi: ['ドウ'], kunyomi: ['はたら'], strokes: 13, jlpt_level: 3, examples: [{ word: '働く', reading: 'はたらく', meaning: 'bekerja' }] }],
+    2: [{ character: '緒', meaning: 'awal; tali; rangkaian', onyomi: ['ショ', 'チョ'], kunyomi: ['お'], strokes: 14, jlpt_level: 2, examples: [{ word: '一緒', reading: 'いっしょ', meaning: 'bersama' }] }],
+    1: [{ character: '曖', meaning: 'remang-remang; samar', onyomi: ['アイ'], kunyomi: [], strokes: 17, jlpt_level: 1, examples: [{ word: '曖昧', reading: 'あいまい', meaning: 'samar; ambigu' }] }],
+};
 
 function readHeroKanjiPoolCache() {
     try {
@@ -60,12 +70,13 @@ function loadHeroKanjiPool() {
     if (cachedPool) return Promise.resolve(cachedPool);
     if (heroKanjiPoolRequest) return heroKanjiPoolRequest;
 
-    heroKanjiPoolRequest = Promise.all(levels.map(async (level) => {
-        const response = await getKanjiList({ level, limit: 3, page: 1, randomOrder: true });
-            return [level, response?.items || []];
-    }))
-        .then((levelEntries) => {
-            const itemsByLevel = Object.fromEntries(levelEntries);
+    // Muat satu level dulu agar kartu hero langsung cepat; level lain dimuat saat dipilih.
+    heroKanjiPoolRequest = getKanjiList({ level: 5, limit: 3, page: 1, randomOrder: true })
+        .then((response) => {
+            const itemsByLevel = {
+                ...fallbackKanjiByLevel,
+                5: response?.items?.length ? response.items : fallbackKanjiByLevel[5],
+            };
             try {
                 localStorage.setItem(HERO_KANJI_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), itemsByLevel }));
             } catch (error) {
@@ -124,8 +135,8 @@ function ResultGroup({ title, titleClass, children }) {
 
 function KanjiPreviewCard() {
     const [selectedLevel, setSelectedLevel] = useState(5);
-    const [kanjiPool, setKanjiPool] = useState(null);
-    const [kanji, setKanji] = useState(null);
+    const [kanjiPool, setKanjiPool] = useState(fallbackKanjiByLevel);
+    const [kanji, setKanji] = useState(fallbackKanjiByLevel[5][0]);
     const [loadError, setLoadError] = useState(false);
 
     useEffect(() => {
@@ -136,14 +147,41 @@ function KanjiPreviewCard() {
             })
             .catch((error) => {
                 console.error('Error fetching hero Kanji samples:', error);
-                setLoadError(true);
+                setLoadError(false);
             });
     }, []);
 
-    const selectLevel = (level) => {
+    const selectLevel = async (level) => {
         setSelectedLevel(level);
-        setKanji(pickRandomKanji(kanjiPool?.[level]));
         setLoadError(false);
+
+        const knownItems = kanjiPool?.[level];
+        const isFallbackOnly = knownItems?.length === 1
+            && knownItems[0]?.character === fallbackKanjiByLevel[level]?.[0]?.character;
+
+        if (!isFallbackOnly) {
+            setKanji(pickRandomKanji(knownItems));
+            return;
+        }
+
+        setKanji(fallbackKanjiByLevel[level][0]);
+        try {
+            const response = await getKanjiList({ level, limit: 3, page: 1, randomOrder: true });
+            if (response?.items?.length) {
+                setKanjiPool((current) => {
+                    const next = { ...current, [level]: response.items };
+                    try {
+                        localStorage.setItem(HERO_KANJI_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), itemsByLevel: next }));
+                    } catch (error) {
+                        console.warn('Could not update cached hero Kanji:', error);
+                    }
+                    return next;
+                });
+                setKanji(pickRandomKanji(response.items));
+            }
+        } catch (error) {
+            console.error(`Error fetching hero Kanji for N${level}:`, error);
+        }
     };
 
     const example = kanji?.examples?.find((item) => item?.word) || null;
@@ -369,7 +407,7 @@ export default function Home() {
                         </div>
                         <h1 className="mt-4 max-w-xl font-japanese text-3xl font-black leading-[1.15] sm:text-4xl xl:text-5xl">
                             Belajar Bahasa Jepang, Terstruktur dari Kana hingga{' '}
-                            <span className="whitespace-nowrap text-accent-blue">N3</span>
+                            <span className="whitespace-nowrap text-accent-blue">N1</span>
                         </h1>
                         <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-600 dark:text-gray-300">
                             Cari kanji, kosakata, dan pola tata bahasa dengan penjelasan bahasa Indonesia. Lanjutkan dengan latihan JLPT, game TTS, dan SRS di satu tempat.

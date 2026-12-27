@@ -18,7 +18,7 @@ export const learners = [
   {
     icon: BookMarked,
     title: 'Pembelajar JLPT',
-    description: 'Persiapan ujian lebih terarah. Latihan soal terstruktur dari N5 hingga N3 sesuai standar JLPT.',
+    description: 'Persiapan ujian lebih terarah. Latihan soal terstruktur dari N5 hingga N1 sesuai standar JLPT.',
   },
   {
     icon: UsersRound,

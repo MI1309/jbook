@@ -1,6 +1,7 @@
 from django.db.models import prefetch_related_objects
 import re
 from urllib.parse import quote
+from uuid import UUID
 
 
 _KANA_ROMAJI = {
@@ -30,6 +31,119 @@ _KANA_DIGRAPHS = {
     'じゃ': 'ja', 'じゅ': 'ju', 'じょ': 'jo', 'びゃ': 'bya', 'びゅ': 'byu', 'びょ': 'byo',
     'ぴゃ': 'pya', 'ぴゅ': 'pyu', 'ぴょ': 'pyo',
 }
+_KANJI_PATTERN = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
+_LATIN_PATTERN = re.compile(r'[A-Za-z]')
+
+
+def _normalize_uuid(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        return str(UUID(value))
+    except ValueError:
+        return None
+
+
+def _default_furigana(text, reading=None):
+    if isinstance(reading, str) and reading.strip():
+        return reading
+    if not isinstance(text, str) or not _KANJI_PATTERN.search(text) or _LATIN_PATTERN.search(text):
+        return ''
+
+    from utils.kotoba_sync import generate_furigana
+    return generate_furigana(text)
+
+
+def _serialize_source_material(source_data):
+    if not isinstance(source_data, dict):
+        return source_data, []
+
+    serialized_source = dict(source_data)
+    detail = source_data.get('detail') if isinstance(source_data.get('detail'), dict) else {}
+    section_key = 'bagian' if isinstance(detail.get('bagian'), list) else None
+    sections = detail.get('bagian') if section_key else source_data.get('bagian')
+    if not isinstance(sections, list):
+        return serialized_source, []
+
+    expression_ids = []
+    for section in sections:
+        if not isinstance(section, dict) or not isinstance(section.get('isi'), list):
+            continue
+        for content in section['isi']:
+            if isinstance(content, dict) and content.get('type') == 'example':
+                ids = content.get('expression_ids', [])
+                if isinstance(ids, list):
+                    expression_ids.extend(
+                        normalized_id
+                        for value in ids
+                        if (normalized_id := _normalize_uuid(value))
+                    )
+
+    from .models import Vocab, WordType
+    expressions = {
+        str(expression.id): {
+            'id': str(expression.id),
+            'word': expression.word,
+            'reading': expression.reading,
+            'meaning': expression.meaning,
+            'word_type': expression.word_type,
+        }
+        for expression in Vocab.objects.filter(id__in=expression_ids, word_type=WordType.EXPRESSION)
+    }
+    serialized_sections = []
+    furigana_sections = []
+    for section in sections:
+        if not isinstance(section, dict):
+            serialized_sections.append(section)
+            furigana_sections.append([])
+            continue
+        serialized_section = dict(section)
+        serialized_contents = []
+        furigana_content = []
+        for content in section.get('isi', []) if isinstance(section.get('isi'), list) else []:
+            if isinstance(content, str):
+                serialized_contents.append(content)
+                furigana_content.append(_default_furigana(content))
+                continue
+            if not isinstance(content, dict):
+                serialized_contents.append(content)
+                furigana_content.append('')
+                continue
+
+            item = dict(content)
+            if item.get('type') == 'example':
+                raw_ids = item.get('expression_ids', [])
+                ids = []
+                if isinstance(raw_ids, list):
+                    for value in raw_ids:
+                        normalized_id = _normalize_uuid(value)
+                        if normalized_id and normalized_id not in ids:
+                            ids.append(normalized_id)
+                item['expression_ids'] = ids
+                item['expressions'] = [expressions[expression_id] for expression_id in ids if expression_id in expressions]
+                reading = _default_furigana(item.get('jp'), item.get('reading'))
+                if reading:
+                    item['reading'] = reading
+                furigana_content.append(reading)
+            else:
+                item['type'] = 'text'
+                reading = _default_furigana(item.get('text'), item.get('reading'))
+                if reading:
+                    item['reading'] = reading
+                furigana_content.append(reading)
+            serialized_contents.append(item)
+
+        serialized_section['isi'] = serialized_contents
+        serialized_sections.append(serialized_section)
+        furigana_sections.append(furigana_content)
+
+    if section_key:
+        serialized_detail = dict(detail)
+        serialized_detail['bagian'] = serialized_sections
+        serialized_source['detail'] = serialized_detail
+    else:
+        serialized_source['bagian'] = serialized_sections
+    return serialized_source, furigana_sections
 
 
 def generate_bunpo_slug(title):
@@ -98,13 +212,31 @@ def serialize_grammar(grammar, include_source_data=False):
                 'expression_ids': [expression['id'] for expression in expressions],
                 'expressions': expressions,
             })
+            if include_source_data:
+                reading = _default_furigana(sentence.get('jp'), sentence.get('reading'))
+                if reading:
+                    sentence['reading'] = reading
             sentences.append(sentence)
     else:
         sentences = [dict(sentence) for sentence in legacy_sentences if isinstance(sentence, dict)]
+        if include_source_data:
+            for sentence in sentences:
+                reading = _default_furigana(sentence.get('jp') or sentence.get('ja'), sentence.get('reading'))
+                if reading:
+                    sentence['reading'] = reading
 
     sections = dict(grammar.sections) if isinstance(grammar.sections, dict) else None
     if sections is not None:
         sections.pop('miniPractice', None)
+        examples = sections.get('examples')
+        if include_source_data and isinstance(examples, list):
+            sections['examples'] = [
+                ({
+                    **example,
+                    **({'reading': reading} if (reading := _default_furigana(example.get('jp'), example.get('reading'))) else {}),
+                } if isinstance(example, dict) else example)
+                for example in examples
+            ]
     tags = grammar.tags if isinstance(grammar.tags, list) else []
     generated_slug = generate_bunpo_slug(grammar.title)
     source_id = grammar.source_data.get('id_materi') if isinstance(grammar.source_data, dict) else None
@@ -123,7 +255,9 @@ def serialize_grammar(grammar, include_source_data=False):
         'tags': [tag for tag in tags if isinstance(tag, str)],
     }
     if include_source_data:
-        serialized['source_data'] = grammar.source_data
+        source_data, source_furigana = _serialize_source_material(grammar.source_data)
+        serialized['source_data'] = source_data
+        serialized['source_furigana'] = source_furigana
     return serialized
 
 

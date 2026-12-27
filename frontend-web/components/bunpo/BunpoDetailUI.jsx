@@ -88,13 +88,43 @@ export default function BunpoDetailUI({
                             {section.judul}
                         </h3>
                     )}
-                    {Array.isArray(section.isi) && section.isi.map((text, textIndex) => (
-                        typeof text === 'string' && (
+                    {Array.isArray(section.isi) && section.isi.map((rawContent, textIndex) => {
+                        const content = typeof rawContent === 'string'
+                            ? { type: 'text', text: rawContent }
+                            : rawContent;
+                        if (!content || typeof content !== 'object') return null;
+                        const reading = content.reading || grammar.source_furigana?.[sectionIndex]?.[textIndex];
+                        if (content.type === 'example') {
+                            return (
+                                <div key={textIndex} className={`min-w-0 space-y-2 rounded-xl border-l-4 p-4 ${sentenceBg}`}>
+                                    <p className={`break-words text-base font-bold sm:text-lg ${textColor}`}>
+                                        {reading
+                                            ? <ruby>{content.jp}<rt className="furigana-text text-xs font-normal">{reading}</rt></ruby>
+                                            : content.jp}
+                                    </p>
+                                    {content.id && <p className={`break-words font-semibold ${textColor}`}>{content.id}</p>}
+                                    {content.expressions?.length > 0 && (
+                                        <div className="flex min-w-0 flex-wrap gap-2 pt-1">
+                                            {content.expressions.map((expression, expressionIndex) => {
+                                                const label = `${expression.word}${expression.meaning ? ` · ${expression.meaning}` : ''}`;
+                                                const className = `inline-flex min-h-9 max-w-full break-words items-center rounded-lg border px-3 py-1 text-sm font-bold ${expressionChip}`;
+                                                return expression.id
+                                                    ? <Link key={`${expression.id}-${expressionIndex}`} href={`/kotoba/${expression.id}`} className={className}>{label}</Link>
+                                                    : <span key={`${expression.word}-${expressionIndex}`} className={className}>{label}</span>;
+                                            })}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        }
+                        return (
                             <p key={textIndex} className={`break-words text-sm leading-7 whitespace-pre-wrap transition-colors sm:text-base ${textColor}`}>
-                                {text}
+                                {reading
+                                    ? <ruby>{content.text}<rt className="furigana-text text-xs font-normal">{reading}</rt></ruby>
+                                    : content.text}
                             </p>
-                        )
-                    ))}
+                        );
+                    })}
                 </div>
             ))}
         </section>
@@ -246,8 +276,11 @@ export default function BunpoDetailUI({
                             {
                                 key: 'examples', title: 'Contoh Kalimat · 例文',
                                 content: (items) => <div className="space-y-3">{items.map((example, index) => <div key={index} className={`min-w-0 break-words rounded-xl border-l-4 p-4 ${sentenceBg}`}>
-                                    <p className={`break-words text-lg font-bold ${textColor}`}>{example.jp}</p>
-                                    {example.reading && <p className={`furigana-text mt-1 break-words text-sm ${subTextColor}`}>{example.reading}</p>}
+                                    <p className={`break-words text-lg font-bold ${textColor}`}>
+                                        {example.reading
+                                            ? <ruby>{example.jp}<rt className="furigana-text text-xs font-normal">{example.reading}</rt></ruby>
+                                            : example.jp}
+                                    </p>
                                     <p className={`mt-2 break-words font-semibold ${textColor}`}>{example.id}</p>
                                     {example.expressions?.length > 0 && <div className="mt-3 flex min-w-0 flex-wrap gap-2">{example.expressions.map((expression, expressionIndex) => {
                                         const label = `${expression.word}${expression.meaning ? ` · ${expression.meaning}` : ''}`;
@@ -320,7 +353,11 @@ export default function BunpoDetailUI({
                         <div className="space-y-4">
                             {grammar.sentences.length > 0 ? grammar.sentences.map((sent, i) => (
                                 <div key={i} className={`min-w-0 break-words rounded-2xl border-l-4 p-4 transition-colors sm:p-5 ${sentenceBg}`}>
-                                    <p className={`mb-2 break-words text-lg font-bold transition-colors sm:text-xl ${textColor}`}>{sent.jp}</p>
+                                    <p className={`mb-2 break-words text-lg font-bold transition-colors sm:text-xl ${textColor}`}>
+                                        {sent.reading
+                                            ? <ruby>{sent.jp}<rt className="furigana-text text-xs font-normal">{sent.reading}</rt></ruby>
+                                            : sent.jp}
+                                    </p>
                                     <p className={`break-words font-bold italic ${subTextColor}`}>{sent.id}</p>
                                     {sent.expressions?.length > 0 && (
                                         <div className="mt-4 flex min-w-0 flex-wrap gap-2">

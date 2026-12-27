@@ -369,6 +369,86 @@ class AdminBunpoCrudRouteTests(TestCase):
         grammar.refresh_from_db()
         self.assertEqual(grammar.source_data['detail']['bagian'][0]['isi'], ['Isi'])
 
+    def test_material_example_expression_is_saved_and_returned(self):
+        admin = get_user_model().objects.create_user(username='bunpo-material-expression-admin', is_staff=True)
+        expression = Vocab.objects.create(
+            word='〜の一つ',
+            reading='no hitotsu',
+            meaning='salah satu',
+            word_type=WordType.EXPRESSION,
+            jlpt_level=4,
+        )
+        grammar = Grammar.objects.create(
+            title='Nの一つ',
+            structure='Nの一つ',
+            explanation='Penjelasan',
+            chapter=0,
+            jlpt_level=4,
+            sentences=[],
+        )
+        token = RefreshToken.for_user(admin).access_token
+        headers = {'HTTP_AUTHORIZATION': f'Bearer {token}'}
+        source_data = {
+            'kelompok': 'Ungkapan',
+            'detail': {
+                'bagian': [{
+                    'judul': 'Contoh',
+                    'isi': [{
+                        'type': 'example',
+                        'jp': '読書は趣味の一つです。',
+                        'reading': '',
+                        'id': 'Membaca adalah salah satu hobi.',
+                        'expression_ids': [str(expression.id)],
+                    }],
+                }],
+            },
+        }
+
+        response = self.client.put(
+            f'/api/admin/bunpo/{grammar.id}',
+            data=json.dumps({
+                'title': grammar.title,
+                'structure': grammar.structure,
+                'explanation': grammar.explanation,
+                'chapter': grammar.chapter,
+                'jlpt_level': grammar.jlpt_level,
+                'sentences': [],
+                'source_data': source_data,
+            }),
+            content_type='application/json',
+            secure=True,
+            **headers,
+        )
+
+        self.assertEqual(response.status_code, 200, response.content)
+        grammar.refresh_from_db()
+        self.assertEqual(grammar.source_data, source_data)
+        detail_response = self.client.get(f'/api/admin/bunpo/{grammar.id}', secure=True, **headers)
+        self.assertEqual(detail_response.status_code, 200, detail_response.content)
+        saved_example = detail_response.json()['source_data']['detail']['bagian'][0]['isi'][0]
+        self.assertEqual(saved_example['expressions'][0]['id'], str(expression.id))
+        self.assertTrue(saved_example['reading'])
+
+        source_data['detail']['bagian'][0]['isi'][0]['expression_ids'] = ['not-a-valid-uuid']
+        invalid_response = self.client.put(
+            f'/api/admin/bunpo/{grammar.id}',
+            data=json.dumps({
+                'title': grammar.title,
+                'structure': grammar.structure,
+                'explanation': grammar.explanation,
+                'chapter': grammar.chapter,
+                'jlpt_level': grammar.jlpt_level,
+                'sentences': [],
+                'source_data': source_data,
+            }),
+            content_type='application/json',
+            secure=True,
+            **headers,
+        )
+        self.assertEqual(invalid_response.status_code, 400)
+        grammar.refresh_from_db()
+        self.assertEqual(grammar.source_data['detail']['bagian'][0]['isi'][0]['expression_ids'], [str(expression.id)])
+
     def test_material_source_slug_survives_duplicate_pattern_and_title_edit(self):
         admin = get_user_model().objects.create_user(username='bunpo-material-slug-admin', is_staff=True)
         grammar = Grammar.objects.create(
@@ -924,12 +1004,40 @@ class GrammarExpressionRelationTests(TestCase):
         sentence.expressions.add(self.expression)
 
     def test_public_bunpo_detail_includes_linked_expression(self):
+        self.grammar.source_data = {
+            'detail': {
+                'bagian': [
+                    {
+                        'judul': 'Contoh',
+                        'isi': [
+                            '必死に練習した。',
+                            {
+                                'type': 'example',
+                                'jp': '読書は趣味の一つです。',
+                                'id': 'Membaca adalah salah satu hobi.',
+                                'expression_ids': [str(self.expression.id)],
+                            },
+                            'Belajar 日本語.',
+                        ],
+                    },
+                ],
+            },
+        }
+        self.grammar.save(update_fields=['source_data'])
+
         response = self.client.get(f'/api/content/bunpo/{self.grammar.id}', secure=True)
 
         self.assertEqual(response.status_code, 200)
         sentence = response.json()['sentences'][0]
         self.assertEqual(sentence['expression_ids'], [str(self.expression.id)])
         self.assertEqual(sentence['expressions'][0]['word'], self.expression.word)
+        self.assertTrue(sentence['reading'])
+        self.assertTrue(response.json()['source_furigana'][0][0])
+        self.assertTrue(response.json()['source_furigana'][0][1])
+        self.assertEqual(response.json()['source_furigana'][0][2], '')
+        material_example = response.json()['source_data']['detail']['bagian'][0]['isi'][1]
+        self.assertEqual(material_example['expressions'][0]['id'], str(self.expression.id))
+        self.assertTrue(material_example['reading'])
 
     def test_sentence_updates_replace_expression_relations(self):
         replacement = Vocab.objects.create(

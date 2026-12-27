@@ -29,6 +29,22 @@ function normalizeRows(value, fields) {
         : [];
 }
 
+function normalizeMaterialContent(value) {
+    if (typeof value === 'string') return { type: 'text', text: value };
+    const row = objectOrEmpty(value);
+    if (row.type === 'example') {
+        return {
+            ...row,
+            type: 'example',
+            jp: textValue(row.jp),
+            reading: textValue(row.reading),
+            id: textValue(row.id),
+            expressions: Array.isArray(row.expressions) ? row.expressions : [],
+        };
+    }
+    return { ...row, type: 'text', text: textValue(row.text) };
+}
+
 function normalizeSections(value) {
     let source = value;
     if (typeof source === 'string') {
@@ -90,9 +106,32 @@ function normalizeSourceData(value) {
                 return {
                     ...section,
                     judul: textValue(section.judul),
-                    isi: Array.isArray(section.isi) ? section.isi.map(textValue) : [],
+                    isi: Array.isArray(section.isi) ? section.isi.map(normalizeMaterialContent) : [],
                 };
             }),
+        },
+    };
+}
+
+function serializeSourceData(value) {
+    const sourceData = normalizeSourceData(value);
+    if (!sourceData) return null;
+    return {
+        ...sourceData,
+        detail: {
+            ...sourceData.detail,
+            bagian: sourceData.detail.bagian.map((section) => ({
+                ...section,
+                isi: section.isi.map((content) => content.type === 'example'
+                    ? {
+                        type: 'example',
+                        jp: content.jp,
+                        reading: content.reading,
+                        id: content.id,
+                        expression_ids: (content.expressions || []).map((expression) => expression.id),
+                    }
+                    : content.text),
+            })),
         },
     };
 }
@@ -215,9 +254,16 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
             const payload = {
                 ...formData,
                 sections: {},
+                source_data: serializeSourceData(formData.source_data),
                 chapter: formData.chapter === '' ? 0 : Number(formData.chapter),
                 jlpt_level: parseInt(formData.jlpt_level),
-                sentences: [],
+                sentences: formData.sentences.map((sentence) => ({
+                    jp: sentence.jp || '',
+                    reading: sentence.reading || '',
+                    id: sentence.id || '',
+                    level: sentence.level || '',
+                    expression_ids: (sentence.expressions || []).map((expression) => expression.id),
+                })),
             };
 
             const url = isNew
@@ -268,8 +314,17 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
             return { ...current, source_data: updater(sourceData) };
         });
     };
+    const updateMaterialContent = (sectionIndex, contentIndex, updater) => updateSourceData((sourceData) => ({
+        ...sourceData,
+        detail: {
+            ...sourceData.detail,
+            bagian: sourceData.detail.bagian.map((section, index) => index === sectionIndex
+                ? { ...section, isi: section.isi.map((content, itemIndex) => itemIndex === contentIndex ? updater(content) : content) }
+                : section),
+        },
+    }));
     const materialSections = formData.source_data?.detail?.bagian || [];
-    const showMaterialTab = [2, 3, 4, 5].includes(Number(formData.jlpt_level));
+    const showMaterialTab = [1, 2, 3, 4, 5].includes(Number(formData.jlpt_level));
 
     const tabHasContent = {
         basic: Boolean(formData.title.trim() && formData.structure.trim() && formData.explanation.trim()),
@@ -365,14 +420,13 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                             <select id="bunpo-level" className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--background)] p-3.5 text-sm text-[var(--foreground)] outline-none focus-visible:border-[var(--accent-blue)] focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)]/20" value={formData.jlpt_level} onChange={(e) => {
                                 const nextLevel = e.target.value;
                                 setFormData((current) => ({ ...current, jlpt_level: nextLevel }));
-                                if (Number(nextLevel) !== 5 && activeTab === 'material') setActiveTab('basic');
                             }}>
                                 {[5, 4, 3, 2, 1].map((level) => <option key={level} value={level}>N{level}</option>)}
                             </select>
                         </div>
                     </section>
 
-                    <section id="bunpo-panel-content" role="tabpanel" aria-labelledby="bunpo-tab-basic" hidden className="space-y-4">
+                    <section id="bunpo-panel-content" hidden className="space-y-4">
                     <div className="space-y-3">
                         <h2 className="text-base font-semibold text-[var(--foreground)]">Materi Terstruktur</h2>
                         <p className="text-sm text-[var(--foreground)]/55">Bagian yang tidak digunakan boleh dibiarkan kosong.</p>
@@ -414,7 +468,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                                                 />
                                             </label>
                                             <label className="space-y-1.5 text-xs font-medium text-[var(--foreground)]/70">
-                                                <span>Cara Baca</span>
+                                                <span>Furigana / Cara Baca</span>
                                                 <input
                                                     type="text"
                                                     className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--foreground)]"
@@ -424,6 +478,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                                                         sentences: current.sentences.map((item, itemIndex) => itemIndex === index ? { ...item, reading: event.target.value } : item),
                                                     }))}
                                                 />
+                                                <span className="block font-normal text-[var(--foreground)]/55">Dibuat otomatis jika dikosongkan.</span>
                                             </label>
                                             <label className="space-y-1.5 text-xs font-medium text-[var(--foreground)]/70 md:col-span-2">
                                                 <span>Terjemahan Indonesia</span>
@@ -560,7 +615,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                                         ...sourceData,
                                         detail: {
                                             ...sourceData.detail,
-                                            bagian: [...sourceData.detail.bagian, { tingkat: 'h2', judul: '', isi: [''] }],
+                                            bagian: [...sourceData.detail.bagian, { tingkat: 'h2', judul: '', isi: [{ type: 'text', text: '' }] }],
                                         },
                                     }))}
                                     className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--background)]"
@@ -609,25 +664,23 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                                     </div>
 
                                     <div className="space-y-3">
-                                        {(section.isi || []).map((text, textIndex) => (
-                                            <div key={`paragraph-${sectionIndex}-${textIndex}`} className="flex min-w-0 items-start gap-2">
-                                                <label className="min-w-0 flex-1 space-y-1.5">
-                                                    <span className="text-sm font-medium text-[var(--foreground)]">Isi {textIndex + 1}</span>
-                                                    <textarea
-                                                        rows={4}
-                                                        className="w-full resize-y rounded-lg border border-[var(--border-color)] bg-[var(--background)] p-3 text-sm leading-6 text-[var(--foreground)] outline-none focus-visible:border-[var(--accent-blue)]"
-                                                        value={text}
-                                                        onChange={(event) => updateSourceData((sourceData) => ({
-                                                            ...sourceData,
-                                                            detail: {
-                                                                ...sourceData.detail,
-                                                                bagian: sourceData.detail.bagian.map((item, index) => index === sectionIndex
-                                                                    ? { ...item, isi: item.isi.map((value, paragraphIndex) => paragraphIndex === textIndex ? event.target.value : value) }
-                                                                    : item),
-                                                            },
-                                                        }))}
-                                                    />
-                                                </label>
+                                        {(section.isi || []).map((content, textIndex) => (
+                                            <fieldset key={`paragraph-${sectionIndex}-${textIndex}`} className="min-w-0 space-y-3 rounded-lg border border-[var(--border-color)] p-3">
+                                                <legend className="px-1 text-xs font-semibold text-[var(--foreground)]/70">Isi {textIndex + 1}</legend>
+                                                <div className="flex items-end gap-2">
+                                                    <label className="min-w-0 flex-1 space-y-1.5">
+                                                        <span className="text-xs font-medium text-[var(--foreground)]/70">Jenis isi</span>
+                                                        <select
+                                                            className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--foreground)]"
+                                                            value={content.type}
+                                                            onChange={(event) => updateMaterialContent(sectionIndex, textIndex, () => event.target.value === 'example'
+                                                                ? { type: 'example', jp: '', reading: '', id: '', expressions: [] }
+                                                                : { type: 'text', text: '' })}
+                                                        >
+                                                            <option value="text">Teks biasa</option>
+                                                            <option value="example">Contoh kalimat</option>
+                                                        </select>
+                                                    </label>
                                                 <button
                                                     type="button"
                                                     aria-label={`Hapus isi ${textIndex + 1} dari topik ${sectionIndex + 1}`}
@@ -640,11 +693,59 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                                                                 : item),
                                                         },
                                                     }))}
-                                                    className="mt-7 inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30"
+                                                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30"
                                                 >
                                                     <Minus size={16} />
                                                 </button>
-                                            </div>
+                                                </div>
+                                                {content.type === 'example' ? (
+                                                    <div className="space-y-3">
+                                                        <label className="block space-y-1.5 text-xs font-medium text-[var(--foreground)]/70">
+                                                            <span>Kalimat Jepang</span>
+                                                            <input
+                                                                type="text"
+                                                                className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--foreground)]"
+                                                                value={content.jp}
+                                                                onChange={(event) => updateMaterialContent(sectionIndex, textIndex, (item) => ({ ...item, jp: event.target.value }))}
+                                                            />
+                                                        </label>
+                                                        <label className="block space-y-1.5 text-xs font-medium text-[var(--foreground)]/70">
+                                                            <span>Furigana / cara baca</span>
+                                                            <input
+                                                                type="text"
+                                                                className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--foreground)]"
+                                                                value={content.reading}
+                                                                onChange={(event) => updateMaterialContent(sectionIndex, textIndex, (item) => ({ ...item, reading: event.target.value }))}
+                                                            />
+                                                            <span className="block font-normal text-[var(--foreground)]/55">Dibuat otomatis jika dikosongkan.</span>
+                                                        </label>
+                                                        <label className="block space-y-1.5 text-xs font-medium text-[var(--foreground)]/70">
+                                                            <span>Terjemahan Indonesia</span>
+                                                            <textarea
+                                                                rows={2}
+                                                                className="w-full resize-y rounded-lg border border-[var(--border-color)] bg-[var(--background)] px-3 py-2.5 text-sm text-[var(--foreground)]"
+                                                                value={content.id}
+                                                                onChange={(event) => updateMaterialContent(sectionIndex, textIndex, (item) => ({ ...item, id: event.target.value }))}
+                                                            />
+                                                        </label>
+                                                        <ExpressionPicker
+                                                            selected={content.expressions || []}
+                                                            onChange={(expressions) => updateMaterialContent(sectionIndex, textIndex, (item) => ({ ...item, expressions }))}
+                                                        />
+                                                    </div>
+                                                ) : (
+                                                    <label className="block space-y-1.5">
+                                                        <span className="text-sm font-medium text-[var(--foreground)]">Teks isi</span>
+                                                        <textarea
+                                                            rows={4}
+                                                            className="w-full resize-y rounded-lg border border-[var(--border-color)] bg-[var(--background)] p-3 text-sm leading-6 text-[var(--foreground)] outline-none focus-visible:border-[var(--accent-blue)]"
+                                                            value={content.text}
+                                                            onChange={(event) => updateMaterialContent(sectionIndex, textIndex, (item) => ({ ...item, text: event.target.value }))}
+                                                        />
+                                                        <span className="block text-xs text-[var(--foreground)]/55">Furigana akan dibuat otomatis untuk teks Jepang.</span>
+                                                    </label>
+                                                )}
+                                            </fieldset>
                                         ))}
                                         <button
                                             type="button"
@@ -652,7 +753,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                                                 ...sourceData,
                                                 detail: {
                                                     ...sourceData.detail,
-                                                    bagian: sourceData.detail.bagian.map((item, index) => index === sectionIndex ? { ...item, isi: [...item.isi, ''] } : item),
+                                                    bagian: sourceData.detail.bagian.map((item, index) => index === sectionIndex ? { ...item, isi: [...item.isi, { type: 'text', text: '' }] } : item),
                                                 },
                                             }))}
                                             className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--border-color)] px-3 py-2 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--background)]"

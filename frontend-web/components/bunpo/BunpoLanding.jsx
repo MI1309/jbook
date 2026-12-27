@@ -178,7 +178,6 @@ export default function BunpoLanding({ patterns, catalogAvailable }) {
                                             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                                 <span className={`font-japanese text-2xl font-black ${item.accent}`}>{item.level.toUpperCase()}</span>
                                                 <h3 className="text-base font-bold text-foreground sm:text-lg">{item.title}</h3>
-                                                {item.beta && <span className="rounded border border-[var(--border-color)] bg-[var(--background)] px-2 py-0.5 text-[10px] font-bold text-gray-600 dark:text-gray-300">🔒 Beta</span>}
                                             </div>
                                             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-gray-300">{item.description}</p>
                                             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

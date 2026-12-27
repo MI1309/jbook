@@ -364,6 +364,7 @@ class GrammarSchema(Schema):
     jlpt_level: int = Field(..., ge=1, le=5)
     sentences: List[dict] = Field(default_factory=list)
     source_data: Optional[dict] = None
+    source_furigana: Optional[List[List[str]]] = None
     slug: Optional[str] = None
     sections: Optional[dict] = None
     tags: List[str] = Field(default_factory=list)

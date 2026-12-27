@@ -609,11 +609,51 @@ def _save_bunpo_sentences(grammar, sentences):
     grammar.save(update_fields=['sentences'])
 
 
+def _validate_material_expressions(source_data):
+    if not isinstance(source_data, dict):
+        return
+    detail = source_data.get('detail') if isinstance(source_data.get('detail'), dict) else {}
+    sections = detail.get('bagian')
+    if not isinstance(sections, list):
+        sections = source_data.get('bagian')
+    if not isinstance(sections, list):
+        return
+
+    expression_ids = []
+    for section in sections:
+        if not isinstance(section, dict) or not isinstance(section.get('isi'), list):
+            continue
+        for content in section['isi']:
+            if not isinstance(content, dict) or content.get('type') != 'example':
+                continue
+            ids = content.get('expression_ids', [])
+            if not isinstance(ids, list) or any(not isinstance(value, str) for value in ids):
+                raise HttpError(400, 'Relasi expression pada contoh kalimat tidak valid.')
+            expression_ids.extend(ids)
+
+    expression_ids = list(dict.fromkeys(expression_ids))
+    try:
+        parsed_ids = [UUID(expression_id) for expression_id in expression_ids]
+        valid_ids = {
+            str(expression_id)
+            for expression_id in Vocab.objects.filter(
+                id__in=parsed_ids,
+                word_type=WordType.EXPRESSION,
+            ).values_list('id', flat=True)
+        }
+    except (TypeError, ValueError):
+        raise HttpError(400, 'ID expression pada materi tidak valid.')
+    if set(expression_ids) != valid_ids:
+        raise HttpError(400, 'Semua relasi materi harus menunjuk ke kosakata bertipe expression.')
+
+
 def _create_or_update_bunpo(grammar, payload):
     data = payload.dict()
     data['sections'] = {}
     if 'source_data' not in payload.model_fields_set:
         data.pop('source_data', None)
+    else:
+        _validate_material_expressions(data.get('source_data'))
     if grammar is not None and 'title' in data and grammar.slug:
         old_slug = generate_bunpo_slug(grammar.title)
         source_id = grammar.source_data.get('id_materi') if isinstance(grammar.source_data, dict) else None
