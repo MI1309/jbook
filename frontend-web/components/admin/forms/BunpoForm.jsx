@@ -269,7 +269,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
         });
     };
     const materialSections = formData.source_data?.detail?.bagian || [];
-    const showN5MaterialTab = Number(formData.jlpt_level) === 5;
+    const showMaterialTab = [4, 5].includes(Number(formData.jlpt_level));
 
     const tabHasContent = {
         basic: Boolean(formData.title.trim() && formData.structure.trim() && formData.explanation.trim()),
@@ -278,7 +278,7 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
 
     const tabs = [
         ['basic', 'Dasar'],
-        ...(showN5MaterialTab ? [['material', 'Materi']] : []),
+        ...(showMaterialTab ? [['material', 'Materi']] : []),
     ];
     const basicErrors = [
         !formData.title.trim() && 'Judul',
@@ -534,11 +534,11 @@ export default function BunpoForm({ id, isNew: isNewRoute = false }) {
                         id="bunpo-panel-material"
                         role="tabpanel"
                         aria-labelledby="bunpo-tab-material"
-                        hidden={activeTab !== 'material' || !showN5MaterialTab}
+                        hidden={activeTab !== 'material' || !showMaterialTab}
                         className="space-y-6"
                     >
                         <div className="space-y-1">
-                            <h2 className="text-base font-semibold text-[var(--foreground)]">Materi detail N5</h2>
+                            <h2 className="text-base font-semibold text-[var(--foreground)]">Materi detail</h2>
                             <p className="text-sm text-[var(--foreground)]/55">Judul materi tampil di detail Bunpo. Judul setiap topik menjadi tautan navigasi, dan isi ditampilkan di bawahnya.</p>
                         </div>
                         <label className="block space-y-1.5">

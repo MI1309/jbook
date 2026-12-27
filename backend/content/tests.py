@@ -369,6 +369,44 @@ class AdminBunpoCrudRouteTests(TestCase):
         grammar.refresh_from_db()
         self.assertEqual(grammar.source_data['detail']['bagian'][0]['isi'], ['Isi'])
 
+    def test_material_source_slug_survives_duplicate_pattern_and_title_edit(self):
+        admin = get_user_model().objects.create_user(username='bunpo-material-slug-admin', is_staff=True)
+        grammar = Grammar.objects.create(
+            title='～そうです',
+            slug='soudesu-0211',
+            structure='～そうです',
+            explanation='Katanya / kabar',
+            source_data={'id_materi': '0211', 'detail': {'bagian': []}},
+            chapter=0,
+            jlpt_level=4,
+            sentences=[],
+        )
+        headers = {'HTTP_AUTHORIZATION': f'Bearer {RefreshToken.for_user(admin).access_token}'}
+        detail_url = f'/api/admin/bunpo/{grammar.id}'
+
+        detail_response = self.client.get(detail_url, secure=True, **headers)
+        self.assertEqual(detail_response.status_code, 200, detail_response.content)
+        self.assertEqual(detail_response.json()['slug'], 'soudesu-0211')
+
+        update_response = self.client.put(
+            detail_url,
+            data=json.dumps({
+                'title': '～そうでした',
+                'structure': grammar.structure,
+                'explanation': grammar.explanation,
+                'chapter': 0,
+                'jlpt_level': 4,
+                'sentences': [],
+            }),
+            content_type='application/json',
+            secure=True,
+            **headers,
+        )
+        self.assertEqual(update_response.status_code, 200, update_response.content)
+        grammar.refresh_from_db()
+        self.assertEqual(grammar.slug, 'soudeshita-0211')
+        self.assertEqual(update_response.json()['slug'], 'soudeshita-0211')
+
 
 class AdminKanjiCrudRouteTests(TestCase):
     def test_create_read_update_delete(self):

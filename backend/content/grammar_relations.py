@@ -106,6 +106,9 @@ def serialize_grammar(grammar, include_source_data=False):
     if sections is not None:
         sections.pop('miniPractice', None)
     tags = grammar.tags if isinstance(grammar.tags, list) else []
+    generated_slug = generate_bunpo_slug(grammar.title)
+    source_id = grammar.source_data.get('id_materi') if isinstance(grammar.source_data, dict) else None
+    material_slug = f'{generated_slug}-{source_id}' if generated_slug and source_id else None
 
     serialized = {
         'id': grammar.id,
@@ -115,7 +118,7 @@ def serialize_grammar(grammar, include_source_data=False):
         'chapter': grammar.chapter,
         'jlpt_level': grammar.jlpt_level,
         'sentences': sentences,
-        'slug': generate_bunpo_slug(grammar.title),
+        'slug': grammar.slug if material_slug and grammar.slug == material_slug else generated_slug,
         'sections': sections,
         'tags': [tag for tag in tags if isinstance(tag, str)],
     }

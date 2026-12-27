@@ -18,7 +18,7 @@ from django.http import HttpResponse
 from django.conf import settings
 from .models import Kanji, Grammar, GrammarSentence, Blog, JLPTLevel, Vocab, WordType, Particle, Announcement, ChangelogRelease, MediaAttachment, FeatureSetting
 from users.models import TTSPointSession
-from .grammar_relations import serialize_grammar, serialize_grammars
+from .grammar_relations import generate_bunpo_slug, serialize_grammar, serialize_grammars
 from users.api import AuthBearer
 from core.decorators import rate_limit
 from django.db import transaction
@@ -614,6 +614,14 @@ def _create_or_update_bunpo(grammar, payload):
     data['sections'] = {}
     if 'source_data' not in payload.model_fields_set:
         data.pop('source_data', None)
+    if grammar is not None and 'title' in data and grammar.slug:
+        old_slug = generate_bunpo_slug(grammar.title)
+        source_id = grammar.source_data.get('id_materi') if isinstance(grammar.source_data, dict) else None
+        new_slug = generate_bunpo_slug(data['title'])
+        if old_slug and grammar.slug == old_slug and new_slug:
+            data['slug'] = new_slug
+        elif old_slug and source_id and grammar.slug == f'{old_slug}-{source_id}' and new_slug:
+            data['slug'] = f'{new_slug}-{source_id}'
     sentences = data.pop('sentences', [])
     if grammar is None:
         grammar = Grammar.objects.create(sentences=[], **data)
