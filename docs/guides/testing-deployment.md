@@ -175,6 +175,14 @@ Contoh deployment ke **PythonAnywhere** (hosting Django yang ramah pemula)!
 
 ---
 
+### Backend Django di Vercel
+
+Backend Django dapat dideploy sebagai Python Function terpisah dari frontend Next.js. Buat project Vercel baru dari repository yang sama dan set **Root Directory** ke `backend`. Sebelum memakai **Import .env**, pastikan `SECRET_KEY` dan `EMAIL_ENCRYPTION_KEY` berasal dari konfigurasi production yang sama dengan backend sumber; key lokal yang berbeda dapat membuat token pengguna tidak valid dan email tersimpan tidak dapat didekripsi. Simpan file impor dengan permission privat, jangan commit/bagikan, dan pilih environment **Production saja** jika `DATABASE_URL` menunjuk Neon production. Preview deployments harus memakai branch Neon non-production dan secret environment terpisah.
+
+Vercel menyediakan `VERCEL_URL` dan `VERCEL_PROJECT_PRODUCTION_URL`; settings Django memasukkan host tersebut ke `ALLOWED_HOSTS` dan menggunakan domain production untuk `BACKEND_URL`. Setelah deployment, uji `https://<domain-backend>/api/ping`. Jangan alihkan frontend atau matikan backend lama sebelum endpoint, login, dan materi berhasil diuji. File upload/media dan cache lokal perlu storage/cache eksternal; filesystem function tidak persisten.
+
+---
+
 ### 🗄️ Langkah 3: Setup Database Production
 Untuk penggunaan production dengan banyak write bersamaan, gunakan database managed yang didukung hosting/deployment kamu dan isi `DATABASE_URL`. Jika memakai SQLite untuk deployment kecil, pastikan direktori dan file database writable serta lakukan backup berkala. PostgreSQL menegakkan batas panjang `CharField` yang SQLite tidak selalu tegakkan; jalankan migrasi skema terbaru dan verifikasi data lama sebelum mengalihkan aplikasi.
 1. Buat database pada provider yang dipilih dan salin URL koneksi ke `DATABASE_URL` pada `.env`.

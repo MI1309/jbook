@@ -41,8 +41,11 @@ def _require_env(name, default=None, dev_default=None):
     if DEBUG and dev_default is not None:
         return dev_default
     if default is None:
-        print(f"[FATAL] Required environment variable '{name}' is not set. "
-              f"Please configure it via environment or .env file.")
+        print(
+            f"[FATAL] Required environment variable '{name}' is not set. "
+            "Please configure it via environment or .env file.",
+            file=sys.stderr,
+        )
         sys.exit(1)
     return default
 
@@ -76,6 +79,13 @@ ALLOWED_HOSTS = [
     h.strip() for h in os.environ.get("ALLOWED_HOSTS", _ALLOWED_HOSTS_DEFAULT).split(",")
     if h.strip()
 ]
+for vercel_host in (
+    os.environ.get("VERCEL_URL", ""),
+    os.environ.get("VERCEL_BRANCH_URL", ""),
+    os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", ""),
+):
+    if vercel_host and vercel_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(vercel_host)
 if not DEBUG and (not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS):
     raise ValueError("Production ALLOWED_HOSTS must be a non-empty explicit host list")
 
@@ -212,7 +222,10 @@ else:
         }
     }
     if not DEBUG:
-        print("[WARNING] DATABASE_URL is unset; production is using SQLite")
+        print(
+            "[WARNING] DATABASE_URL is unset; production is using SQLite",
+            file=sys.stderr,
+        )
 
 
 # ===============================
@@ -299,9 +312,15 @@ EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_CONFIGURED = bool(EMAIL_HOST_USER and EMAIL_HOST_PASSWORD)
 if not DEBUG and EMAIL_BACKEND.endswith("smtp.EmailBackend") and not EMAIL_CONFIGURED:
-    print("[WARNING] SMTP credentials are missing; password-reset emails are disabled")
+    print(
+        "[WARNING] SMTP credentials are missing; password-reset emails are disabled",
+        file=sys.stderr,
+    )
 if not DEBUG and not GOOGLE_CLIENT_ID:
-    print("[WARNING] GOOGLE_CLIENT_ID is missing; Google sign-in is disabled")
+    print(
+        "[WARNING] GOOGLE_CLIENT_ID is missing; Google sign-in is disabled",
+        file=sys.stderr,
+    )
 
 DEFAULT_FROM_EMAIL = (
     os.environ.get("DEFAULT_FROM_EMAIL")
@@ -310,7 +329,13 @@ DEFAULT_FROM_EMAIL = (
 )
 
 FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000" if DEBUG else "https://jbook-five.vercel.app")
-BACKEND_URL = os.environ.get("BACKEND_URL", "http://localhost:8000" if DEBUG else "https://japan.pythonanywhere.com")
+_VERCEL_PRODUCTION_URL = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "").strip()
+_BACKEND_URL_DEFAULT = (
+    "http://localhost:8000" if DEBUG else
+    f"https://{_VERCEL_PRODUCTION_URL}" if _VERCEL_PRODUCTION_URL else
+    "https://japan.pythonanywhere.com"
+)
+BACKEND_URL = os.environ.get("BACKEND_URL", _BACKEND_URL_DEFAULT)
 
 
 # ===============================
