@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { toHiragana, toKatakana } from 'wanakana';
 import { hasKanji } from '@/lib/utils';
-import { resolveContentId } from '@/lib/api';
+import { API_URL, resolveContentId } from '@/lib/api';
 import KanjiStrokeViewer from './KanjiStrokeViewer';
 import InteractiveStrokeCanvas from './InteractiveStrokeCanvas';
 import { useAuth } from '@/context/AuthContext';
@@ -84,9 +84,8 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
         if (!confirm('Hapus Kanji ini? Tindakan ini tidak bisa dibatalkan.')) return;
         setDeleting(true);
         try {
-            const baseUrl = (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
             const token = Cookies.get('access_token');
-            const res = await fetch(`${baseUrl}/content/kanji/${kanji.id}`, {
+            const res = await fetch(`${API_URL}/content/kanji/${kanji.id}`, {
                 method: 'DELETE',
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -113,10 +112,9 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
 
         setSaving(true);
         try {
-            const baseUrl = (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api').replace(/\/$/, '');
             const token = Cookies.get('access_token');
 
-            const res = await fetch(`${baseUrl}/content/kanji/${kanji.id}`, {
+            const res = await fetch(`${API_URL}/content/kanji/${kanji.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

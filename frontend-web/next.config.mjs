@@ -60,7 +60,7 @@ const nextConfig = {
     },
     async rewrites() {
         if (process.env.NODE_ENV !== "development") return [];
-        const apiTarget = process.env.API_PROXY_TARGET || "https://japan.pythonanywhere.com/api";
+        const apiTarget = process.env.API_PROXY_TARGET || "https://jbook-be.vercel.app/api";
         return [
             {
                 source: "/backend-api/:path*",

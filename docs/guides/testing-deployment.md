@@ -179,7 +179,7 @@ Contoh deployment ke **PythonAnywhere** (hosting Django yang ramah pemula)!
 
 Backend Django dapat dideploy sebagai Python Function terpisah dari frontend Next.js. Buat project Vercel baru dari repository yang sama dan set **Root Directory** ke `backend`. Sebelum memakai **Import .env**, pastikan `SECRET_KEY` dan `EMAIL_ENCRYPTION_KEY` berasal dari konfigurasi production yang sama dengan backend sumber; key lokal yang berbeda dapat membuat token pengguna tidak valid dan email tersimpan tidak dapat didekripsi. Simpan file impor dengan permission privat, jangan commit/bagikan, dan pilih environment **Production saja** jika `DATABASE_URL` menunjuk Neon production. Preview deployments harus memakai branch Neon non-production dan secret environment terpisah.
 
-Vercel menyediakan `VERCEL_URL` dan `VERCEL_PROJECT_PRODUCTION_URL`; settings Django memasukkan host tersebut ke `ALLOWED_HOSTS` dan menggunakan domain production untuk `BACKEND_URL`. Cache file Django secara otomatis memakai `/tmp/django_cache` di Vercel karena filesystem deployment bersifat read-only. Isi `CACHE_DIR` hanya jika ingin mengganti lokasi tersebut dan pastikan lokasinya writable. Cache `/tmp` bersifat sementara dan terpisah per instance, jadi bukan penyimpanan bersama untuk rate limit global atau data OTP yang harus bertahan lintas instance; gunakan cache terkelola bersama jika kebutuhan tersebut muncul. File upload/media juga perlu storage eksternal. Setelah deployment, uji `https://<domain-backend>/api/ping` dan endpoint materi sebelum mengalihkan frontend atau mematikan backend lama.
+Vercel menyediakan `VERCEL_URL` dan `VERCEL_PROJECT_PRODUCTION_URL`; settings Django memasukkan host tersebut ke `ALLOWED_HOSTS` dan menggunakan domain production untuk `BACKEND_URL`. Untuk mengirim email reset password, set `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USE_TLS`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, dan `DEFAULT_FROM_EMAIL` sebagai environment variables Production pada project backend. Untuk Gmail, gunakan App Password, bukan password login Gmail. Tanpa dua kredensial SMTP, endpoint reset akan melaporkan bahwa email tidak terkirim. Cache file Django secara otomatis memakai `/tmp/django_cache` di Vercel karena filesystem deployment bersifat read-only. Isi `CACHE_DIR` hanya jika ingin mengganti lokasi tersebut dan pastikan lokasinya writable. Cache `/tmp` bersifat sementara dan terpisah per instance, jadi bukan penyimpanan bersama untuk rate limit global atau data OTP yang harus bertahan lintas instance; gunakan cache terkelola bersama jika kebutuhan tersebut muncul. File upload/media juga perlu storage eksternal. Setelah deployment, uji `https://<domain-backend>/api/ping` dan endpoint materi sebelum mengalihkan frontend atau mematikan backend lama.
 
 ---
 
@@ -254,9 +254,10 @@ Deploy ke **Vercel** (mudah dan gratis untuk Next.js)!
 #### Langkah 1: Siapkan Environment Frontend
 1. Buat file `.env.production` di `frontend-web/`:
    ```env
-   NEXT_PUBLIC_API_URL=https://[username].pythonanywhere.com/api  # Ganti dengan URL backend kamu
+   NEXT_PUBLIC_API_URL=https://jbook-be.vercel.app/api
+   API_PROXY_TARGET=https://jbook-be.vercel.app/api
    ```
-2. Pastikan `NEXT_PUBLIC_` prefix untuk variabel yang bisa diakses di browser!
+2. Di Vercel, set kedua variabel tersebut pada project frontend untuk environment **Production**. Hapus atau ganti nilai lama yang menunjuk ke PythonAnywhere, lalu redeploy agar frontend dan rendering server memakai backend/database yang sama. `NEXT_PUBLIC_` dapat diakses browser; `API_PROXY_TARGET` adalah konfigurasi server-side.
 
 #### Langkah 2: Deploy ke Vercel (Cara Termudah!)
 1. Push kode kamu ke GitHub/GitLab/Bitbucket

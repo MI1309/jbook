@@ -33,6 +33,8 @@ export default function ForgotPasswordPage() {
             const res = await forgotPassword(email);
             if (!res.success) {
                 setError(res.error || 'Terjadi kesalahan. Silakan coba lagi.');
+            } else if (!res.email_sent) {
+                setError(res.message || 'Email reset belum berhasil dikirim. Silakan hubungi admin.');
             } else {
                 setSentTo(email);
                 if (res.reset_link) setDebugResetLink(res.reset_link);

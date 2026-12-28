@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { hasKanji, extractKanji, generateFuriganaMap } from '@/lib/utils';
-import { resolveContentId, getKanjiDetail } from '@/lib/api';
+import { API_URL, resolveContentId, getKanjiDetail } from '@/lib/api';
 import { getKanjiHref } from '@/lib/kanji-route';
 
 import { useTheme } from '@/context/ThemeContext';
@@ -105,18 +105,15 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
             if (uniqueKanjis.length === 0) return;
 
             try {
-                const baseUrl = (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api')
-                    .replace(/\/$/, '');
-
                 const fetchPromises = uniqueKanjis.map(async (char) => {
                     try {
                         const id = await resolveContentId('kanji', char);
                         if (id) {
-                            const res = await fetch(`${baseUrl}/content/kanji/${id}`);
+                            const res = await fetch(`${API_URL}/content/kanji/${id}`);
                             if (res.ok) return await res.json();
                         }
                         // Fallback langsung search by karakter
-                        const res = await fetch(`${baseUrl}/content/kanji?search=${encodeURIComponent(char)}&limit=1`);
+                        const res = await fetch(`${API_URL}/content/kanji?search=${encodeURIComponent(char)}&limit=1`);
                         if (res.ok) {
                             const data = await res.json();
                             return data.items?.[0] || null;
@@ -200,9 +197,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
         if (playing) return;
         setPlaying(true);
 
-        const baseUrl = (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api')
-            .replace(/\/$/, '');
-        const audioUrl = `${baseUrl}/content/vocab/${vocab.id}/audio`;
+        const audioUrl = `${API_URL}/content/vocab/${vocab.id}/audio`;
 
         const audio = new Audio(audioUrl);
         audio.onended = () => setPlaying(false);
@@ -276,11 +271,9 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
 
         setLoadingKanjis(prev => ({ ...prev, [char]: true }));
         try {
-            const baseUrl = (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api')
-                .replace(/\/$/, '');
             const id = await resolveContentId('kanji', char);
             if (id) {
-                const res = await fetch(`${baseUrl}/content/kanji/${id}`);
+                const res = await fetch(`${API_URL}/content/kanji/${id}`);
                 if (res.ok) {
                     const data = await res.json();
                     const svg = data?.svg_data || data?.kanjivg;
@@ -327,10 +320,8 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
         if (!confirm('Hapus Kotoba ini? Tindakan ini tidak bisa dibatalkan.')) return;
         setDeleting(true);
         try {
-            const baseUrl = (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api')
-                .replace(/\/$/, '');
             const token = Cookies.get('access_token');
-            const res = await fetch(`${baseUrl}/content/vocab/${vocab.id}`, {
+            const res = await fetch(`${API_URL}/content/vocab/${vocab.id}`, {
                 method: 'DELETE',
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -370,11 +361,9 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
 
         setSaving(true);
         try {
-            const baseUrl = (process.env.NEXT_PUBLIC_API_URL || 'https://japan.pythonanywhere.com/api')
-                .replace(/\/$/, '');
             const token = Cookies.get('access_token');
 
-            const res = await fetch(`${baseUrl}/content/vocab/${vocab.id}`, {
+            const res = await fetch(`${API_URL}/content/vocab/${vocab.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

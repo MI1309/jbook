@@ -36,7 +36,7 @@ Django Ninja API di PythonAnywhere
 Database yang dikonfigurasi backend
 ```
 
-Frontend web menggunakan `NEXT_PUBLIC_API_URL`, dengan fallback ke `https://japan.pythonanywhere.com/api`. API lokal berjalan di `http://localhost:8000/api`; halaman web lokal biasanya berjalan di `http://localhost:3000`.
+Frontend production menggunakan backend Django Vercel di `https://jbook-be.vercel.app/api`; pastikan `NEXT_PUBLIC_API_URL` dan `API_PROXY_TARGET` pada project Vercel frontend menunjuk ke URL tersebut. Untuk development, `NEXT_PUBLIC_API_URL` dapat menunjuk ke proxy Next.js `http://localhost:3000/backend-api`, dengan `API_PROXY_TARGET=http://localhost:8000/api` untuk backend Django lokal. PythonAnywhere masih bisa dipakai sebagai alternatif backend lama, tetapi jangan campur URL PythonAnywhere dan Vercel karena data dapat berasal dari database yang berbeda.
 
 ## 2. Struktur Kode dan Kepemilikan Modul
 
