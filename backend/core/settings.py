@@ -342,13 +342,16 @@ BACKEND_URL = os.environ.get("BACKEND_URL", _BACKEND_URL_DEFAULT)
 # CACHE (OTP RESET)
 # ===============================
 
-# Cache backend selection
-# Default to a file-based cache which is "shared" and satisfies django-ratelimit checks.
-# You can override via the CACHE_BACKEND environment variable (e.g., set to 'locmem' or 'filebased').
-CACHE_BACKEND = os.environ.get('CACHE_BACKEND', 'filebased')
+# Cache backend selection. Vercel's deployment filesystem is read-only; use its
+# writable temporary directory for the per-instance file cache there.
+CACHE_BACKEND = os.environ.get('CACHE_BACKEND', 'filebased').strip().lower()
+_DEFAULT_CACHE_DIR = (
+    '/tmp/django_cache' if os.environ.get('VERCEL')
+    else str(BASE_DIR / 'django_cache')
+)
 
 if CACHE_BACKEND == 'filebased':
-    CACHE_DIR = os.environ.get('CACHE_DIR') or str(BASE_DIR / 'django_cache')
+    CACHE_DIR = os.environ.get('CACHE_DIR') or _DEFAULT_CACHE_DIR
     os.makedirs(CACHE_DIR, exist_ok=True)
     CACHES = {
         'default': {
@@ -364,7 +367,7 @@ elif CACHE_BACKEND == 'locmem':
     }
 else:
     # Fallback: try filebased if unknown value provided
-    CACHE_DIR = str(BASE_DIR / 'django_cache')
+    CACHE_DIR = os.environ.get('CACHE_DIR') or _DEFAULT_CACHE_DIR
     os.makedirs(CACHE_DIR, exist_ok=True)
     CACHES = {
         'default': {
