@@ -868,8 +868,160 @@ body.hide-furigana .furigana-text {
   line-height: 0 !important;
 }
 
+.avatar-crop-stage {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(45deg, color-mix(in srgb, var(--surface-muted) 75%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, var(--surface-muted) 75%, transparent) 25%, transparent 25%),
+    var(--surface-raised);
+  background-position: 0 0, 8px 8px;
+  background-size: 16px 16px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.avatar-crop-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.avatar-crop-stage:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.avatar-crop-image {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  object-fit: cover;
+  user-select: none;
+}
+
+.avatar-crop-guide {
+  position: absolute;
+  inset: 0;
+  border: 2px solid color-mix(in srgb, var(--accent-contrast) 92%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 999px color-mix(in srgb, var(--text-primary) 48%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 35%, transparent);
+  pointer-events: none;
+}
+
 html.hide-furigana ruby {
   ruby-position: unset !important;
+}
+
+.contextual-help {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.contextual-help-trigger,
+.contextual-help-close {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.contextual-help-trigger {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+}
+
+.contextual-help-trigger svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.contextual-help-trigger:hover,
+.contextual-help-trigger[aria-expanded="true"] {
+  border-color: var(--accent-border);
+  background: var(--accent-surface);
+  color: var(--accent);
+}
+
+.contextual-help-panel {
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 0.5rem);
+  display: block;
+  width: min(18rem, calc(100vw - 2.5rem));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-overlay);
+  padding: 0.75rem;
+  color: var(--text-primary);
+  box-shadow: 0 16px 36px -18px color-mix(in srgb, var(--text-primary) 38%, transparent);
+}
+
+.contextual-help-panel-start {
+  left: 0;
+}
+
+.contextual-help-panel-end {
+  right: 0;
+}
+
+.contextual-help-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.contextual-help-heading strong {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.contextual-help-close {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+.contextual-help-close svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.contextual-help-copy {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.dashboard-shell .contextual-help-trigger,
+.dashboard-shell .contextual-help-close {
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .contextual-help-panel,
+  .contextual-help-panel-start,
+  .contextual-help-panel-end {
+    position: fixed;
+    right: 1rem;
+    left: 1rem;
+    top: auto;
+    bottom: 1rem;
+    width: auto;
+  }
 }
 
 .theme-transition,

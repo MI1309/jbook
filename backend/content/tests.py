@@ -867,6 +867,15 @@ class BunpoVisibilityTests(TestCase):
 
         self.assertEqual(response.status_code, 404)
 
+    def test_public_catalogue_rejects_common_scraping_user_agents(self):
+        response = self.client.get(
+            '/api/content/bunpo?limit=30&page=1',
+            secure=True,
+            HTTP_USER_AGENT='python-requests/2.31.0',
+        )
+
+        self.assertEqual(response.status_code, 403)
+
 
 class BunpoSourceDataTests(TestCase):
     def setUp(self):
@@ -922,7 +931,7 @@ class BunpoSourceDataTests(TestCase):
         self.assertFalse(Grammar.objects.filter(title='～ながら').exists())
         self.assertEqual(Grammar.objects.count(), 1)
 
-    def test_detail_api_returns_source_but_list_api_does_not(self):
+    def test_detail_api_hides_source_but_public_listing_does_not(self):
         grammar = Grammar.objects.create(
             title=self.source_record['pola'],
             structure=self.source_record['pola'],
@@ -936,7 +945,7 @@ class BunpoSourceDataTests(TestCase):
         listing = self.client.get('/api/content/bunpo?limit=30&page=1', secure=True)
 
         self.assertEqual(detail.status_code, 200)
-        self.assertEqual(detail.json()['source_data'], self.source_record)
+        self.assertNotIn('source_data', detail.json())
         self.assertEqual(listing.status_code, 200)
         self.assertIsNone(listing.json()['items'][0].get('source_data'))
 
@@ -1101,12 +1110,8 @@ class GrammarExpressionRelationTests(TestCase):
         self.assertEqual(sentence['expression_ids'], [str(self.expression.id)])
         self.assertEqual(sentence['expressions'][0]['word'], self.expression.word)
         self.assertTrue(sentence['reading'])
-        self.assertTrue(response.json()['source_furigana'][0][0])
-        self.assertTrue(response.json()['source_furigana'][0][1])
-        self.assertEqual(response.json()['source_furigana'][0][2], '')
-        material_example = response.json()['source_data']['detail']['bagian'][0]['isi'][1]
-        self.assertEqual(material_example['expressions'][0]['id'], str(self.expression.id))
-        self.assertTrue(material_example['reading'])
+        self.assertNotIn('source_data', response.json())
+        self.assertNotIn('source_furigana', response.json())
 
     def test_sentence_updates_replace_expression_relations(self):
         replacement = Vocab.objects.create(

@@ -7,35 +7,10 @@ import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { Camera, LoaderCircle, Trophy } from 'lucide-react';
 import AppMessage from '@/components/common/AppMessage';
+import AvatarCropModal from '@/components/profile/AvatarCropModal';
 
 const MAX_SOURCE_SIZE = 15 * 1024 * 1024;
 const MAX_AVATAR_SIZE = 1024 * 1024;
-
-async function compressAvatar(file) {
-    const image = await createImageBitmap(file);
-    const scale = Math.min(1, 512 / Math.max(image.width, image.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(image.width * scale));
-    canvas.height = Math.max(1, Math.round(image.height * scale));
-    const context = canvas.getContext('2d');
-    if (!context) {
-        image.close();
-        throw new Error('Browser tidak dapat memproses gambar ini.');
-    }
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    image.close();
-
-    const blob = await new Promise((resolve, reject) => {
-        canvas.toBlob((result) => {
-            if (result) resolve(result);
-            else reject(new Error('Gagal mengompres gambar.'));
-        }, 'image/webp', 0.8);
-    });
-    if (blob.type !== 'image/webp') throw new Error('Browser tidak mendukung kompresi WebP.');
-    if (blob.size > MAX_AVATAR_SIZE) throw new Error('Hasil kompresi masih lebih dari 1 MB. Pilih gambar yang lebih kecil.');
-
-    return new File([blob], `${file.name.replace(/\.[^.]+$/, '')}.webp`, { type: 'image/webp' });
-}
 
 export default function ProfilePage() {
     const { user, loading, updateProfile } = useAuth();
@@ -43,6 +18,8 @@ export default function ProfilePage() {
     const router = useRouter();
     const fileInputRef = useRef(null);
     const [uploading, setUploading] = useState(false);
+    const [cropFile, setCropFile] = useState(null);
+    const [cropOpen, setCropOpen] = useState(false);
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
     const dark = mounted && theme === 'dark';
@@ -53,7 +30,7 @@ export default function ProfilePage() {
         }
     }, [loading, user, router]);
 
-    const handleUpload = async (event) => {
+    const handleFileSelect = (event) => {
         const file = event.target.files?.[0];
         event.target.value = '';
         setMessage('');
@@ -69,16 +46,27 @@ export default function ProfilePage() {
             return;
         }
 
+        setCropFile(file);
+        setCropOpen(true);
+    };
+
+    const handleCroppedUpload = async (croppedFile) => {
         setUploading(true);
+        setError('');
         try {
-            const compressedFile = await compressAvatar(file);
+            if (croppedFile.size > MAX_AVATAR_SIZE) {
+                throw new Error('Hasil crop masih lebih dari 1 MB. Gunakan zoom atau gambar sumber yang lebih kecil.');
+            }
+
             const formData = new FormData();
-            formData.append('file', compressedFile);
+            formData.append('file', croppedFile);
             const response = await fetch('/api/profile/avatar', { method: 'POST', body: formData });
             const result = await response.json();
             if (!response.ok) throw new Error(result.error || 'Gagal mengunggah foto profil.');
 
             await updateProfile({ profile_image: result.url });
+            setCropOpen(false);
+            setCropFile(null);
             setMessage('Foto profil berhasil diperbarui.');
         } catch (uploadError) {
             setError(uploadError.message || 'Gagal mengunggah foto profil.');
@@ -120,7 +108,7 @@ export default function ProfilePage() {
                         {uploading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
                         {uploading ? 'Mengunggah...' : user.profile_image ? 'Ganti foto' : 'Unggah foto'}
                     </button>
-                    <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={handleUpload} className="sr-only" />
+                    <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={handleFileSelect} className="sr-only" />
                     <p className={`mt-2 text-xs ${dark ? 'text-gray-500' : 'text-gray-500'}`}>JPG, PNG, atau WebP. Foto diperkecil hingga 512 px dan dikompres maksimal 1 MB.</p>
                 </div>
             </section>
@@ -137,6 +125,18 @@ export default function ProfilePage() {
 
             {message && <AppMessage variant="success" className="mt-4">{message}</AppMessage>}
             {error && <AppMessage variant="warning" className="mt-4">{error}</AppMessage>}
+
+            <AvatarCropModal
+                file={cropFile}
+                open={cropOpen}
+                onCancel={() => {
+                    if (!uploading) {
+                        setCropOpen(false);
+                        setCropFile(null);
+                    }
+                }}
+                onSave={handleCroppedUpload}
+            />
         </main>
     );
 }

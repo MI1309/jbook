@@ -12,6 +12,7 @@ import { isFrontendRefreshExcluded } from '@/lib/frontend-refresh.mjs';
 export default function ClientShell({ children }) {
     const pathname = usePathname();
     const isAdminRoute = pathname?.startsWith('/admin');
+    const isDashboardRoute = pathname?.startsWith('/dashboard');
     const isAuthRoute = ['/login', '/register', '/forgot-password', '/reset-password'].includes(pathname);
     const useFrontendRefresh = !isFrontendRefreshExcluded(pathname);
 
@@ -58,8 +59,8 @@ export default function ClientShell({ children }) {
             {useFrontendRefresh && (
                 <a className="frontend-skip-link" href="#main-content">Lewati ke konten utama</a>
             )}
-            {!isAdminRoute && !isAuthRoute && <SakuraBackground />}
-            {!isAdminRoute && !isAuthRoute && <Navbar />}
+            {!isAdminRoute && !isDashboardRoute && !isAuthRoute && <SakuraBackground />}
+            {!isAdminRoute && !isDashboardRoute && !isAuthRoute && <Navbar />}
             <main
                 id={useFrontendRefresh ? 'main-content' : undefined}
                 tabIndex={useFrontendRefresh ? -1 : undefined}

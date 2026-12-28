@@ -11,7 +11,7 @@ from unittest.mock import patch
 from ninja_jwt.tokens import RefreshToken
 from users.privacy import email_lookup_digest
 from users.services import build_password_reset_url, get_client_ip, request_password_reset, send_reset_email
-from users.models import UserProfile
+from users.models import TTSPointSession, UserProfile
 
 
 class TokenRefreshApiTests(TestCase):
@@ -53,6 +53,68 @@ class TokenRefreshApiTests(TestCase):
 		)
 
 		self.assertEqual(response.status_code, 401, response.content)
+
+
+class TtsSessionResetApiTests(TestCase):
+	def setUp(self):
+		self.user = get_user_model().objects.create_user(
+			username="tts-reset-user",
+			password="tts-reset-password-123",
+			tts_points=100,
+		)
+		profile = self.user.profile
+		profile.total_tts_points = 100
+		profile.save(update_fields=["total_tts_points"])
+		self.token = str(RefreshToken.for_user(self.user).access_token)
+		self.headers = {"HTTP_AUTHORIZATION": f"Bearer {self.token}"}
+		self.session_id = "8a1d7d7f-ec9c-4ade-8962-ad86c3484cd1"
+
+	def test_hint_and_completion_points_are_reset_to_session_start(self):
+		hint_response = self.client.post(
+			"/api/auth/me/tts-points/deduct",
+			data=json.dumps({"points": 10, "reason": "hint", "session_id": self.session_id}),
+			content_type="application/json",
+			secure=True,
+			**self.headers,
+		)
+		self.assertEqual(hint_response.status_code, 200, hint_response.content)
+
+		claim_response = self.client.post(
+			"/api/auth/me/tts-points",
+			data=json.dumps({"session_id": self.session_id, "points": 35}),
+			content_type="application/json",
+			secure=True,
+			**self.headers,
+		)
+		self.assertEqual(claim_response.status_code, 200, claim_response.content)
+		self.assertEqual(claim_response.json()["tts_points"], 125)
+
+		reset_response = self.client.post(
+			"/api/auth/me/tts-points/reset-session",
+			data=json.dumps({"session_id": self.session_id}),
+			content_type="application/json",
+			secure=True,
+			**self.headers,
+		)
+		self.assertEqual(reset_response.status_code, 200, reset_response.content)
+		self.assertEqual(reset_response.json()["tts_points"], 100)
+
+		self.user.refresh_from_db()
+		self.user.profile.refresh_from_db()
+		self.assertEqual(self.user.profile.total_tts_points, 100)
+		self.assertFalse(TTSPointSession.objects.filter(session_id=self.session_id).exists())
+
+	def test_reset_is_idempotent_after_session_record_is_removed(self):
+		for _ in range(2):
+			response = self.client.post(
+				"/api/auth/me/tts-points/reset-session",
+				data=json.dumps({"session_id": self.session_id}),
+				content_type="application/json",
+				secure=True,
+				**self.headers,
+			)
+			self.assertEqual(response.status_code, 200, response.content)
+			self.assertEqual(response.json()["tts_points"], 100)
 
 
 @override_settings(EMAIL_ENCRYPTION_KEY="test-email-encryption-key")

@@ -37,7 +37,7 @@ export const useGameStore = create(
 
   startGame: async (level, mode = 'all') => {
     try {
-      const response = await getVocabList({ level, limit: 300, page: 1 });
+      const response = await getVocabList({ level, limit: 100, page: 1 });
       let kotobaList = response.items || [];
       let kanjiCharacters = null;
       const hiraganaChoiceBank = [...hiraganaGojuon, ...hiraganaDakuon, ...hiraganaYoon]
@@ -45,7 +45,7 @@ export const useGameStore = create(
         .filter(Boolean);
 
       if (mode === 'kanji') {
-        const kanjiResponse = await getKanjiList({ level, limit: 300, page: 1 });
+        const kanjiResponse = await getKanjiList({ level, limit: 100, page: 1 });
         kanjiCharacters = new Set(
           (kanjiResponse.items || [])
             .map(item => sanitizeCrosswordText(item.character))
@@ -61,7 +61,7 @@ export const useGameStore = create(
         for (let p = 1; p <= fetchDepth; p++) {
           if (p === 1) continue;
           try {
-            const res = await getVocabList({ level, limit: 300, page: p });
+            const res = await getVocabList({ level, limit: 100, page: p });
             if (res.items && res.items.length > 0) {
                kotobaList.push(...res.items);
               if (kotobaList.length >= minPoolSize) break;
@@ -383,7 +383,7 @@ export const useGameStore = create(
     if (!canUseGameScore && canUseAccountPoints) {
       if (deductPointsFn) {
         try {
-          const updatedUser = await deductPointsFn(HINT_COST, 'hint');
+          const updatedUser = await deductPointsFn(HINT_COST, 'hint', gameState.ttsSessionId);
           if (updatedUser) {
             set({
               gameState: {

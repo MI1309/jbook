@@ -12,6 +12,7 @@ import {
     refreshToken as refreshAuthToken,
     register as registerRequest,
     requestPasswordReset,
+    resetTtsSession as resetTtsSessionRequest,
     updateProfile as updateProfileRequest,
 } from '@/lib/auth-api';
 
@@ -219,11 +220,20 @@ export function AuthProvider({ children }) {
         return data;
     };
 
-    const deductTtsPoints = async (points, reason = 'hint') => {
+    const deductTtsPoints = async (points, reason = 'hint', sessionId) => {
         const token = Cookies.get('access_token');
         if (!token) throw new Error('Sesi login tidak ditemukan. Silakan masuk kembali.');
 
-        const data = await deductTtsPointsRequest(token, points, reason);
+        const data = await deductTtsPointsRequest(token, points, reason, sessionId);
+        setUser(data);
+        return data;
+    };
+
+    const resetTtsSession = async (sessionId) => {
+        const token = Cookies.get('access_token');
+        if (!token) throw new Error('Sesi login tidak ditemukan. Silakan masuk kembali.');
+
+        const data = await resetTtsSessionRequest(token, sessionId);
         setUser(data);
         return data;
     };
@@ -244,7 +254,7 @@ export function AuthProvider({ children }) {
         <AuthContext.Provider value={{
             user, loading,
             login, register,
-            logout, forgotPassword, resetPassword, updateProfile, claimTtsPoints, deductTtsPoints,
+            logout, forgotPassword, resetPassword, updateProfile, claimTtsPoints, deductTtsPoints, resetTtsSession,
             authenticatedFetch,
         }}>
             {children}

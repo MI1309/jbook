@@ -1,5 +1,5 @@
 import { toHiragana, toRomaji } from 'wanakana';
-import { API_URL, getVocabDetail, getVocabList } from '@/lib/api';
+import { getVocabDetail, getVocabList } from '@/lib/api';
 
 function normalizeAscii(value) {
     return String(value || '')
@@ -62,7 +62,7 @@ export async function findKotoba(routeValue, levelNumber = null) {
             const result = await getVocabList({
                 search: searchTerm,
                 level: levelNumber || undefined,
-                limit: 300,
+                limit: 100,
                 page: 1,
             });
             candidates = result?.items || [];

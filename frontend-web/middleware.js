@@ -12,6 +12,24 @@ export function middleware(request) {
     const bypassSecret = process.env.MAINTENANCE_BYPASS_TOKEN || 'jbook-admin';
 
     // 1. Handle Admin Bypass via Query Parameter (?bypass=secret or ?bypass=clear)
+    const automationUserAgent = /(?:curl|wget|python-requests|httpx|scrapy|aiohttp|go-http-client|node-fetch|undici|axios|postman|headlesschrome|phantomjs|libwww-perl)/i;
+    const userAgent = request.headers.get('user-agent') || '';
+    const isCatalogueRoute =
+        pathname.startsWith('/api/content/') ||
+        /^\/kanji\/(?!$)/.test(pathname) ||
+        /^\/bunpo\/.+/.test(pathname) ||
+        /^\/kotoba\/[^/]+/.test(pathname);
+
+    if (isCatalogueRoute && (!userAgent || automationUserAgent.test(userAgent))) {
+        return NextResponse.json(
+            { error: 'Automated catalogue access is not allowed.' },
+            {
+                status: 403,
+                headers: { 'Cache-Control': 'no-store, max-age=0', 'X-Robots-Tag': 'noindex, nofollow' },
+            },
+        );
+    }
+
     const bypassParam = searchParams.get('bypass');
     if (bypassParam) {
         const cleanUrl = request.nextUrl.clone();
@@ -94,7 +112,12 @@ export function middleware(request) {
         }
     }
 
-    return NextResponse.next();
+    const response = NextResponse.next();
+    if (isCatalogueRoute) {
+        response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+        response.headers.set('Cache-Control', 'no-store, max-age=0');
+    }
+    return response;
 }
 
 export const config = {

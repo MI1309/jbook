@@ -109,7 +109,7 @@ export const findKanji = cache(async function findKanji(routeValue, levelNumber 
         const { items = [] } = await getKanjiList({
             search: searchTerm,
             level: levelNumber ?? undefined,
-            limit: 300,
+            limit: 100,
         });
         matchingKanji = matchInList(items);
     } catch (error) {
@@ -135,7 +135,7 @@ export const findKanji = cache(async function findKanji(routeValue, levelNumber 
         try {
             if (levelNumber != null) {
                 matchingKanji = await findKanjiInLevelPages(
-                    page => getKanjiList({ level: levelNumber, limit: 300, page }),
+                    page => getKanjiList({ level: levelNumber, limit: 100, page }),
                     levelNumber,
                     matchers,
                 );

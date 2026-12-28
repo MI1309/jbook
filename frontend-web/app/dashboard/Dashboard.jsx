@@ -5,6 +5,7 @@ import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { API_URL } from '@/lib/api';
+import ContextualHelp from '@/components/common/ContextualHelp';
 
 // --- INLINE SVG COMPONENTS (HARDCODED) ---
 const BaseIcon = ({ children, className = "h-5 w-5", ...props }) => (
@@ -98,12 +99,15 @@ const IconLock = (props) => (
 
 // --- COMPONENTS ---
 
-function Metric({ icon: Icon, label, value, detail, color, loading }) {
+function Metric({ icon: Icon, label, value, detail, color, loading, help }) {
     return (
         <div className="ui-card rounded-[var(--radius-lg)] p-5">
             <div className="flex items-start justify-between gap-3">
                 <div>
-                    <p className="text-sm font-medium text-[var(--text-muted)] dark:text-[var(--text-muted)]">{label}</p>
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] dark:text-[var(--text-muted)]">
+                        <span>{label}</span>
+                        {help && <ContextualHelp title={help.title} align="end">{help.body}</ContextualHelp>}
+                    </p>
                     <p className="mt-2 min-h-9 text-3xl font-semibold tabular-nums text-[var(--text-primary)] dark:text-[var(--text-primary)]">
                         {loading ? <span aria-hidden="true" className="block h-8 w-20 animate-pulse rounded-[var(--radius-sm)] bg-[var(--surface-muted)] dark:bg-[var(--surface-overlay)]" /> : value}
                     </p>
@@ -208,7 +212,12 @@ export default function Dashboard() {
                             <div className="ui-surface-muted flex w-full min-w-0 items-center gap-3 px-4 py-3 sm:min-w-64">
                                 <IconTrophy aria-hidden="true" className="h-6 w-6 text-[var(--warning)] dark:text-[var(--warning)]" />
                                 <div className="min-w-0 flex-1">
-                                    <p className="ui-text-muted text-xs">Total Poin TTS</p>
+                                    <p className="ui-text-muted flex items-center gap-1 text-xs">
+                                        <span>Total Poin TTS</span>
+                                        <ContextualHelp title="Apa itu TTS?" align="end">
+                                            TTS (Text-to-Speech) mengubah teks menjadi suara Jepang. Poin bertambah saat kamu memakai fitur suara dan permainan TTS.
+                                        </ContextualHelp>
+                                    </p>
                                     <p className="text-2xl font-semibold tabular-nums" aria-live="polite">{loading ? '—' : (stats?.total_tts_points ?? 0).toLocaleString('id-ID')}</p>
                                 </div>
                                 <div className="border-l border-[var(--ui-border)] pl-3">
@@ -221,7 +230,12 @@ export default function Dashboard() {
 
                     <section aria-label="Review hari ini" className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--success-border)] bg-[var(--success-surface)] p-5 sm:flex-row sm:items-center sm:justify-between dark:border-[var(--success-border)] dark:bg-[var(--success-surface)]">
                         <div>
-                            <p className="text-sm font-semibold text-[var(--success)] dark:text-[var(--success)]">Review Hari Ini</p>
+                            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--success)] dark:text-[var(--success)]">
+                                <span>Review Hari Ini</span>
+                                <ContextualHelp title="Apa itu review?">
+                                    Review adalah pengulangan kosakata dan materi yang sudah kamu pelajari. Tujuannya memperkuat ingatan sebelum materi terlupakan.
+                                </ContextualHelp>
+                            </p>
                             <p className="mt-1 text-sm text-[var(--success)] dark:text-[var(--success)]">
                                 {loading ? 'Menyiapkan antrean belajarmu…' : `${(stats?.due_today ?? 0).toLocaleString('id-ID')} kosakata jatuh tempo di koleksi.`}
                                 {' '}Antrean juga mempertimbangkan kesalahan dan bookmark.
@@ -246,6 +260,7 @@ export default function Dashboard() {
                             label="Sesi Game TTS"
                             value={(stats?.tts_games_played ?? 0).toLocaleString('id-ID')}
                             detail="sesi permainan tercatat"
+                            help={{ title: 'Apa itu sesi Game TTS?', body: 'TTS membaca kata atau kalimat menjadi suara. Sesi dihitung setiap permainan TTS yang dimulai atau diselesaikan.' }}
                             color="bg-[var(--warning-surface)] text-[var(--warning)] dark:bg-[var(--warning-surface)] dark:text-[var(--warning)]"
                             loading={loading}
                         />
@@ -254,6 +269,7 @@ export default function Dashboard() {
                             label="Streak Belajar"
                             value={`${(stats?.current_streak ?? 0).toLocaleString('id-ID')} hari`}
                             detail={`Rekor ${ (stats?.longest_streak ?? 0).toLocaleString('id-ID') } hari`}
+                            help={{ title: 'Apa itu streak?', body: 'Streak adalah jumlah hari berturut-turut yang memiliki aktivitas belajar. Buka latihan atau review agar streak tetap terjaga.' }}
                             color="bg-[var(--warning-surface)] text-[var(--warning)] dark:bg-[var(--warning-surface)] dark:text-[var(--warning)]"
                             loading={loading}
                         />
@@ -262,6 +278,7 @@ export default function Dashboard() {
                             label="Perlu Diulang"
                             value={(stats?.due_today ?? 0).toLocaleString('id-ID')}
                             detail="kosakata jatuh tempo atau terlewat"
+                            help={{ title: 'Apa maksud jatuh tempo?', body: 'Kosakata ini sudah waktunya diulang menurut jadwal SRS. Semakin sering kamu mengingatnya, jadwal ulang berikutnya biasanya semakin panjang.' }}
                             color="bg-[var(--danger-surface)] text-[var(--danger)] dark:bg-[var(--danger-surface)] dark:text-[var(--danger)]"
                             loading={loading}
                         />
@@ -270,6 +287,7 @@ export default function Dashboard() {
                             label="Retensi Kosakata"
                             value={`${(stats?.retention_rate ?? 0).toLocaleString('id-ID')}%`}
                             detail="vocab direview yang pernah naik level"
+                            help={{ title: 'Apa itu retensi?', body: 'Retensi memperkirakan berapa banyak kosakata yang berhasil diingat dari kartu yang pernah naik level atau direview.' }}
                             color="bg-[var(--success-surface)] text-[var(--success)] dark:bg-[var(--success-surface)] dark:text-[var(--success)]"
                             loading={loading}
                         />

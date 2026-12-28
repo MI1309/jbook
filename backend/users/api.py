@@ -79,6 +79,15 @@ class TTSPointsClaimSchema(BaseModel):
 class TTSPointsDeductSchema(BaseModel):
     points: int = Field(..., ge=1, le=1000)
     reason: Optional[str] = Field(default="hint", max_length=100)
+    session_id: Optional[UUID] = None
+
+
+class TTSPointsResetSchema(BaseModel):
+    session_id: UUID
+
+
+class TTSPointsResetSchema(BaseModel):
+    session_id: UUID
 
 
 class GoogleAuthSchema(BaseModel):
@@ -268,11 +277,15 @@ def update_profile(request, data: ProfileUpdateSchema):
 @rate_limit(key='user', rate='30/m')
 def claim_tts_points(request, data: TTSPointsClaimSchema):
     with transaction.atomic():
-        _, created = TTSPointSession.objects.get_or_create(
+        session, created = TTSPointSession.objects.get_or_create(
             user=request.auth,
             session_id=data.session_id,
-            defaults={"points": data.points},
+            defaults={"points": data.points, "hint_points": 0},
         )
+        if not created and session.points == 0 and data.points:
+            session.points = data.points
+            session.save(update_fields=["points"])
+            created = True
         profile, _ = UserProfile.objects.get_or_create(
             user=request.auth,
             defaults={"total_tts_points": request.auth.tts_points},
@@ -293,14 +306,49 @@ def deduct_tts_points(request, data: TTSPointsDeductSchema):
     user = request.auth
     if user.tts_points < data.points:
         raise HttpError(400, "Insufficient points")
-    
+
     with transaction.atomic():
         type(user).objects.filter(pk=user.pk).update(tts_points=F("tts_points") - data.points)
-        # We don't deduct from total_tts_points in UserProfile as that's likely a lifetime stat
-        # But we could log it if there was a log model for deductions.
-        # For now, just update the user's current points.
-    
+        if data.session_id:
+            session, _ = TTSPointSession.objects.get_or_create(
+                user=user,
+                session_id=data.session_id,
+                defaults={"points": 0, "hint_points": 0},
+            )
+            TTSPointSession.objects.filter(pk=session.pk).update(
+                hint_points=F("hint_points") + data.points,
+            )
+
     user.refresh_from_db(fields=["tts_points"])
+    return serialize_user(user)
+
+
+@router.post("/me/tts-points/reset-session", response=UserSchema, auth=JWTAuth())
+@rate_limit(key='user', rate='30/m')
+def reset_tts_session(request, data: TTSPointsResetSchema):
+    user = type(request.auth).objects.select_for_update().get(pk=request.auth.pk)
+
+    with transaction.atomic():
+        session = TTSPointSession.objects.select_for_update().filter(
+            user=user,
+            session_id=data.session_id,
+        ).first()
+
+        if session:
+            profile, _ = UserProfile.objects.select_for_update().get_or_create(
+                user=user,
+                defaults={"total_tts_points": user.tts_points},
+            )
+
+            claimed_points = session.points
+            refunded_hint_points = session.hint_points
+
+            user.tts_points = max(0, user.tts_points - claimed_points + refunded_hint_points)
+            profile.total_tts_points = max(0, profile.total_tts_points - claimed_points)
+            user.save(update_fields=["tts_points"])
+            profile.save(update_fields=["total_tts_points", "updated_at"])
+            session.delete()
+
     return serialize_user(user)
 
 @router.post("/password-reset")

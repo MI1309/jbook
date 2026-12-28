@@ -10,6 +10,7 @@ import KanjiDetailModal from '@/components/kanji/KanjiDetailModal';
 import KotobaDetailModal from '@/components/kotoba/KotobaDetailModal';
 import BunpoDetailModal from '@/components/bunpo/BunpoDetailModal';
 import { appToast as toast } from '@/components/common/AppMessage';
+import ContextualHelp from '@/components/common/ContextualHelp';
 import { diffStrings } from '@/lib/utils';
 import * as wanakana from 'wanakana';
 import Pagination from '@/components/common/Pagination';
@@ -203,7 +204,12 @@ export default function HistoryPage() {
                     </div>
                     <div className={`px-4 py-2 rounded-[var(--radius-lg)] border ${cardBg} ${borderStyle} text-center min-w-[80px]`}>
                         <div className="text-2xl font-black text-[var(--accent)]">{analytics?.accuracy || 0}%</div>
-                        <div className={`text-[9px] font-black uppercase tracking-widest ${subTextColor}`}>Akurasi</div>
+                        <div className={`flex items-center justify-center gap-1 text-[9px] font-black uppercase tracking-widest ${subTextColor}`}>
+                            <span>Akurasi</span>
+                            <ContextualHelp title="Apa itu akurasi?" align="end">
+                                Persentase jawaban benar dari seluruh soal yang dihitung pada periode ini.
+                            </ContextualHelp>
+                        </div>
                     </div>
                     <div className={`px-4 py-2 rounded-[var(--radius-lg)] border ${cardBg} ${borderStyle} text-center min-w-[80px]`}>
                         <div className="text-2xl font-black text-[var(--accent)]">{totalSalah}</div>

@@ -8,7 +8,7 @@ export async function getBunpoCatalog() {
         let response;
         let data;
         try {
-            response = await fetch(`${API_URL}/content/grammar?limit=300&page=${page}`, {
+            response = await fetch(`${API_URL}/content/grammar?limit=100&page=${page}`, {
                 cache: 'no-store',
             });
             if (!response.ok) {

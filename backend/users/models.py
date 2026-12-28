@@ -48,7 +48,8 @@ class UserProfile(models.Model):
 class TTSPointSession(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="tts_point_sessions")
     session_id = models.UUIDField(default=uuid.uuid4)
-    points = models.PositiveIntegerField()
+    points = models.PositiveIntegerField(default=0)
+    hint_points = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

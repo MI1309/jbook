@@ -1,13 +1,38 @@
 import React, { useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useGameStore } from '../../stores/gameStore';
 import { useAuth } from '../../context/AuthContext';
+import { appToast as toast } from '@/components/common/AppMessage';
 import { Lightbulb, LogOut, ShieldAlert, X } from 'lucide-react';
 
 export const GameControls = () => {
-  const { gameState, useHint: requestHint } = useGameStore();
-  const { deductTtsPoints } = useAuth();
+  const router = useRouter();
+  const { gameState, useHint: requestHint, resetGame } = useGameStore();
+  const { user, deductTtsPoints, resetTtsSession } = useAuth();
   const [showExitConfirm, setShowExitConfirm] = useState(false);
+  const [resetting, setResetting] = useState(false);
+
+  const saveAndCloseDialog = () => {
+    setShowExitConfirm(false);
+    toast.success('Progres TTS tersimpan di perangkat ini.');
+  };
+
+  const exitAndReset = async () => {
+    setResetting(true);
+    try {
+      if (user && gameState.ttsSessionId) {
+        await resetTtsSession(gameState.ttsSessionId);
+      }
+      resetGame();
+      setShowExitConfirm(false);
+      toast.success('Sesi TTS dihapus dan poin dikembalikan ke saldo semula.');
+      router.push('/');
+    } catch (error) {
+      toast.error(error.message || 'Poin sesi gagal direset.');
+    } finally {
+      setResetting(false);
+    }
+  };
 
   if (!gameState.grid) return null;
 
@@ -30,7 +55,7 @@ export const GameControls = () => {
         className="flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--background)] px-4 py-2 font-bold text-foreground transition-colors hover:border-accent-blue/30 hover:bg-accent-blue/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue"
       >
         <LogOut size={18} />
-        <span>Simpan & keluar</span>
+        <span>Keluar</span>
       </button>
 
       {showExitConfirm && (
@@ -57,23 +82,24 @@ export const GameControls = () => {
             </div>
             <div className="p-5">
               <p className="text-sm leading-relaxed text-[var(--foreground)]/70">
-                Progres permainan tersimpan otomatis. Kamu bisa kembali ke TTS kapan saja untuk melanjutkan dari kotak terakhir.
+                <strong>Simpan</strong> mempertahankan progres dan poin sesi. <strong>Keluar</strong> menghapus sesi ini dan mengembalikan poin hint serta poin hasil penyelesaian ke saldo semula.
               </p>
-              <div className="mt-5 flex gap-3">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <button
                   type="button"
-                  onClick={() => setShowExitConfirm(false)}
-                  className="flex-1 rounded-xl border border-[var(--border-color)] px-4 py-2.5 text-sm font-bold text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
+                  onClick={saveAndCloseDialog}
+                  className="min-h-11 rounded-xl border border-[var(--border-color)] px-4 py-2.5 text-sm font-bold text-[var(--foreground)] transition-colors hover:bg-[var(--background)]"
                 >
-                  Tetap bermain
+                  Simpan
                 </button>
-                <Link
-                  href="/"
-                  onClick={() => setShowExitConfirm(false)}
-                  className="flex flex-1 items-center justify-center rounded-xl bg-accent-blue px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:brightness-110"
+                <button
+                  type="button"
+                  onClick={exitAndReset}
+                  disabled={resetting}
+                  className="min-h-11 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-bold text-white transition-colors hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
                 >
-                  Simpan & ke beranda
-                </Link>
+                  {resetting ? 'Mereset...' : 'Keluar'}
+                </button>
               </div>
             </div>
           </div>

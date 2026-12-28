@@ -8,7 +8,7 @@ from ninja.errors import HttpError
 from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from ninja.security import HttpBearer
-from core.decorators import rate_limit
+from core.decorators import block_automation, rate_limit
 from django.conf import settings
 from .models import Kanji, Grammar, Blog, ContentSuggestion, Announcement, ChangelogRelease, Vocab, FeatureSetting, CurriculumLevel, ReferenceBook, CurriculumUnit
 from .grammar_relations import serialize_grammar, serialize_grammars
@@ -181,7 +181,9 @@ def vocab_visibility(request):
     }
 
 @router.get("/kanji/sitemap")
+@block_automation()
 def kanji_sitemap(request):
+    disabled_levels = get_disabled_kanji_levels()
     return [
         {
             "id": str(kanji.id),
@@ -191,7 +193,7 @@ def kanji_sitemap(request):
             "kunyomi": kanji.kunyomi,
             "jlpt_level": kanji.jlpt_level,
         }
-        for kanji in Kanji.objects.all().only('id', 'character', 'meaning', 'onyomi', 'kunyomi', 'jlpt_level')
+        for kanji in Kanji.objects.exclude(jlpt_level__in=disabled_levels).only('id', 'character', 'meaning', 'onyomi', 'kunyomi', 'jlpt_level')
     ]
 
 
@@ -227,7 +229,7 @@ class AuthBearer(HttpBearer):
 class ListQuerySchema(Schema):
     level: Optional[str] = None
     search: Optional[str] = None
-    limit: int = Field(50, ge=1, le=300)
+    limit: int = Field(50, ge=1, le=100)
     page: int = Field(1, ge=1)
 
 
@@ -364,8 +366,6 @@ class GrammarSchema(Schema):
     chapter: int = Field(..., ge=0)
     jlpt_level: int = Field(..., ge=1, le=5)
     sentences: List[dict] = Field(default_factory=list)
-    source_data: Optional[dict] = None
-    source_furigana: Optional[List[List[str]]] = None
     slug: Optional[str] = None
     sections: Optional[dict] = None
     tags: List[str] = Field(default_factory=list)
@@ -596,11 +596,14 @@ class GrammarListResponse(BaseModel):
     pages: int
 
 @router.get("/kanji", response=KanjiListResponse)
-@rate_limit(key='ip', rate='200/m')  # Max 200 list requests per IP per minute
+@block_automation()
+@rate_limit(key='ip', rate='60/m')
 def list_kanji(request, 
                params: ListQuerySchema = Query(...),
                radical: Optional[str] = None,
                random_order: bool = False):
+    if params.page > 100:
+        raise HttpError(429, "Pagination limit exceeded.")
     from django.db.models import Q
 
     disabled_levels = get_disabled_kanji_levels()
@@ -698,7 +701,8 @@ def list_kanji(request,
     }
 
 @router.get("/kanji/{kanji_id}", response=KanjiSchema)
-@rate_limit(key='ip', rate='300/m')  # Max 300 get kanji per IP per minute
+@block_automation()
+@rate_limit(key='ip', rate='120/m')
 def get_kanji(request, kanji_id: str):
     try:
         # Menangani UUID baik dengan atau tanpa strip
@@ -707,8 +711,11 @@ def get_kanji(request, kanji_id: str):
             kanji_id = str(uuid.UUID(kanji_id))
     except (ValueError, TypeError):
         pass
-        
-    kanji = get_object_or_404(Kanji, id=kanji_id)
+
+    kanji = get_object_or_404(
+        Kanji.objects.exclude(jlpt_level__in=get_disabled_kanji_levels()),
+        id=kanji_id,
+    )
     from .models import Vocab
     
     # Dynamically find vocabulary that contains this Kanji
@@ -760,9 +767,12 @@ class GrammarListQuerySchema(ListQuerySchema):
 
 @router.get("/bunpo", response=GrammarListResponse)
 @router.get("/grammar", response=GrammarListResponse)
-@rate_limit(key='ip', rate='200/m')  # Max 200 list grammar per IP per minute
+@block_automation()
+@rate_limit(key='ip', rate='60/m')
 def list_grammar(request, 
                  params: GrammarListQuerySchema = Query(...)):
+    if params.page > 100:
+        raise HttpError(429, "Pagination limit exceeded.")
     qs = Grammar.objects.exclude(jlpt_level__in=get_disabled_bunpo_levels())
     if params.unit:
         qs = qs.filter(curriculum_units__id=params.unit)
@@ -798,7 +808,8 @@ def list_grammar(request,
 
 @router.get("/bunpo/{grammar_id}", response=GrammarSchema)
 @router.get("/grammar/{grammar_id}", response=GrammarSchema)
-@rate_limit(key='ip', rate='300/m')  # Max 300 get grammar per IP per minute
+@block_automation()
+@rate_limit(key='ip', rate='120/m')
 def get_grammar(request, grammar_id: str):
     try:
         if '-' not in grammar_id and len(grammar_id) == 32:
@@ -810,7 +821,7 @@ def get_grammar(request, grammar_id: str):
         Grammar.objects.exclude(jlpt_level__in=get_disabled_bunpo_levels()),
         id=grammar_id,
     )
-    return serialize_grammar(grammar, include_source_data=True)
+    return serialize_grammar(grammar, include_source_data=False)
 
 
 class VocabSchema(Schema):
@@ -827,10 +838,12 @@ class VocabSchema(Schema):
     conjugations_complete: Optional[dict] = None
 
 @router.get("/random-kotoba", response=VocabSchema)
+@block_automation()
+@rate_limit(key='ip', rate='60/m')
 def get_random_kotoba(request):
     from .models import Vocab
     # Efficient enough for small datasets
-    vocab = Vocab.objects.order_by('?').first()
+    vocab = Vocab.objects.exclude(jlpt_level__in=get_disabled_vocab_levels()).order_by('?').first()
     if not vocab:
         return 404, {"message": "No vocabulary found"}
     return vocab
@@ -846,8 +859,12 @@ class VocabListResponse(BaseModel):
 
 @router.get("/kotoba", response=VocabListResponse)
 @router.get("/vocab", response=VocabListResponse)
+@block_automation()
+@rate_limit(key='ip', rate='60/m')
 def list_vocab(request, 
                params: VocabListQuerySchema = Query(...)):
+    if params.page > 100:
+        raise HttpError(429, "Pagination limit exceeded.")
     from .models import Vocab, WordType
     from django.db.models import Q
     from utils.kana import to_kana
@@ -992,6 +1009,8 @@ def import_kotoba(request, file: UploadedFile = File(...)):
 
 @router.get("/kotoba/{vocab_id}", response=VocabSchema)
 @router.get("/vocab/{vocab_id}", response=VocabSchema)
+@block_automation()
+@rate_limit(key='ip', rate='120/m')
 def get_vocab(request, vocab_id: str):
     from .models import Vocab, WordType
     try:
@@ -1000,7 +1019,10 @@ def get_vocab(request, vocab_id: str):
             vocab_id = str(uuid.UUID(vocab_id))
     except (ValueError, TypeError):
         pass
-    vocab = get_object_or_404(Vocab, id=vocab_id)
+    vocab = get_object_or_404(
+        Vocab.objects.exclude(jlpt_level__in=get_disabled_vocab_levels()),
+        id=vocab_id,
+    )
     from utils.kana import to_kana
     if vocab.reading:
         vocab.reading = to_kana(vocab.reading.lower())

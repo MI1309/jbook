@@ -73,10 +73,18 @@ export async function claimTtsPoints(token, sessionId, points) {
     });
 }
 
-export async function deductTtsPoints(token, points, reason) {
+export async function deductTtsPoints(token, points, reason, sessionId) {
     return requestJson(`${API_URL}/auth/me/tts-points/deduct`, {
         method: 'POST',
         token,
-        body: JSON.stringify({ points, reason }),
+        body: JSON.stringify({ points, reason, session_id: sessionId || null }),
+    });
+}
+
+export async function resetTtsSession(token, sessionId) {
+    return requestJson(`${API_URL}/auth/me/tts-points/reset-session`, {
+        method: 'POST',
+        token,
+        body: JSON.stringify({ session_id: sessionId }),
     });
 }

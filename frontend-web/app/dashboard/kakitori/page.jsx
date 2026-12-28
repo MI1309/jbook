@@ -6,6 +6,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { getUserAnalytics } from '@/lib/api';
 import { getGuestAnalytics } from '@/lib/local-analytics';
 import Link from 'next/link';
+import ContextualHelp from '@/components/common/ContextualHelp';
 
 export default function KakitoriStatsPage() {
     const { user, loading } = useAuth();
@@ -66,8 +67,11 @@ export default function KakitoriStatsPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15.536a5 5 0 001.414 1.414m0 0a9 9 0 01-1.414-1.414m11.314-11.314a9 9 0 00-12.728 0" />
                     </svg>
                 </span>
-                <h2 className={`text-xl font-black transition-colors ${textPrimary}`}>
-                    Analisis Kakitori (Latihan Dikte)
+                <h2 className={`flex items-center gap-1.5 text-xl font-black transition-colors ${textPrimary}`}>
+                    <span>Analisis Kakitori (Latihan Dikte)</span>
+                    <ContextualHelp title="Apa itu Kakitori?">
+                        Kakitori adalah latihan mendengar dan menulis dalam bahasa Jepang. Kamu mendengar audio, lalu menuliskan atau memilih bunyi yang didengar.
+                    </ContextualHelp>
                     {!user && (
                         <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ml-2 ${tc('bg-[var(--accent-surface)] text-[var(--accent)]', 'bg-[var(--accent-surface)] text-[var(--accent)]')}`}>
                             Mode Tamu
@@ -100,7 +104,12 @@ export default function KakitoriStatsPage() {
                                     </div>
                                 </div>
                                 <div>
-                                    <div className={`text-[10px] font-black uppercase tracking-widest transition-colors ${textMuted}`}>Akurasi</div>
+                                    <div className={`flex items-center gap-1 text-[10px] font-black uppercase tracking-widest transition-colors ${textMuted}`}>
+                                        <span>Akurasi</span>
+                                        <ContextualHelp title="Apa itu akurasi dikte?" align="end">
+                                            Persentase jawaban dikte yang benar. Naikkan dengan mendengarkan audio berulang dan mencatat bunyi yang sulit.
+                                        </ContextualHelp>
+                                    </div>
                                     <div className={`text-2xl font-black ${(kakitoriStats.accuracy || 0) >= 70 ? 'text-[var(--success)]' : 'text-[var(--accent)]'}`}>
                                         {Math.round(kakitoriStats.accuracy || 0)}%
                                     </div>

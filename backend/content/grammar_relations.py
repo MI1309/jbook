@@ -222,24 +222,22 @@ def serialize_grammar(grammar, include_source_data=False):
                 'expression_ids': [expression['id'] for expression in expressions],
                 'expressions': expressions,
             })
-            if include_source_data:
-                reading = _default_furigana(sentence.get('jp'), sentence.get('reading'))
-                if reading:
-                    sentence['reading'] = reading
+            reading = _default_furigana(sentence.get('jp'), sentence.get('reading'))
+            if reading:
+                sentence['reading'] = reading
             sentences.append(sentence)
     else:
         sentences = [dict(sentence) for sentence in legacy_sentences if isinstance(sentence, dict)]
-        if include_source_data:
-            for sentence in sentences:
-                reading = _default_furigana(sentence.get('jp') or sentence.get('ja'), sentence.get('reading'))
-                if reading:
-                    sentence['reading'] = reading
+        for sentence in sentences:
+            reading = _default_furigana(sentence.get('jp') or sentence.get('ja'), sentence.get('reading'))
+            if reading:
+                sentence['reading'] = reading
 
     sections = dict(grammar.sections) if isinstance(grammar.sections, dict) else None
     if sections is not None:
         sections.pop('miniPractice', None)
         examples = sections.get('examples')
-        if include_source_data and isinstance(examples, list):
+        if isinstance(examples, list):
             sections['examples'] = [
                 ({
                     **example,

@@ -13,6 +13,7 @@ import { appToast as toast } from '@/components/common/AppMessage';
 import KanjiDetailModal from '@/components/kanji/KanjiDetailModal';
 import KotobaDetailModal from '@/components/kotoba/KotobaDetailModal';
 import BunpoDetailModal from '@/components/bunpo/BunpoDetailModal';
+import ContextualHelp from '@/components/common/ContextualHelp';
 
 export default function DailyReviewPage() {
     const { authenticatedFetch } = useAuth();
@@ -130,7 +131,12 @@ export default function DailyReviewPage() {
                         </div>
                         <div className="rounded-[var(--radius-lg)] bg-[var(--surface-raised)] p-3 dark:bg-[var(--surface-overlay)]">
                             <p className="text-xl font-bold tabular-nums text-[var(--text-primary)] dark:text-[var(--text-primary)]">{srsDueCount}</p>
-                            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-muted)]">Kartu SRS</p>
+                            <p className="flex items-center justify-center gap-1 text-xs text-[var(--text-secondary)] dark:text-[var(--text-muted)]">
+                                <span>Kartu SRS</span>
+                                <ContextualHelp title="Apa itu SRS?" align="end">
+                                    SRS (Spaced Repetition System) menjadwalkan ulang kosakata berdasarkan jawaban kamu. Semakin mudah diingat, waktu ke review berikutnya semakin panjang.
+                                </ContextualHelp>
+                            </p>
                         </div>
                         <div className="rounded-[var(--radius-lg)] bg-[var(--surface-raised)] p-3 dark:bg-[var(--surface-overlay)]">
                             <p className="text-xl font-bold tabular-nums text-[var(--text-primary)] dark:text-[var(--text-primary)]">{loading ? '—' : suggestions.length}</p>
@@ -228,7 +234,12 @@ export default function DailyReviewPage() {
                     <section className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-5 shadow-sm dark:border-[var(--border-strong)] dark:bg-[var(--surface-overlay)]">
                         <div className="flex items-center gap-2">
                             <RotateCcw aria-hidden="true" className="h-4 w-4 text-[var(--accent)] dark:text-[var(--accent)]" />
-                            <h3 className="font-bold text-[var(--text-primary)] dark:text-[var(--text-primary)]">Kartu SRS</h3>
+                            <h3 className="flex items-center gap-1.5 font-bold text-[var(--text-primary)] dark:text-[var(--text-primary)]">
+                                <span>Kartu SRS</span>
+                                <ContextualHelp title="Cara kerja SRS">
+                                    Jawab “Ingat” atau “Belum ingat” setelah kartu ditampilkan. Jawabanmu menentukan kapan kartu itu muncul lagi.
+                                </ContextualHelp>
+                            </h3>
                         </div>
                         <p className="mt-2 text-sm text-[var(--text-secondary)] dark:text-[var(--text-muted)]">
                             {srsDueCount > 0 ? `${srsDueCount} kartu lokal sudah siap diulang.` : 'Belum ada kartu SRS yang jatuh tempo.'}
