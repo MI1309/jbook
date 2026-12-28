@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { hasKanji, extractKanji, generateFuriganaMap } from '@/lib/utils';
 import { resolveContentId, getKanjiDetail } from '@/lib/api';
 import { getKanjiHref } from '@/lib/kanji-route';
-import { getRadicalInfo } from '@/lib/radicals';
 
 import { useTheme } from '@/context/ThemeContext';
 import { Volume2, Edit2, Check, X, Trash } from 'lucide-react';
@@ -692,7 +691,6 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
                                 <div className="space-y-3">
                                     {uniqueKanjis.map((char, i) => {
                                         const detail = kanjiDetails.find(kd => kd.character === char);
-                                        const radInfo = detail?.radical ? getRadicalInfo(detail.radical) : null;
                                         return (
                                             <div
                                                 key={i}
@@ -712,9 +710,6 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
                                                         <div className="inline-flex items-center gap-1 bg-blue-500/10 dark:bg-blue-950/40 text-blue-600 dark:text-blue-300 px-2 py-0.5 rounded-md text-[10px] font-black mt-1">
                                                             <span className="text-gray-400">部首:</span>
                                                             <span className="font-japanese font-black">{detail.radical}</span>
-                                                            {radInfo?.meaning && (
-                                                                <span className="opacity-80 font-bold">({radInfo.meaning})</span>
-                                                            )}
                                                         </div>
                                                     )}
 
@@ -752,7 +747,7 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
                                         {kanjiDetails.filter(kd => kd.radical).map((kd, i) => (
                                             <span
                                                 key={i}
-                                                title={getRadicalInfo(kd.radical)?.meaning || kd.radical}
+                                                title={kd.radical}
                                                 className="font-japanese font-black text-blue-600 dark:text-blue-400 text-base leading-none"
                                             >
                                                 {kd.radical}
@@ -865,7 +860,6 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {uniqueKanjis.map((char, idx) => {
                                         const kd = kanjiDetails.find(k => k.character === char);
-                                        const radInfo = kd?.radical ? getRadicalInfo(kd.radical) : null;
                                         return (
                                             <div
                                                 key={idx}
@@ -902,16 +896,6 @@ export default function KotobaDetailUI({ vocab: initialVocab, onClose, backHref,
                                                         <div className="flex items-center gap-2 bg-blue-500/10 dark:bg-blue-950/30 border border-blue-500/20 px-3 py-2 rounded-xl flex-shrink-0">
                                                             <span className="text-[10px] font-black text-gray-400 uppercase">部首</span>
                                                             <span className="text-2xl font-japanese font-black text-blue-600 dark:text-blue-300">{kd.radical}</span>
-                                                        </div>
-                                                        <div className="min-w-0">
-                                                            <p className={`text-sm font-black truncate ${textColor}`}>
-                                                                {radInfo?.meaning || 'Radikal Dasar'}
-                                                            </p>
-                                                            {radInfo?.name && (
-                                                                <p className={`text-[10px] font-bold uppercase tracking-tight ${subTextColor}`}>
-                                                                    {radInfo.name} ({radInfo.reading})
-                                                                </p>
-                                                            )}
                                                         </div>
                                                     </div>
                                                 )}

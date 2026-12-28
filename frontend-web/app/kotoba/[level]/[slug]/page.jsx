@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
 import KotobaDetailUI from '@/components/kotoba/KotobaDetailUI';
+import JapaneseLoading from '@/components/common/JapaneseLoading';
 import { findKotoba, getKotobaHref, getKotobaSlug } from '@/lib/kotoba-route';
 import { getKotobaCategory } from '@/components/kotoba/kotobaCategories';
 
@@ -80,7 +81,7 @@ export default async function KotobaSlugDetailPage({ params, searchParams }) {
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            <Suspense fallback={<div className="flex min-h-screen items-center justify-center font-bold text-gray-400">🏮 Memuat...</div>}>
+            <Suspense fallback={<JapaneseLoading label="Memuat kosakata..." description="Menyiapkan materi untukmu" className="min-h-screen px-4" />}>
                 <KotobaDetailUI
                     vocab={vocab}
                     backHref={returnContext?.href}

@@ -121,7 +121,15 @@ export default function RootLayout({ children }) {
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: "try { if (localStorage.getItem('jbook-theme') === 'dark') document.documentElement.classList.add('dark'); if (localStorage.getItem('jbook-show-furigana') === 'false') document.documentElement.classList.add('hide-furigana'); } catch {}",
+                        __html: `const root = document.documentElement;
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('jbook-theme'); } catch {}
+const theme = savedTheme === 'dark' || savedTheme === 'light'
+  ? savedTheme
+  : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+root.dataset.theme = theme;
+root.classList.toggle('dark', theme === 'dark');
+try { if (localStorage.getItem('jbook-show-furigana') === 'false') root.classList.add('hide-furigana'); } catch {}`,
                     }}
                 />
                 <link rel="icon" href="/favicon.ico" />
@@ -130,7 +138,7 @@ export default function RootLayout({ children }) {
                 <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
             </head>
             <body
-                className={`${outfit.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen flex flex-col transition-colors duration-300`}
+                className={`${outfit.variable} ${geistMono.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}
             >
                 <ThemeProvider>
                     <FuriganaProvider>

@@ -8,7 +8,7 @@ import { Search, X, Filter } from 'lucide-react';
 import KanjiCard from '@/components/kanji/KanjiCard';
 import Pagination from '@/components/common/Pagination';
 import { getKanjiList } from '@/lib/api';
-import { POPULAR_RADICALS, RADICALS_BY_STROKES, getRadicalInfo } from '@/lib/radicals';
+import { POPULAR_RADICALS, RADICALS_BY_STROKES } from '@/lib/radicals';
 
 export default function KanjiLevelSearch({ levelConfig, initialData }) {
     const router = useRouter();
@@ -179,7 +179,6 @@ export default function KanjiLevelSearch({ levelConfig, initialData }) {
                         {radical && (
                             <div className="inline-flex items-center gap-1.5 rounded-xl border border-accent-blue bg-accent-blue/15 px-3 py-1 text-xs font-bold text-accent-blue">
                                 <span className="font-japanese text-sm">{radical}</span>
-                                <span className="text-[10px] text-gray-500">({getRadicalInfo(radical)?.name || 'Radikal'})</span>
                                 <button
                                     type="button"
                                     onClick={handleClearRadical}
@@ -260,7 +259,6 @@ export default function KanjiLevelSearch({ levelConfig, initialData }) {
                                             }`}
                                         >
                                             <span className="font-japanese text-xl font-black">{r.char}</span>
-                                            <span className="mt-0.5 line-clamp-1 text-[9px] font-bold opacity-80">{r.name}</span>
                                         </button>
                                     );
                                 })}

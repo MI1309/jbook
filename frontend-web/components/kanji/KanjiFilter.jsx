@@ -515,7 +515,7 @@ function FilterContent() {
                                                                             ? 'bg-gradient-to-br from-accent-blue to-accent-green border-transparent text-white font-black shadow-lg shadow-accent-blue/30 scale-110 z-10'
                                                                             : 'bg-[var(--background)] border-[var(--border-color)] text-[var(--foreground)] hover:border-accent-blue/50 hover:text-accent-blue hover:scale-105 hover:bg-accent-blue/5'
                                                                     }`}
-                                                                    title={`${rad.char} - ${rad.name}`}
+                                                                    title={rad.char}
                                                                 >
                                                                     <span>{rad.char}</span>
                                                                 </button>

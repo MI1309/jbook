@@ -6,8 +6,8 @@ from .models import UserProfile
 
 
 @receiver(post_save, sender=settings.AUTH_USER_MODEL)
-def create_user_profile(sender, instance, created, **kwargs):
-    if created:
+def create_user_profile(sender, instance, created, raw=False, **kwargs):
+    if created and not raw:
         UserProfile.objects.get_or_create(
             user=instance,
             defaults={"total_tts_points": instance.tts_points},

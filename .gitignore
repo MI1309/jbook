@@ -28,3 +28,4 @@ graphify-out/
 .env.*
 !.env.example
 !.env.template
+.neon

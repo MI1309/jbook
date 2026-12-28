@@ -176,10 +176,12 @@ Contoh deployment ke **PythonAnywhere** (hosting Django yang ramah pemula)!
 ---
 
 ### 🗄️ Langkah 3: Setup Database Production
-Untuk penggunaan production dengan banyak write bersamaan, gunakan database managed yang didukung hosting/deployment kamu dan isi `DATABASE_URL`. Jika memakai SQLite untuk deployment kecil, pastikan direktori dan file database writable serta lakukan backup berkala.
+Untuk penggunaan production dengan banyak write bersamaan, gunakan database managed yang didukung hosting/deployment kamu dan isi `DATABASE_URL`. Jika memakai SQLite untuk deployment kecil, pastikan direktori dan file database writable serta lakukan backup berkala. PostgreSQL menegakkan batas panjang `CharField` yang SQLite tidak selalu tegakkan; jalankan migrasi skema terbaru dan verifikasi data lama sebelum mengalihkan aplikasi.
 1. Buat database pada provider yang dipilih dan salin URL koneksi ke `DATABASE_URL` pada `.env`.
 2. Pastikan host database mengizinkan koneksi dari server aplikasi.
-3. Jalankan pemeriksaan, migrasi, dan tes:
+3. Untuk Neon, tambahkan nilai `DATABASE_URL` sebagai secret environment pada host backend (atau file `backend/.env` di server). Neon CLI mengisi `.env.local` di root repo untuk tooling, tetapi Django memuat `backend/.env`; jangan commit connection string. Pilih URL pooled dari Neon untuk aplikasi, dan simpan URL direct hanya jika diperlukan untuk operasi administratif.
+4. Mengatur `DATABASE_URL` hanya mengubah target koneksi, bukan menyalin data SQLite. Backup database production yang ada dan migrasikan datanya sebelum mengalihkan trafik; uji dahulu pada branch Neon non-production.
+5. Jalankan pemeriksaan, migrasi, dan tes:
    ```bash
    cd /home/imron/jbook/backend
    workon jbook-venv

@@ -1,18 +1,93 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useTheme } from '@/context/ThemeContext';
+import { useEffect, useRef, useState } from 'react';
+import {
+    AudioLines,
+    Bookmark,
+    Database,
+    History,
+    LayoutDashboard,
+    Menu,
+    RotateCcw,
+    TriangleAlert,
+    X,
+} from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useFurigana } from '@/context/FuriganaContext';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 
+const navigationItems = [
+    { name: 'Ringkasan', path: '/dashboard', icon: LayoutDashboard },
+    { name: 'Review Hari Ini', path: '/dashboard/review', icon: RotateCcw },
+    { name: 'Analisis Dikte', path: '/dashboard/kakitori', icon: AudioLines },
+    { name: 'Daftar Kesalahan', path: '/dashboard/mistakes', icon: TriangleAlert },
+    { name: 'Bookmark', path: '/dashboard/bookmarks', icon: Bookmark },
+    { name: 'Riwayat', path: '/dashboard/history', icon: History },
+    { name: 'Manajemen Data', path: '/dashboard/data', icon: Database },
+];
+
+function FuriganaToggle({ showFurigana, toggleFurigana }) {
+    return (
+        <button
+            type="button"
+            onClick={toggleFurigana}
+            aria-pressed={showFurigana}
+            className="dashboard-furigana-toggle"
+        >
+            <span className="dashboard-furigana-glyph font-japanese" aria-hidden="true">振</span>
+            <span>Furigana <strong>{showFurigana ? 'ON' : 'OFF'}</strong></span>
+        </button>
+    );
+}
+
+function DashboardNavigation({ pathname, user, onNavigate }) {
+    return (
+        <nav aria-label="Navigasi dashboard" className="dashboard-sidebar-nav">
+            {navigationItems.map(({ name, path, icon: Icon }) => {
+                const isActive = path === '/dashboard'
+                    ? pathname === path
+                    : pathname === path || pathname.startsWith(`${path}/`);
+                const isDataAccessDisabled = path === '/dashboard/data' && !user;
+
+                if (isDataAccessDisabled) {
+                    return (
+                        <span
+                            key={path}
+                            aria-disabled="true"
+                            className="dashboard-sidebar-link is-disabled"
+                            title="Login untuk mengelola data"
+                        >
+                            <Icon aria-hidden="true" />
+                            <span>{name}</span>
+                        </span>
+                    );
+                }
+
+                return (
+                    <Link
+                        key={path}
+                        href={path}
+                        onClick={onNavigate}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`dashboard-sidebar-link${isActive ? ' is-active' : ''}`}
+                    >
+                        <Icon aria-hidden="true" />
+                        <span>{name}</span>
+                    </Link>
+                );
+            })}
+        </nav>
+    );
+}
+
 export default function DashboardLayout({ children }) {
-    const { theme, mounted } = useTheme();
     const { user, loading } = useAuth();
     const { showFurigana, toggleFurigana } = useFurigana();
     const pathname = usePathname();
     const router = useRouter();
+    const [mobileNavOpen, setMobileNavOpen] = useState(false);
+    const closeButtonRef = useRef(null);
 
     useEffect(() => {
         if (!loading && !user) {
@@ -20,114 +95,163 @@ export default function DashboardLayout({ children }) {
         }
     }, [loading, user, router]);
 
+    useEffect(() => {
+        if (!mobileNavOpen) return undefined;
+
+        const previousOverflow = document.body.style.overflow;
+        const previousFocus = document.activeElement;
+        document.body.style.overflow = 'hidden';
+        closeButtonRef.current?.focus();
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setMobileNavOpen(false);
+                return;
+            }
+
+            if (event.key !== 'Tab') return;
+            const dialog = closeButtonRef.current?.closest('[role="dialog"]');
+            const focusable = dialog?.querySelectorAll('a[href], button:not(:disabled)') ?? [];
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first?.focus();
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener('keydown', handleKeyDown);
+            if (previousFocus instanceof HTMLElement) previousFocus.focus();
+        };
+    }, [mobileNavOpen]);
+
     if (loading || !user) {
         return (
-            <div className={`flex items-center justify-center min-h-[50vh] ${!mounted ? 'bg-white' : (theme === 'dark' ? 'bg-black' : 'bg-white')}`}>
-                <svg className="animate-spin h-10 w-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-                </svg>
+            <div className="dashboard-shell dashboard-auth-loading" aria-label="Memuat dashboard">
+                <div className="dashboard-loading-card">
+                    <span className="dashboard-skeleton h-10 w-10 rounded-full" />
+                    <span className="dashboard-skeleton h-4 w-40 rounded-[var(--radius-md)]" />
+                    <span className="dashboard-skeleton h-3 w-64 max-w-full rounded-[var(--radius-md)]" />
+                </div>
             </div>
         );
     }
 
-    const tc = (dark, light) => !mounted ? light : (theme === 'dark' ? dark : light);
-    const navigationItems = [
-        { name: 'Ringkasan', path: '/dashboard' },
-        { name: 'Review Hari Ini', path: '/dashboard/review' },
-        { name: 'Analisis Dikte', path: '/dashboard/kakitori' },
-        { name: 'Daftar Kesalahan', path: '/dashboard/mistakes' },
-        { name: 'Bookmark', path: '/dashboard/bookmarks' },
-        { name: 'Riwayat', path: '/dashboard/history' },
-        { name: 'Manajemen Data', path: '/dashboard/data' },
-    ];
+    const openMobileNav = () => setMobileNavOpen(true);
+    const closeMobileNav = () => setMobileNavOpen(false);
 
     return (
-        <div className="dashboard-shell container mx-auto max-w-5xl px-4 py-8">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                <div>
-                    <h1 className="ui-page-title mb-2">Dashboard</h1>
-                    <p className="ui-text-muted">
-                        Statistik, analisis, dan manajemen data dari latihan kamu.
-                    </p>
-                </div>
-
+        <div className="dashboard-shell">
+            <div className="dashboard-mobile-header">
                 <button
                     type="button"
-                    onClick={toggleFurigana}
-                    aria-pressed={showFurigana}
-                    aria-label={`Furigana: ${showFurigana ? 'ON' : 'OFF'}`}
-                    title={`Furigana: ${showFurigana ? 'Tampil (Klik untuk sembunyikan)' : 'Tersembunyi (Klik untuk tampilkan)'}`}
-                    className={`self-start sm:self-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border-2 text-xs font-black transition-all ${
-                        showFurigana
-                            ? tc(
-                                  'bg-blue-600/15 border-blue-500/40 text-blue-300 hover:bg-blue-600/25',
-                                  'bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100'
-                              )
-                            : tc(
-                                  'bg-amber-500/10 border-amber-500/30 text-amber-400 hover:bg-amber-500/20',
-                                  'bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100'
-                              )
-                    }`}
+                    onClick={openMobileNav}
+                    aria-label="Buka navigasi dashboard"
+                    aria-expanded={mobileNavOpen}
+                    aria-haspopup="dialog"
+                    className="dashboard-icon-button"
                 >
-                    <span className="font-japanese text-base leading-none font-black" aria-hidden="true">振</span>
-                    <span>Furigana: {showFurigana ? 'ON' : 'OFF'}</span>
+                    <Menu aria-hidden="true" />
                 </button>
+                <div className="dashboard-mobile-brand">
+                    <span className="dashboard-brand-mark" aria-hidden="true">J</span>
+                    <span>JBook <span className="dashboard-mobile-context">/ Dashboard</span></span>
+                </div>
+                <FuriganaToggle showFurigana={showFurigana} toggleFurigana={toggleFurigana} />
             </div>
 
-            {/* Sub-navigation Tabs */}
-            <nav aria-label="Navigasi dashboard" className="-mx-4 mb-8 overflow-x-auto border-b px-4 transition-colors sm:mx-0 sm:overflow-visible sm:px-0" style={{ borderColor: 'var(--ui-border)' }}>
-                <div className="flex w-max min-w-full gap-2 pb-4 sm:w-auto sm:flex-wrap">
-                {navigationItems.map((item) => {
-                    const isActive = pathname === item.path;
-                    const isDataAccessDisabled = item.path === '/dashboard/data' && !user;
+            <div className="dashboard-layout-grid">
+                <aside className="dashboard-sidebar" aria-label="Dashboard">
+                    <Link href="/dashboard" className="dashboard-brand">
+                        <span className="dashboard-brand-mark" aria-hidden="true">J</span>
+                        <span>
+                            <strong>JBook</strong>
+                            <small>Ruang belajar</small>
+                        </span>
+                    </Link>
 
-                    if (isDataAccessDisabled) {
-                        return (
+                    <div className="dashboard-sidebar-label">WORKSPACE</div>
+                    <DashboardNavigation pathname={pathname} user={user} />
+
+                    <div className="dashboard-sidebar-footer">
+                        <FuriganaToggle showFurigana={showFurigana} toggleFurigana={toggleFurigana} />
+                        <div className="dashboard-profile">
+                            <span className="dashboard-profile-avatar" aria-hidden="true">
+                                {user.username?.charAt(0)?.toUpperCase() || 'J'}
+                            </span>
+                            <span className="dashboard-profile-copy">
+                                <strong>{user.username}</strong>
+                                <small>Personal workspace</small>
+                            </span>
+                        </div>
+                    </div>
+                </aside>
+
+                <main className="dashboard-main" id="dashboard-main">
+                    <header className="dashboard-page-heading">
+                        <div>
+                            <p className="dashboard-eyebrow">LEARNING WORKSPACE</p>
+                            <p className="dashboard-heading-support">Statistik, analisis, dan progres belajarmu.</p>
+                        </div>
+                        <span className="dashboard-plan-badge">JLPT N{user.level_target || 5}</span>
+                    </header>
+                    <div className="dashboard-main-content">{children}</div>
+                </main>
+            </div>
+
+            {mobileNavOpen && (
+                <div className="dashboard-drawer">
+                    <button
+                        type="button"
+                        className="dashboard-drawer-backdrop"
+                        onClick={closeMobileNav}
+                        aria-label="Tutup navigasi dashboard"
+                    />
+                    <section
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Navigasi dashboard"
+                        className="dashboard-drawer-panel"
+                    >
+                        <div className="dashboard-drawer-heading">
+                            <Link href="/dashboard" className="dashboard-brand" onClick={closeMobileNav}>
+                                <span className="dashboard-brand-mark" aria-hidden="true">J</span>
+                                <span>
+                                    <strong>JBook</strong>
+                                    <small>Ruang belajar</small>
+                                </span>
+                            </Link>
                             <button
-                                key={item.path}
+                                ref={closeButtonRef}
                                 type="button"
-                                disabled
-                                aria-disabled="true"
-                                aria-label="Login untuk mengelola data"
-                                title="Login untuk mengelola data"
-                                className={`min-h-11 shrink-0 cursor-not-allowed rounded-xl px-4 py-2 text-sm font-black transition-all opacity-60 ${
-                                    isActive
-                                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20 scale-[1.02]'
-                                        : tc(
-                                              'bg-black/40 text-gray-400',
-                                              'bg-gray-100 text-gray-600'
-                                          )
-                                }`}
+                                onClick={closeMobileNav}
+                                aria-label="Tutup navigasi dashboard"
+                                className="dashboard-icon-button"
                             >
-                                {item.name}
+                                <X aria-hidden="true" />
                             </button>
-                        );
-                    }
-
-                    return (
-                        <Link
-                            key={item.path}
-                            href={item.path}
-                            aria-current={isActive ? 'page' : undefined}
-                            className={`min-h-11 shrink-0 rounded-xl px-4 py-2 text-sm font-black transition-all ${
-                                isActive
-                                    ? 'bg-[var(--ui-accent)] text-[var(--ui-accent-contrast)] shadow-lg shadow-blue-500/20'
-                                    : tc(
-                                          'bg-[var(--ui-surface-muted)] text-[var(--ui-muted)] hover:bg-[var(--ui-border)] hover:text-[var(--ui-text)]',
-                                          'bg-[var(--ui-surface-muted)] text-[var(--ui-muted)] hover:bg-[var(--ui-border)] hover:text-[var(--ui-text)]'
-                                      )
-                            }`}
-                        >
-                            {item.name}
-                        </Link>
-                    );
-                })}
+                        </div>
+                        <div className="dashboard-sidebar-label">WORKSPACE</div>
+                        <DashboardNavigation pathname={pathname} user={user} onNavigate={closeMobileNav} />
+                        <div className="dashboard-drawer-footer">
+                            <span className="dashboard-profile-avatar" aria-hidden="true">
+                                {user.username?.charAt(0)?.toUpperCase() || 'J'}
+                            </span>
+                            <span className="dashboard-profile-copy">
+                                <strong>{user.username}</strong>
+                                <small>Personal workspace</small>
+                            </span>
+                        </div>
+                    </section>
                 </div>
-            </nav>
-
-            {/* Main Content Area */}
-            <div>{children}</div>
+            )}
         </div>
     );
 }

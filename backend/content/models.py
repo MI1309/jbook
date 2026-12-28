@@ -128,7 +128,7 @@ class Vocab(models.Model):
     reading = models.CharField(max_length=255)
     furigana = models.CharField(max_length=255, blank=True, null=True, help_text="Cara baca spesifik dalam Kana (Furigana)")
     meaning = models.CharField(max_length=255, help_text="Arti kata dalam Bahasa Indonesia")
-    word_type = models.CharField(max_length=20, choices=WordType.choices, blank=True, null=True, help_text="Tipe kata (e.g. Noun, Godan Verb)")
+    word_type = models.CharField(max_length=50, choices=WordType.choices, blank=True, null=True, help_text="Tipe kata (e.g. Noun, Godan Verb)")
     kanji_rel = models.ManyToManyField(Kanji, related_name='vocab', blank=True)
     jlpt_level = models.IntegerField(choices=JLPTLevel.choices, default=JLPTLevel.N5)
     examples = models.JSONField(default=list, help_text="Contoh kalimat")
@@ -157,7 +157,7 @@ class GrammarSentence(models.Model):
 
 class Particle(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    character = models.CharField(max_length=10, help_text="Karakter partikel (e.g. は, が, を)")
+    character = models.CharField(max_length=32, help_text="Karakter partikel (e.g. は, が, を)")
     meaning = models.CharField(max_length=255, help_text="Arti/Fungsi singkat")
     explanation = models.TextField(help_text="Penjelasan penggunaan")
     jlpt_level = models.IntegerField(choices=JLPTLevel.choices, default=JLPTLevel.N5)

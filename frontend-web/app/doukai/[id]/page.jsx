@@ -5,6 +5,7 @@ import { getDoukaiPassage } from '@/lib/api';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
+import JapaneseLoading from '@/components/common/JapaneseLoading';
 
 export default function DoukaiDetailPage() {
     const { id } = useParams();
@@ -32,7 +33,7 @@ export default function DoukaiDetailPage() {
         }
     }, [id]);
 
-    if (loading) return <div className="py-32 text-center animate-pulse font-black text-gray-400">🏮 Memuat Cerita...</div>;
+    if (loading) return <JapaneseLoading label="Memuat cerita..." description="Menyiapkan bacaan dan pertanyaan" className="min-h-[50vh] px-4" />;
 
     if (!passage) {
         return (

@@ -8,14 +8,14 @@ import { API_URL } from '@/lib/api';
 
 // --- INLINE SVG COMPONENTS (HARDCODED) ---
 const BaseIcon = ({ children, className = "h-5 w-5", ...props }) => (
-    <svg 
-        xmlns="http://www.w3.org/2000/svg" 
-        viewBox="0 0 24 24" 
-        fill="none" 
-        stroke="currentColor" 
-        strokeWidth="2" 
-        strokeLinecap="round" 
-        strokeLinejoin="round" 
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         className={className}
         {...props}
     >
@@ -100,18 +100,18 @@ const IconLock = (props) => (
 
 function Metric({ icon: Icon, label, value, detail, color, loading }) {
     return (
-        <div className="ui-card rounded-xl p-5">
+        <div className="ui-card rounded-[var(--radius-lg)] p-5">
             <div className="flex items-start justify-between gap-3">
                 <div>
-                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</p>
-                    <p className="mt-2 min-h-9 text-3xl font-semibold tabular-nums text-slate-950 dark:text-white">
-                        {loading ? <span aria-hidden="true" className="block h-8 w-20 animate-pulse rounded bg-slate-200 dark:bg-slate-800" /> : value}
+                    <p className="text-sm font-medium text-[var(--text-muted)] dark:text-[var(--text-muted)]">{label}</p>
+                    <p className="mt-2 min-h-9 text-3xl font-semibold tabular-nums text-[var(--text-primary)] dark:text-[var(--text-primary)]">
+                        {loading ? <span aria-hidden="true" className="block h-8 w-20 animate-pulse rounded-[var(--radius-sm)] bg-[var(--surface-muted)] dark:bg-[var(--surface-overlay)]" /> : value}
                     </p>
-                    <p className="mt-1 min-h-4 text-xs text-slate-500 dark:text-slate-400">
-                        {loading ? <span aria-hidden="true" className="block h-3 w-28 animate-pulse rounded bg-slate-100 dark:bg-slate-900" /> : detail}
+                    <p className="mt-1 min-h-4 text-xs text-[var(--text-muted)] dark:text-[var(--text-muted)]">
+                        {loading ? <span aria-hidden="true" className="block h-3 w-28 animate-pulse rounded-[var(--radius-sm)] bg-[var(--surface-raised)] dark:bg-[var(--surface-overlay)]" /> : detail}
                     </p>
                 </div>
-                <span className={`rounded-lg p-2.5 ${color}`}>
+                <span className={`rounded-[var(--radius-md)] p-2.5 ${color}`}>
                     <Icon aria-hidden="true" className="h-5 w-5" />
                 </span>
             </div>
@@ -183,12 +183,12 @@ export default function Dashboard() {
     return (
         <section aria-labelledby="learning-dashboard-title" className="dashboard-content mb-10 space-y-6">
             {error ? (
-                <div role="alert" className="flex flex-col gap-4 rounded-xl border border-rose-200 bg-rose-50 p-5 text-rose-900 sm:flex-row sm:items-center sm:justify-between dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200">
+                <div role="alert" className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--danger-border)] bg-[var(--danger-surface)] p-5 text-[var(--danger)] sm:flex-row sm:items-center sm:justify-between dark:border-[var(--danger-border)] dark:bg-[var(--danger-surface)] dark:text-[var(--danger)]">
                     <p className="text-sm">{error}</p>
                     <button
                         type="button"
                         onClick={() => setReloadKey((key) => key + 1)}
-                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-current px-3 text-sm font-semibold hover:bg-white/60 dark:hover:bg-black/20"
+                        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-[var(--radius-md)] border border-current px-3 text-sm font-semibold hover:bg-[var(--surface-raised)] dark:hover:bg-[var(--surface)]"
                     >
                         <IconRefresh aria-hidden="true" className="h-4 w-4" />
                         Coba lagi
@@ -206,7 +206,7 @@ export default function Dashboard() {
                                 <p className="ui-text-muted mt-2 max-w-xl text-sm">Satu langkah kecil hari ini membawa kamu lebih dekat ke target bahasa Jepang.</p>
                             </div>
                             <div className="ui-surface-muted flex w-full min-w-0 items-center gap-3 px-4 py-3 sm:min-w-64">
-                                <IconTrophy aria-hidden="true" className="h-6 w-6 text-amber-500 dark:text-amber-300" />
+                                <IconTrophy aria-hidden="true" className="h-6 w-6 text-[var(--warning)] dark:text-[var(--warning)]" />
                                 <div className="min-w-0 flex-1">
                                     <p className="ui-text-muted text-xs">Total Poin TTS</p>
                                     <p className="text-2xl font-semibold tabular-nums" aria-live="polite">{loading ? '—' : (stats?.total_tts_points ?? 0).toLocaleString('id-ID')}</p>
@@ -219,15 +219,15 @@ export default function Dashboard() {
                         </div>
                     </header>
 
-                    <section aria-label="Review hari ini" className="flex flex-col gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center sm:justify-between dark:border-emerald-900/50 dark:bg-emerald-950/20">
+                    <section aria-label="Review hari ini" className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--success-border)] bg-[var(--success-surface)] p-5 sm:flex-row sm:items-center sm:justify-between dark:border-[var(--success-border)] dark:bg-[var(--success-surface)]">
                         <div>
-                            <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-200">Review Hari Ini</p>
-                            <p className="mt-1 text-sm text-emerald-900/80 dark:text-emerald-100/80">
+                            <p className="text-sm font-semibold text-[var(--success)] dark:text-[var(--success)]">Review Hari Ini</p>
+                            <p className="mt-1 text-sm text-[var(--success)] dark:text-[var(--success)]">
                                 {loading ? 'Menyiapkan antrean belajarmu…' : `${(stats?.due_today ?? 0).toLocaleString('id-ID')} kosakata jatuh tempo di koleksi.`}
                                 {' '}Antrean juga mempertimbangkan kesalahan dan bookmark.
                             </p>
                         </div>
-                        <Link href="/dashboard/review" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-emerald-800 px-4 text-sm font-semibold text-white hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500">
+                        <Link href="/dashboard/review" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--success)] px-4 text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--success-surface)] dark:bg-[var(--success)] dark:hover:bg-[var(--success)]">
                             Buka antrean review
                         </Link>
                     </section>
@@ -238,7 +238,7 @@ export default function Dashboard() {
                             label="Koleksi Kosakata"
                             value={(stats?.total_saved ?? 0).toLocaleString('id-ID')}
                             detail="kata tersimpan untuk diulang"
-                            color="bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300"
+                            color="bg-[var(--info-surface)] text-[var(--info)] dark:bg-[var(--info-surface)] dark:text-[var(--info)]"
                             loading={loading}
                         />
                         <Metric
@@ -246,7 +246,7 @@ export default function Dashboard() {
                             label="Sesi Game TTS"
                             value={(stats?.tts_games_played ?? 0).toLocaleString('id-ID')}
                             detail="sesi permainan tercatat"
-                            color="bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
+                            color="bg-[var(--warning-surface)] text-[var(--warning)] dark:bg-[var(--warning-surface)] dark:text-[var(--warning)]"
                             loading={loading}
                         />
                         <Metric
@@ -254,7 +254,7 @@ export default function Dashboard() {
                             label="Streak Belajar"
                             value={`${(stats?.current_streak ?? 0).toLocaleString('id-ID')} hari`}
                             detail={`Rekor ${ (stats?.longest_streak ?? 0).toLocaleString('id-ID') } hari`}
-                            color="bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300"
+                            color="bg-[var(--warning-surface)] text-[var(--warning)] dark:bg-[var(--warning-surface)] dark:text-[var(--warning)]"
                             loading={loading}
                         />
                         <Metric
@@ -262,7 +262,7 @@ export default function Dashboard() {
                             label="Perlu Diulang"
                             value={(stats?.due_today ?? 0).toLocaleString('id-ID')}
                             detail="kosakata jatuh tempo atau terlewat"
-                            color="bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
+                            color="bg-[var(--danger-surface)] text-[var(--danger)] dark:bg-[var(--danger-surface)] dark:text-[var(--danger)]"
                             loading={loading}
                         />
                         <Metric
@@ -270,7 +270,7 @@ export default function Dashboard() {
                             label="Retensi Kosakata"
                             value={`${(stats?.retention_rate ?? 0).toLocaleString('id-ID')}%`}
                             detail="vocab direview yang pernah naik level"
-                            color="bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                            color="bg-[var(--success-surface)] text-[var(--success)] dark:bg-[var(--success-surface)] dark:text-[var(--success)]"
                             loading={loading}
                         />
                         <Metric
@@ -278,74 +278,74 @@ export default function Dashboard() {
                             label="Waktu Belajar"
                             value={`${Math.round((stats?.total_time_spent ?? 0) / 60).toLocaleString('id-ID')} mnt`}
                             detail="durasi sesi belajar selesai"
-                            color="bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"
+                            color="bg-[var(--accent-surface)] text-[var(--accent)] dark:bg-[var(--accent-surface)] dark:text-[var(--accent)]"
                             loading={loading}
                         />
                     </div>
 
-                    <section aria-labelledby="roadmap-heading" className="ui-card rounded-xl p-5 sm:p-6">
+                    <section aria-labelledby="roadmap-heading" className="ui-card rounded-[var(--radius-lg)] p-5 sm:p-6">
                         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ui-success)]">Peta perjalanan</p>
                                 <h3 id="roadmap-heading" className="mt-1 text-lg font-semibold text-[var(--ui-text)]">Roadmap Belajar</h3>
                             </div>
-                            <p className="text-sm text-slate-500 dark:text-slate-400">
+                            <p className="text-sm text-[var(--text-muted)] dark:text-[var(--text-muted)]">
                                 {stats?.next_stage ? `Selanjutnya: ${stats.next_stage.title}` : 'Semua tahap tersedia telah selesai'}
                             </p>
                         </div>
 
                         {loading ? (
                             <div className="space-y-4" aria-label="Memuat roadmap">
-                                {[0, 1, 2].map((item) => <div key={item} className="h-14 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-900" />)}
+                                {[0, 1, 2].map((item) => <div key={item} className="h-14 animate-pulse rounded-[var(--radius-md)] bg-[var(--surface-raised)] dark:bg-[var(--surface-overlay)]" />)}
                             </div>
                         ) : (
                             <div className="space-y-4">
                                 {displayRoadmap.map((stage, index) => {
                                     const isActive = index === 0;
                                     const progress = Math.min(100, Math.max(0, Number(stage.completion_percentage) || 0));
-                                    
+
                                     return (
-                                        <div 
-                                            key={stage.stage_code} 
-                                            className={`rounded-xl border p-4 transition-all duration-300 ${
-                                                isActive 
-                                                    ? 'border-emerald-200 bg-emerald-50/30 ring-1 ring-emerald-100 dark:border-emerald-900/30 dark:bg-emerald-950/20 dark:ring-emerald-900/20' 
-                                                    : 'border-slate-100 bg-white opacity-60 grayscale-[0.5] dark:border-slate-800 dark:bg-slate-950'
+                                        <div
+                                            key={stage.stage_code}
+                                            className={`rounded-[var(--radius-lg)] border p-4 transition-all duration-300 ${
+                                                isActive
+                                                    ? 'border-[var(--success-border)] bg-[var(--success-surface)] ring-1 ring-[var(--success)] dark:border-[var(--success-border)] dark:bg-[var(--success-surface)] dark:ring-[var(--success)]'
+                                                    : 'border-[var(--border-subtle)] bg-[var(--surface-raised)] opacity-60 grayscale-[0.5] dark:border-[var(--border-strong)] dark:bg-[var(--surface-overlay)]'
                                             }`}
                                         >
                                             <div className="flex items-center justify-between gap-4">
                                                 <div className="flex min-w-0 items-center gap-3">
                                                     <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                                                        stage.is_available 
-                                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' 
-                                                            : 'bg-slate-100 text-slate-500 dark:bg-slate-900 dark:text-slate-400'
+                                                        stage.is_available
+                                                            ? 'bg-[var(--success-surface)] text-[var(--success)] dark:bg-[var(--success-surface)] dark:text-[var(--success)]'
+                                                            : 'bg-[var(--surface-raised)] text-[var(--text-muted)] dark:bg-[var(--surface-overlay)] dark:text-[var(--text-muted)]'
                                                     }`}>
-                                                        {stage.is_available 
-                                                            ? (stage.stage_code?.replace('hiragana', 'あ').replace('katakana', 'ア').toUpperCase() || '?') 
+                                                        {stage.is_available
+                                                            ? (stage.stage_code?.replace('hiragana', 'あ').replace('katakana', 'ア').toUpperCase() || '?')
                                                             : <IconLock className="h-4 w-4" />}
                                                     </span>
                                                     <div className="min-w-0">
-                                                        <p className={`truncate font-semibold text-slate-900 dark:text-slate-100 ${isActive ? 'text-base' : 'text-sm'}`}>
+                                                        <p className={`truncate font-semibold text-[var(--text-primary)] dark:text-[var(--text-primary)] ${isActive ? 'text-base' : 'text-sm'}`}>
                                                             {stage.title}
-                                                            {isActive && <span className="ml-2 inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Tahap Saat Ini</span>}
+                                                            {isActive && <span className="ml-2 inline-flex items-center rounded-full bg-[var(--success-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--success)] dark:bg-[var(--success-surface)] dark:text-[var(--success)]">Tahap Saat Ini</span>}
                                                         </p>
-                                                        {!stage.is_available && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Coming Soon</p>}
+                                                        {!stage.is_available && <p className="mt-0.5 text-xs text-[var(--text-muted)] dark:text-[var(--text-muted)]">Coming Soon</p>}
                                                     </div>
                                                 </div>
                                                 {stage.is_available && (
                                                     <div className="text-right">
-                                                        <span className={`block font-bold tabular-nums text-slate-900 dark:text-white ${isActive ? 'text-lg' : 'text-sm'}`}>
+                                                        <span className={`block font-bold tabular-nums text-[var(--text-primary)] dark:text-[var(--text-primary)] ${isActive ? 'text-lg' : 'text-sm'}`}>
                                                             {progress}%
                                                         </span>
-                                                        <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">Selesai</span>
+                                                        <span className="text-[10px] text-[var(--text-muted)] dark:text-[var(--text-muted)] uppercase tracking-wider">Selesai</span>
                                                     </div>
                                                 )}
                                             </div>
-                                            
-                                            <div className={`mt-4 h-2.5 overflow-hidden rounded-full ${stage.is_available ? 'bg-slate-100 dark:bg-slate-800' : 'bg-slate-50 dark:bg-slate-900/60'}`}>
+
+                                            <div className={`mt-4 h-2.5 overflow-hidden rounded-full ${stage.is_available ? 'bg-[var(--surface-raised)] dark:bg-[var(--surface-overlay)]' : 'bg-[var(--surface-raised)] dark:bg-[var(--surface-overlay)]'}`}>
                                                 <div
                                                     className={`h-full rounded-full transition-[width] duration-1000 ease-out ${
-                                                        stage.is_available ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' : 'bg-slate-300 dark:bg-slate-700'
+                                                        stage.is_available ? 'bg-[var(--success)] shadow-[0_0_8px_var(--success-glow)]' : 'bg-[var(--surface-muted)] dark:bg-[var(--surface-overlay)]'
                                                     }`}
                                                     style={{ width: `${stage.is_available ? progress : 0}%` }}
                                                 />
@@ -354,8 +354,8 @@ export default function Dashboard() {
                                     );
                                 })}
                                 {!roadmap.length && (
-                                    <div className="rounded-lg border border-dashed border-slate-200 py-8 text-center dark:border-slate-800">
-                                        <p className="text-sm text-slate-500 dark:text-slate-400">Tahapan belajar belum tersedia.</p>
+                                    <div className="rounded-[var(--radius-md)] border border-dashed border-[var(--border-subtle)] py-8 text-center dark:border-[var(--border-strong)]">
+                                        <p className="text-sm text-[var(--text-muted)] dark:text-[var(--text-muted)]">Tahapan belajar belum tersedia.</p>
                                     </div>
                                 )}
                             </div>

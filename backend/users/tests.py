@@ -6,6 +6,7 @@ from django.core.management import call_command, CommandError
 from django.test import TestCase, override_settings
 from django.test import RequestFactory
 from django.contrib.auth import get_user_model
+from django.db.models.signals import post_save
 from unittest.mock import patch
 from ninja_jwt.tokens import RefreshToken
 from users.privacy import email_lookup_digest
@@ -118,6 +119,13 @@ class ProfileImageApiTests(TestCase):
 
 	def test_user_profile_is_created_automatically(self):
 		self.assertTrue(UserProfile.objects.filter(user=self.user).exists())
+
+	def test_user_profile_signal_skips_raw_fixture_saves(self):
+		UserProfile.objects.filter(user=self.user).delete()
+
+		post_save.send(sender=get_user_model(), instance=self.user, created=True, raw=True)
+
+		self.assertFalse(UserProfile.objects.filter(user=self.user).exists())
 
 
 @override_settings(

@@ -69,13 +69,13 @@ export default function BookmarksPage() {
     };
 
     const visibleItems = filter === 'all' ? items : items.filter((item) => item.type === filter);
-    const surface = isDark ? 'border-gray-800 bg-[#111113]' : 'border-gray-200 bg-white';
-    const primaryText = isDark ? 'text-white' : 'text-gray-900';
-    const secondaryText = isDark ? 'text-gray-400' : 'text-gray-600';
+    const surface = isDark ? 'border-[var(--border-strong)] bg-[var(--surface)]' : 'border-[var(--border-subtle)] bg-[var(--surface-raised)]';
+    const primaryText = 'text-[var(--text-primary)]';
+    const secondaryText = isDark ? 'text-[var(--text-muted)]' : 'text-[var(--text-secondary)]';
 
     return (
         <section className="space-y-6">
-            <header className="flex flex-col gap-4 border-b border-[var(--border-color)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <header className="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <div className={`mb-2 flex items-center gap-2 text-sm font-bold ${secondaryText}`}>
                         <Bookmark className="h-4 w-4" /> Materi tersimpan
@@ -90,9 +90,9 @@ export default function BookmarksPage() {
                             type="button"
                             onClick={() => setFilter(item.value)}
                             aria-pressed={filter === item.value}
-                            className={`min-h-10 rounded-lg px-3 text-sm font-bold transition ${filter === item.value
-                                ? 'bg-accent-blue text-white'
-                                : isDark ? 'bg-white/5 text-gray-300 hover:bg-white/10' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            className={`min-h-10 rounded-[var(--radius-md)] px-3 text-sm font-bold transition ${filter === item.value
+                                ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
+                                : isDark ? 'bg-[var(--surface-raised)] text-[var(--text-primary)] hover:bg-[var(--surface-raised)]' : 'bg-[var(--surface-raised)] text-[var(--text-secondary)] hover:bg-[var(--surface-muted)]'
                             }`}
                         >
                             {item.label}
@@ -110,10 +110,10 @@ export default function BookmarksPage() {
                     <p className={`mt-1 text-sm ${secondaryText}`}>Simpan materi dari halaman detail untuk dipelajari lagi di sini.</p>
                 </div>
             ) : (
-                <ul className="divide-y divide-[var(--border-color)]">
+                <ul className="divide-y divide-[var(--border-subtle)]">
                     {visibleItems.map((item) => (
                         <li key={`${item.type}-${item.content_id}`} className="flex min-w-0 items-center gap-3 py-4 sm:gap-4">
-                            <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border ${surface} ${primaryText}`} aria-hidden="true">
+                            <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border ${surface} ${primaryText}`} aria-hidden="true">
                                 {item.type === 'kanji' ? <span className="font-japanese text-xl font-black">{item.title}</span> : <BookOpen className="h-5 w-5" />}
                             </div>
                             <button
@@ -131,7 +131,7 @@ export default function BookmarksPage() {
                                 disabled={removingId === item.content_id}
                                 aria-label={`Hapus bookmark ${item.title}`}
                                 title="Hapus bookmark"
-                                className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition disabled:opacity-50 ${isDark ? 'border-gray-700 text-gray-300 hover:bg-red-950/40 hover:text-red-300' : 'border-gray-200 text-gray-600 hover:bg-red-50 hover:text-red-700'}`}
+                                className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border transition disabled:opacity-50 ${isDark ? 'border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--danger-surface)] hover:text-[var(--danger)]' : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--danger-surface)] hover:text-[var(--danger)]'}`}
                             >
                                 <BookmarkX className="h-4 w-4" />
                             </button>
@@ -140,7 +140,7 @@ export default function BookmarksPage() {
                 </ul>
             )}
 
-            {detail?.type === 'kanji' && <KanjiDetailModal id={detail.content_id} onClose={() => setDetail(null)} />}
+            {detail?.type === 'kanji' && <KanjiDetailModal id={detail.content_id} onClose={() => setDetail(null)} backLabel="Kembali ke Bookmark" />}
             {detail?.type === 'kotoba' && <KotobaDetailModal id={detail.content_id} onClose={() => setDetail(null)} />}
             {detail?.type === 'bunpo' && <BunpoDetailModal id={detail.content_id} onClose={() => setDetail(null)} />}
         </section>

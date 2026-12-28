@@ -130,7 +130,11 @@ openssl rand -hex 32
 
 Simpan kunci yang sama secara permanen di PythonAnywhere dan di backup rahasia di luar database. Jangan menggantinya: kunci ini diperlukan untuk mendekripsi email dan menjalankan login/reset password. Sebelum migrasi privasi email, backup database; setelah key tersedia dan dependency terbaru terpasang, jalankan `python manage.py migrate`, verifikasi aplikasi, lalu reload web app. Backup database yang dibuat sebelum migrasi masih dapat berisi email plaintext dan harus diamankan atau dihapus sesuai kebijakan retensi.
 
-Dengan `DATABASE_URL` kosong, Django memakai `backend/db.sqlite3`; tidak perlu memasang atau menjalankan PostgreSQL untuk setup lokal. SMTP dan Google OAuth juga opsional. Tanpa kredensialnya, email reset password dan Google sign-in tidak aktif, tetapi backend tetap dapat dijalankan.
+Dengan `DATABASE_URL` kosong, Django memakai `backend/db.sqlite3`; tidak perlu memasang atau menjalankan PostgreSQL untuk setup lokal. Untuk memakai Neon, backend membutuhkan `DATABASE_URL` PostgreSQL dan driver `psycopg` yang sudah tercantum di `requirements.txt`. Neon CLI menyimpan koneksi di `.env.local` pada root repository, tetapi Django hanya memuat `backend/.env`; salin connection string ke `DATABASE_URL` di `backend/.env` hanya jika memang ingin backend lokal terhubung ke branch tersebut. Jangan arahkan pengembangan lokal ke branch production karena perubahan data akan masuk ke database publik. Gunakan branch Neon terpisah untuk development.
+
+Mengisi `DATABASE_URL` tidak memindahkan data dari SQLite. Sebelum mengganti database production, backup SQLite server dan rencanakan pemindahan data secara terpisah; jangan jalankan migrasi pada database Neon kosong lalu menganggap data lama sudah ikut.
+
+SMTP dan Google OAuth juga opsional. Tanpa kredensialnya, email reset password dan Google sign-in tidak aktif, tetapi backend tetap dapat dijalankan.
 
 ## 5. Jalankan Pemeriksaan dan Migrasi
 

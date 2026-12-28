@@ -26,17 +26,17 @@ const variants = {
     info: {
         role: 'status',
         icon: IconInfo,
-        style: 'border-blue-300 bg-blue-50 text-blue-950 dark:border-blue-600/80 dark:bg-blue-950/75 dark:text-blue-50',
+        style: 'border-[var(--info-border)] bg-[var(--info-surface)] text-[var(--info)]',
     },
     warning: {
         role: 'alert',
         icon: IconAlert,
-        style: 'border-red-200 bg-red-50 text-red-900 dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-100',
+        style: 'border-[var(--danger-hover)] bg-[var(--danger)] text-[var(--accent-contrast)]',
     },
     success: {
         role: 'status',
         icon: IconSuccess,
-        style: 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/70 dark:bg-emerald-950/40 dark:text-emerald-100',
+        style: 'border-[var(--success-border)] bg-[var(--success-surface)] text-[var(--success)]',
     },
 };
 
@@ -48,7 +48,13 @@ export default function AppMessage({ variant = 'info', children, className = '',
         <div
             role={role || messageVariant.role}
             aria-live={messageVariant.role === 'alert' ? 'assertive' : 'polite'}
-            className={`flex items-center gap-3 rounded-xl border ${compact ? 'min-h-12 w-full px-4 py-2.5 text-sm' : 'px-4 py-3 text-sm'} font-semibold shadow-sm ${messageVariant.style} ${className}`}
+            style={variant === 'warning' ? {
+                color: 'var(--accent-contrast)',
+                backgroundColor: 'var(--danger)',
+                borderColor: 'var(--danger-hover)',
+                opacity: 1,
+            } : undefined}
+            className={`flex items-center gap-3 rounded-[var(--radius-md)] border ${compact ? 'min-h-12 w-full px-4 py-2.5 text-sm' : 'px-4 py-3 text-sm'} font-semibold shadow-sm ${messageVariant.style} ${className}`}
         >
             <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
             <div className="min-w-0 flex-1">{children}</div>
@@ -62,13 +68,19 @@ function createToast(variant, message, options = {}) {
     }
 
     const { className, bodyClassName, icon, theme, ...toastOptions } = options;
+    const autoClose = toastOptions.autoClose ?? (variant === 'warning' ? 7000 : 4000);
     return toast[variant === 'warning' ? 'error' : variant](
         <AppMessage variant={variant} compact>
             {message}
         </AppMessage>,
         {
             ...toastOptions,
-            theme: theme || 'dark',
+            autoClose,
+            theme: theme || (
+                typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
+                    ? 'dark'
+                    : 'light'
+            ),
             icon: icon ?? false,
             className: `${className || ''} !w-[min(22rem,calc(100vw-2rem))] !overflow-hidden !rounded-2xl !bg-transparent !p-0 !shadow-none`,
             bodyClassName: `${bodyClassName || ''} !m-0 !w-full !min-w-0 !p-0`,

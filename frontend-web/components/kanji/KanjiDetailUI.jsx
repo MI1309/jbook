@@ -12,10 +12,9 @@ import { useAuth } from '@/context/AuthContext';
 import { Edit2, Check, X, Trash, ArrowLeft, BookOpen, Layers, Sparkles } from 'lucide-react';
 import Cookies from 'js-cookie';
 import { appToast as toast } from '@/components/common/AppMessage';
-import { getRadicalInfo } from '@/lib/radicals';
 import BookmarkButton from '@/components/common/BookmarkButton';
 
-export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backHref, backLabel }) {
+export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backHref, backLabel, onClose }) {
     const router = useRouter();
     const { user } = useAuth();
     const [kanji, setKanji] = useState(initialKanji);
@@ -142,31 +141,39 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
     };
 
     const currentLevel = String(kanji?.jlpt_level || level || '5').replace(/^n/i, '');
-    const radicalInfo = kanji?.radical ? getRadicalInfo(kanji.radical) : null;
     const safeBackHref = backHref || `/kanji/n${currentLevel}`;
     const safeBackLabel = backLabel || `Kembali ke daftar N${currentLevel}`;
 
     return (
         <main className="washi-texture min-h-screen bg-[var(--background)] text-[var(--foreground)]">
             <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
-                {/* Breadcrumb Navigation */}
-                <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center text-xs sm:text-sm text-gray-500">
-                    <Link href="/" className="font-semibold hover:text-accent-blue hover:underline">
-                        Beranda
-                    </Link>
-                    <span aria-hidden="true" className="px-2">/</span>
-                    <Link href="/kanji" className="font-semibold hover:text-accent-blue hover:underline">
-                        Kanji
-                    </Link>
-                    <span aria-hidden="true" className="px-2">/</span>
-                    <Link href={safeBackHref} className="font-semibold hover:text-accent-blue hover:underline">
-                        N{currentLevel}
-                    </Link>
-                    <span aria-hidden="true" className="px-2">/</span>
-                    <span aria-current="page" className="font-bold font-japanese text-[var(--foreground)]">
-                        {kanji?.character}
-                    </span>
-                </nav>
+                {onClose ? (
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="mb-6 inline-flex min-h-11 items-center font-black text-gray-500 transition-all hover:text-blue-600"
+                    >
+                        ← {backLabel || 'Kembali'}
+                    </button>
+                ) : (
+                    <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center text-xs sm:text-sm text-gray-500">
+                        <Link href="/" className="font-semibold hover:text-accent-blue hover:underline">
+                            Beranda
+                        </Link>
+                        <span aria-hidden="true" className="px-2">/</span>
+                        <Link href="/kanji" className="font-semibold hover:text-accent-blue hover:underline">
+                            Kanji
+                        </Link>
+                        <span aria-hidden="true" className="px-2">/</span>
+                        <Link href={safeBackHref} className="font-semibold hover:text-accent-blue hover:underline">
+                            N{currentLevel}
+                        </Link>
+                        <span aria-hidden="true" className="px-2">/</span>
+                        <span aria-current="page" className="font-bold font-japanese text-[var(--foreground)]">
+                            {kanji?.character}
+                        </span>
+                    </nav>
+                )}
 
                 {/* Hero / Header Card */}
                 <header className="rounded-3xl border border-[var(--border-color)] bg-[var(--card-bg)] p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden mb-8">
@@ -318,7 +325,6 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
                                     >
                                         <span className="text-gray-400">部首 (Radikal):</span>
                                         <span className="font-japanese text-sm font-black text-accent-blue">{kanji.radical}</span>
-                                        {radicalInfo?.name && <span className="text-[11px] text-gray-500">({radicalInfo.name})</span>}
                                     </Link>
                                 )}
                             </div>
@@ -418,14 +424,7 @@ export default function KanjiDetailUI({ kanji: initialKanji, level = 'n5', backH
                                     <span className="font-japanese text-3xl font-black text-accent-blue group-hover:scale-110 transition-transform w-10 text-center">
                                         {kanji.radical}
                                     </span>
-                                    <div className="min-w-0">
-                                        <span className="block text-sm font-bold text-[var(--foreground)]">
-                                            {radicalInfo?.name || 'Radikal'}
-                                        </span>
-                                        <span className="block text-xs text-gray-500 truncate">
-                                            {radicalInfo?.meaning || 'Komponen pembentuk kanji'}
-                                        </span>
-                                    </div>
+                                    <span className="text-xs text-gray-500">Komponen pembentuk kanji</span>
                                 </Link>
                             </section>
                         )}

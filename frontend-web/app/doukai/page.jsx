@@ -5,6 +5,7 @@ import { getDoukaiPassages } from '@/lib/api';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
+import JapaneseLoading from '@/components/common/JapaneseLoading';
 
 function DoukaiContent() {
     const { theme, mounted } = useTheme();
@@ -30,7 +31,7 @@ function DoukaiContent() {
         fetchData();
     }, [book, chapter]);
 
-    if (loading) return <div className="py-32 text-center animate-pulse text-gray-400 dark:text-gray-600 font-black">🏮 Memuat Doukai...</div>;
+    if (loading) return <JapaneseLoading label="Memuat Doukai..." description="Menyiapkan bacaan untukmu" className="min-h-[50vh] px-4" />;
 
     const textColor = !mounted ? 'text-black' : (theme === 'dark' ? 'text-white' : 'text-black');
     const subTextColor = !mounted ? 'text-gray-400' : (theme === 'dark' ? 'text-gray-500' : 'text-gray-500');
