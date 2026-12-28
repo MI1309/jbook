@@ -146,9 +146,9 @@ Contoh deployment ke **PythonAnywhere** (hosting Django yang ramah pemula)!
    DEBUG=False
    SECRET_KEY=<paste-a-random-key-generated-on-this-server>
    ALLOWED_HOSTS=japan.pythonanywhere.com
-   CORS_ALLOWED_ORIGINS=https://jbook-five.vercel.app,https://japan.pythonanywhere.com
-   CSRF_TRUSTED_ORIGINS=https://jbook-five.vercel.app,https://japan.pythonanywhere.com
-   FRONTEND_URL=https://jbook-five.vercel.app
+   CORS_ALLOWED_ORIGINS=https://jbook.my.id,https://jbook-five.vercel.app,https://japan.pythonanywhere.com
+   CSRF_TRUSTED_ORIGINS=https://jbook.my.id,https://jbook-five.vercel.app,https://japan.pythonanywhere.com
+   FRONTEND_URL=https://jbook.my.id
    BACKEND_URL=https://japan.pythonanywhere.com
    GOOGLE_CLIENT_ID=<google-oauth-client-id>
    EMAIL_HOST=smtp.gmail.com
@@ -258,6 +258,7 @@ Deploy ke **Vercel** (mudah dan gratis untuk Next.js)!
    API_PROXY_TARGET=https://jbook-be.vercel.app/api
    ```
 2. Di Vercel, set kedua variabel tersebut pada project frontend untuk environment **Production**. Hapus atau ganti nilai lama yang menunjuk ke PythonAnywhere, lalu redeploy agar frontend dan rendering server memakai backend/database yang sama. `NEXT_PUBLIC_` dapat diakses browser; `API_PROXY_TARGET` adalah konfigurasi server-side.
+3. Di project backend Vercel (`jbook-be`), set `CORS_ALLOWED_ORIGINS` ke `https://jbook.my.id,https://jbook-five.vercel.app,https://japan.pythonanywhere.com` dan `CSRF_TRUSTED_ORIGINS` ke daftar domain yang sama. Set `FRONTEND_URL=https://jbook.my.id` untuk tautan email/reset password, lalu redeploy backend. Variabel environment yang sudah ada akan menimpa default pada kode.
 
 #### Langkah 2: Deploy ke Vercel (Cara Termudah!)
 1. Push kode kamu ke GitHub/GitLab/Bitbucket

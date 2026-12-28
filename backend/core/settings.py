@@ -148,7 +148,7 @@ ROOT_URLCONF = "core.urls"
 _CORS_DEFAULT = (
     "http://localhost:3000,http://127.0.0.1:3000,http://localhost:8000"
     if DEBUG else
-    "https://jbook-five.vercel.app,https://japan.pythonanywhere.com"
+    "https://jbook.my.id,https://jbook-five.vercel.app,https://japan.pythonanywhere.com"
 )
 _CORS_ORIGINS = [
     o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", _CORS_DEFAULT).split(",")
@@ -168,7 +168,7 @@ CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = [
     o.strip() for o in os.environ.get(
         "CSRF_TRUSTED_ORIGINS",
-        "http://localhost:3000,https://jbook-five.vercel.app"
+        "http://localhost:3000,https://jbook.my.id,https://jbook-five.vercel.app"
     ).split(",")
     if o.strip()
 ]
@@ -328,7 +328,7 @@ DEFAULT_FROM_EMAIL = (
     or "noreply@jbook.local"
 )
 
-FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000" if DEBUG else "https://jbook-five.vercel.app")
+FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000" if DEBUG else "https://jbook.my.id")
 _VERCEL_PRODUCTION_URL = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "").strip()
 _BACKEND_URL_DEFAULT = (
     "http://localhost:8000" if DEBUG else
