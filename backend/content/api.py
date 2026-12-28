@@ -2,7 +2,8 @@ import json
 from difflib import get_close_matches
 from typing import Any
 from django.db import IntegrityError, transaction
-from ninja import Router, Schema, Query
+from ninja import File, Router, Schema, Query
+from ninja.files import UploadedFile
 from ninja.errors import HttpError
 from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
@@ -939,7 +940,54 @@ def list_vocab(request,
         "page": params.page,
         "pages": pages
     }
+class SyncRequestSchema(Schema):
+    data: List[dict]
 
+
+class TranslateRequestSchema(Schema):
+    text: str = Field(..., max_length=500)
+
+
+@router.post("/kotoba/sync", auth=AuthBearer())
+@rate_limit(key='user', rate='10/m')
+def sync_kotoba(request, payload: SyncRequestSchema):
+    from utils.kotoba_sync import sync_kotoba_data
+    if len(payload.data) > 1000:
+        return 400, {"error": "Batch sync limited to 1000 items per request"}
+    return sync_kotoba_data(payload.data)
+
+
+@router.post("/kotoba/translate", auth=AuthBearer())
+@rate_limit(key='ip', rate='60/m')
+def translate_kotoba(request, payload: TranslateRequestSchema):
+    from utils.kotoba_sync import translate_ja_to_id, generate_furigana
+    meaning = translate_ja_to_id(payload.text)
+    furigana = generate_furigana(payload.text)
+    return {"word": payload.text, "meaning": meaning, "furigana": furigana}
+
+
+@router.post("/kotoba/import", auth=AuthBearer())
+@rate_limit(key='user', rate='5/m')
+def import_kotoba(request, file: UploadedFile = File(...)):
+    import json
+    from utils.kotoba_sync import sync_kotoba_data
+    max_size = 5 * 1024 * 1024
+    if hasattr(file, 'size') and file.size > max_size:
+        return 400, {"error": "File too large. Max 5MB."}
+    try:
+        raw = file.read()
+        if len(raw) > max_size:
+            return 400, {"error": "File too large. Max 5MB."}
+        data = json.loads(raw.decode('utf-8'))
+        if not isinstance(data, list):
+            return 400, {"error": "Format JSON harus array/list of objects."}
+        if len(data) > 10000:
+            return 400, {"error": "Too many items. Max 10000 per import."}
+        return sync_kotoba_data(data)
+    except json.JSONDecodeError:
+        return 400, {"error": "Invalid JSON format"}
+    except Exception:
+        return 400, {"error": "Import failed"}
 
 
 @router.get("/kotoba/{vocab_id}", response=VocabSchema)
@@ -1071,12 +1119,6 @@ class VocabCreateSchema(Schema):
     jlpt_level: Optional[int] = Field(5, ge=1, le=5)
     examples: List[dict] = Field(default_factory=list)
 
-class SyncRequestSchema(Schema):
-    data: List[dict]
-
-class TranslateRequestSchema(Schema):
-    text: str = Field(..., max_length=500)
-
 @router.post("/kotoba", response={200: VocabSchema, 400: dict}, auth=AuthBearer())
 @router.post("/vocab", response={200: VocabSchema, 400: dict}, auth=AuthBearer())
 @rate_limit(key='user', rate='30/m')
@@ -1096,50 +1138,6 @@ def delete_vocab(request, vocab_id: str):
     vocab = get_object_or_404(Vocab, id=vocab_id)
     vocab.delete()
     return {"success": True}
-
-@router.post("/kotoba/sync", auth=AuthBearer())
-@rate_limit(key='user', rate='10/m')
-def sync_kotoba(request, payload: SyncRequestSchema):
-    from utils.kotoba_sync import sync_kotoba_data
-    if len(payload.data) > 1000:
-        return 400, {"error": "Batch sync limited to 1000 items per request"}
-    stats = sync_kotoba_data(payload.data)
-    return stats
-
-@router.post("/kotoba/translate", auth=AuthBearer())
-@rate_limit(key='ip', rate='60/m')
-def translate_kotoba(request, payload: TranslateRequestSchema):
-    from utils.kotoba_sync import translate_ja_to_id, generate_furigana
-    meaning = translate_ja_to_id(payload.text)
-    furigana = generate_furigana(payload.text)
-    return {"word": payload.text, "meaning": meaning, "furigana": furigana}
-
-from ninja import File
-from ninja.files import UploadedFile
-
-@router.post("/kotoba/import", auth=AuthBearer())
-@rate_limit(key='user', rate='5/m')
-def import_kotoba(request, file: UploadedFile = File(...)):
-    import json
-    from utils.kotoba_sync import sync_kotoba_data
-    max_size = 5 * 1024 * 1024
-    if hasattr(file, 'size') and file.size > max_size:
-        return 400, {"error": "File too large. Max 5MB."}
-    try:
-        raw = file.read()
-        if len(raw) > max_size:
-            return 400, {"error": "File too large. Max 5MB."}
-        data = json.loads(raw.decode('utf-8'))
-        if not isinstance(data, list):
-            return 400, {"error": "Format JSON harus array/list of objects."}
-        if len(data) > 10000:
-            return 400, {"error": "Too many items. Max 10000 per import."}
-        stats = sync_kotoba_data(data)
-        return stats
-    except json.JSONDecodeError:
-        return 400, {"error": "Invalid JSON format"}
-    except Exception as e:
-        return 400, {"error": "Import failed"}
 
 @router.get("/blog", response=List[BlogSchema])
 def list_blog(request):
