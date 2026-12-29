@@ -68,7 +68,7 @@ export default function ClientShell({ children }) {
             >
                 {children}
             </main>
-            {!isAdminRoute && !isAuthRoute && <Footer />}
+            {!isAdminRoute && !isDashboardRoute && !isAuthRoute && <Footer />}
             {!isAdminRoute && !isAuthRoute && <BackToTop />}
             {!isAdminRoute && !isAuthRoute && <ChangelogNotification />}
         </div>

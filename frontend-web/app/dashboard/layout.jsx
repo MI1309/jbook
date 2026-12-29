@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
     AudioLines,
+    ArrowLeft,
     Bookmark,
     Database,
     History,
@@ -164,6 +165,9 @@ export default function DashboardLayout({ children }) {
                     <span className="dashboard-brand-mark" aria-hidden="true">J</span>
                     <span>JBook <span className="dashboard-mobile-context">/ Dashboard</span></span>
                 </div>
+                <Link href="/" className="dashboard-mobile-exit" aria-label="Kembali ke JBook" title="Kembali ke JBook">
+                    <ArrowLeft aria-hidden="true" />
+                </Link>
                 <FuriganaToggle showFurigana={showFurigana} toggleFurigana={toggleFurigana} />
             </div>
 
@@ -191,6 +195,10 @@ export default function DashboardLayout({ children }) {
                                 <small>Personal workspace</small>
                             </span>
                         </div>
+                        <Link href="/" className="dashboard-exit-link">
+                            <ArrowLeft aria-hidden="true" />
+                            <span>Kembali ke JBook</span>
+                        </Link>
                     </div>
                 </aside>
 
@@ -206,41 +214,46 @@ export default function DashboardLayout({ children }) {
                 </main>
             </div>
 
-            {mobileNavOpen && (
-                <div className="dashboard-drawer">
-                    <button
-                        type="button"
-                        className="dashboard-drawer-backdrop"
-                        onClick={closeMobileNav}
-                        aria-label="Tutup navigasi dashboard"
-                    />
-                    <section
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label="Navigasi dashboard"
-                        className="dashboard-drawer-panel"
-                    >
-                        <div className="dashboard-drawer-heading">
-                            <Link href="/dashboard" className="dashboard-brand" onClick={closeMobileNav}>
-                                <span className="dashboard-brand-mark" aria-hidden="true">J</span>
-                                <span>
-                                    <strong>JBook</strong>
-                                    <small>Ruang belajar</small>
-                                </span>
-                            </Link>
-                            <button
-                                ref={closeButtonRef}
-                                type="button"
-                                onClick={closeMobileNav}
-                                aria-label="Tutup navigasi dashboard"
-                                className="dashboard-icon-button"
-                            >
-                                <X aria-hidden="true" />
-                            </button>
-                        </div>
-                        <div className="dashboard-sidebar-label">WORKSPACE</div>
-                        <DashboardNavigation pathname={pathname} user={user} onNavigate={closeMobileNav} />
-                        <div className="dashboard-drawer-footer">
+            <div
+                className={`dashboard-drawer${mobileNavOpen ? ' is-open' : ''}`}
+                aria-hidden={!mobileNavOpen}
+            >
+                <button
+                    type="button"
+                    className="dashboard-drawer-backdrop"
+                    onClick={closeMobileNav}
+                    aria-label="Tutup navigasi dashboard"
+                    tabIndex={mobileNavOpen ? 0 : -1}
+                />
+                <section
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Navigasi dashboard"
+                    className="dashboard-drawer-panel"
+                >
+                    <div className="dashboard-drawer-heading">
+                        <Link href="/dashboard" className="dashboard-brand" onClick={closeMobileNav}>
+                            <span className="dashboard-brand-mark" aria-hidden="true">J</span>
+                            <span>
+                                <strong>JBook</strong>
+                                <small>Ruang belajar</small>
+                            </span>
+                        </Link>
+                        <button
+                            ref={closeButtonRef}
+                            type="button"
+                            onClick={closeMobileNav}
+                            aria-label="Tutup navigasi dashboard"
+                            className="dashboard-icon-button"
+                            tabIndex={mobileNavOpen ? 0 : -1}
+                        >
+                            <X aria-hidden="true" />
+                        </button>
+                    </div>
+                    <div className="dashboard-sidebar-label">WORKSPACE</div>
+                    <DashboardNavigation pathname={pathname} user={user} onNavigate={closeMobileNav} />
+                    <div className="dashboard-drawer-footer">
+                        <div className="dashboard-profile">
                             <span className="dashboard-profile-avatar" aria-hidden="true">
                                 {user.username?.charAt(0)?.toUpperCase() || 'J'}
                             </span>
@@ -249,9 +262,13 @@ export default function DashboardLayout({ children }) {
                                 <small>Personal workspace</small>
                             </span>
                         </div>
-                    </section>
-                </div>
-            )}
+                        <Link href="/" className="dashboard-exit-link" onClick={closeMobileNav} tabIndex={mobileNavOpen ? 0 : -1}>
+                            <ArrowLeft aria-hidden="true" />
+                            <span>Kembali ke JBook</span>
+                        </Link>
+                    </div>
+                </section>
+            </div>
         </div>
     );
 }
