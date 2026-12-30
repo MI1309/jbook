@@ -5,6 +5,7 @@ import {
     AudioLines,
     ArrowLeft,
     Bookmark,
+    BookOpen,
     Database,
     History,
     LayoutDashboard,
@@ -18,14 +19,30 @@ import { useFurigana } from '@/context/FuriganaContext';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 
-const navigationItems = [
-    { name: 'Ringkasan', path: '/dashboard', icon: LayoutDashboard },
-    { name: 'Review Hari Ini', path: '/dashboard/review', icon: RotateCcw },
-    { name: 'Analisis Dikte', path: '/dashboard/kakitori', icon: AudioLines },
-    { name: 'Daftar Kesalahan', path: '/dashboard/mistakes', icon: TriangleAlert },
-    { name: 'Bookmark', path: '/dashboard/bookmarks', icon: Bookmark },
-    { name: 'Riwayat', path: '/dashboard/history', icon: History },
-    { name: 'Manajemen Data', path: '/dashboard/data', icon: Database },
+const navigationGroups = [
+    {
+        label: 'Belajar',
+        items: [
+            { name: 'Ringkasan', path: '/dashboard', icon: LayoutDashboard },
+            { name: 'Review Hari Ini', path: '/dashboard/review', icon: RotateCcw },
+        ],
+    },
+    {
+        label: 'Progres & catatan',
+        items: [
+            { name: 'Progres JLPT', path: '/dashboard/levels', icon: BookOpen },
+            { name: 'Analisis Dikte', path: '/dashboard/kakitori', icon: AudioLines },
+            { name: 'Daftar Kesalahan', path: '/dashboard/mistakes', icon: TriangleAlert },
+            { name: 'Bookmark', path: '/dashboard/bookmarks', icon: Bookmark },
+            { name: 'Riwayat', path: '/dashboard/history', icon: History },
+        ],
+    },
+    {
+        label: 'Pengelolaan',
+        items: [
+            { name: 'Manajemen Data', path: '/dashboard/data', icon: Database },
+        ],
+    },
 ];
 
 function FuriganaToggle({ showFurigana, toggleFurigana }) {
@@ -44,40 +61,47 @@ function FuriganaToggle({ showFurigana, toggleFurigana }) {
 
 function DashboardNavigation({ pathname, user, onNavigate }) {
     return (
-        <nav aria-label="Navigasi dashboard" className="dashboard-sidebar-nav">
-            {navigationItems.map(({ name, path, icon: Icon }) => {
-                const isActive = path === '/dashboard'
-                    ? pathname === path
-                    : pathname === path || pathname.startsWith(`${path}/`);
-                const isDataAccessDisabled = path === '/dashboard/data' && !user;
+        <nav aria-label="Navigasi dashboard" className="dashboard-navigation">
+            {navigationGroups.map(({ label, items }) => (
+                <div key={label} className="dashboard-sidebar-group">
+                    <p className="dashboard-sidebar-label">{label}</p>
+                    <div className="dashboard-sidebar-nav">
+                        {items.map(({ name, path, icon: Icon }) => {
+                            const isActive = path === '/dashboard'
+                                ? pathname === path
+                                : pathname === path || pathname.startsWith(`${path}/`);
+                            const isDataAccessDisabled = path === '/dashboard/data' && !user;
 
-                if (isDataAccessDisabled) {
-                    return (
-                        <span
-                            key={path}
-                            aria-disabled="true"
-                            className="dashboard-sidebar-link is-disabled"
-                            title="Login untuk mengelola data"
-                        >
-                            <Icon aria-hidden="true" />
-                            <span>{name}</span>
-                        </span>
-                    );
-                }
+                            if (isDataAccessDisabled) {
+                                return (
+                                    <span
+                                        key={path}
+                                        aria-disabled="true"
+                                        className="dashboard-sidebar-link is-disabled"
+                                        title="Login untuk mengelola data"
+                                    >
+                                        <Icon aria-hidden="true" />
+                                        <span>{name}</span>
+                                    </span>
+                                );
+                            }
 
-                return (
-                    <Link
-                        key={path}
-                        href={path}
-                        onClick={onNavigate}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`dashboard-sidebar-link${isActive ? ' is-active' : ''}`}
-                    >
-                        <Icon aria-hidden="true" />
-                        <span>{name}</span>
-                    </Link>
-                );
-            })}
+                            return (
+                                <Link
+                                    key={path}
+                                    href={path}
+                                    onClick={onNavigate}
+                                    aria-current={isActive ? 'page' : undefined}
+                                    className={`dashboard-sidebar-link${isActive ? ' is-active' : ''}`}
+                                >
+                                    <Icon aria-hidden="true" />
+                                    <span>{name}</span>
+                                </Link>
+                            );
+                        })}
+                    </div>
+                </div>
+            ))}
         </nav>
     );
 }
@@ -165,7 +189,7 @@ export default function DashboardLayout({ children }) {
                     <span className="dashboard-brand-mark" aria-hidden="true">J</span>
                     <span>JBook <span className="dashboard-mobile-context">/ Dashboard</span></span>
                 </div>
-                <Link href="/" className="dashboard-mobile-exit" aria-label="Kembali ke JBook" title="Kembali ke JBook">
+                <Link href="/" className="dashboard-mobile-exit" aria-label="Buka menu belajar utama" title="Menu belajar utama">
                     <ArrowLeft aria-hidden="true" />
                 </Link>
                 <FuriganaToggle showFurigana={showFurigana} toggleFurigana={toggleFurigana} />
@@ -181,7 +205,6 @@ export default function DashboardLayout({ children }) {
                         </span>
                     </Link>
 
-                    <div className="dashboard-sidebar-label">WORKSPACE</div>
                     <DashboardNavigation pathname={pathname} user={user} />
 
                     <div className="dashboard-sidebar-footer">
@@ -197,7 +220,7 @@ export default function DashboardLayout({ children }) {
                         </div>
                         <Link href="/" className="dashboard-exit-link">
                             <ArrowLeft aria-hidden="true" />
-                            <span>Kembali ke JBook</span>
+                            <span>Menu belajar utama</span>
                         </Link>
                     </div>
                 </aside>
@@ -205,10 +228,10 @@ export default function DashboardLayout({ children }) {
                 <main className="dashboard-main" id="dashboard-main">
                     <header className="dashboard-page-heading">
                         <div>
-                            <p className="dashboard-eyebrow">LEARNING WORKSPACE</p>
-                            <p className="dashboard-heading-support">Statistik, analisis, dan progres belajarmu.</p>
+                            <h1 className="dashboard-page-title">Ruang belajar</h1>
+                            <p className="dashboard-heading-support">Progres, review, dan aktivitas belajar bahasa Jepangmu.</p>
                         </div>
-                        <span className="dashboard-plan-badge">JLPT N{user.level_target || 5}</span>
+                        <span className="dashboard-plan-badge">Target JLPT N{user.level_target || 5}</span>
                     </header>
                     <div className="dashboard-main-content">{children}</div>
                 </main>
@@ -250,7 +273,6 @@ export default function DashboardLayout({ children }) {
                             <X aria-hidden="true" />
                         </button>
                     </div>
-                    <div className="dashboard-sidebar-label">WORKSPACE</div>
                     <DashboardNavigation pathname={pathname} user={user} onNavigate={closeMobileNav} />
                     <div className="dashboard-drawer-footer">
                         <div className="dashboard-profile">
@@ -264,7 +286,7 @@ export default function DashboardLayout({ children }) {
                         </div>
                         <Link href="/" className="dashboard-exit-link" onClick={closeMobileNav} tabIndex={mobileNavOpen ? 0 : -1}>
                             <ArrowLeft aria-hidden="true" />
-                            <span>Kembali ke JBook</span>
+                            <span>Menu belajar utama</span>
                         </Link>
                     </div>
                 </section>

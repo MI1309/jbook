@@ -99,26 +99,20 @@ const IconLock = (props) => (
 
 // --- COMPONENTS ---
 
-function Metric({ icon: Icon, label, value, detail, color, loading, help }) {
+function Metric({ icon: Icon, label, value, detail, loading, help }) {
     return (
-        <div className="ui-card rounded-[var(--radius-lg)] p-5">
-            <div className="flex items-start justify-between gap-3">
-                <div>
-                    <p className="flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] dark:text-[var(--text-muted)]">
-                        <span>{label}</span>
-                        {help && <ContextualHelp title={help.title} align="end">{help.body}</ContextualHelp>}
-                    </p>
-                    <p className="mt-2 min-h-9 text-3xl font-semibold tabular-nums text-[var(--text-primary)] dark:text-[var(--text-primary)]">
-                        {loading ? <span aria-hidden="true" className="block h-8 w-20 animate-pulse rounded-[var(--radius-sm)] bg-[var(--surface-muted)] dark:bg-[var(--surface-overlay)]" /> : value}
-                    </p>
-                    <p className="mt-1 min-h-4 text-xs text-[var(--text-muted)] dark:text-[var(--text-muted)]">
-                        {loading ? <span aria-hidden="true" className="block h-3 w-28 animate-pulse rounded-[var(--radius-sm)] bg-[var(--surface-raised)] dark:bg-[var(--surface-overlay)]" /> : detail}
-                    </p>
-                </div>
-                <span className={`rounded-[var(--radius-md)] p-2.5 ${color}`}>
-                    <Icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-            </div>
+        <div className="dashboard-metric">
+            <dt className="dashboard-metric-label">
+                <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
+                {label}
+                {help && <ContextualHelp title={help.title} align="end">{help.body}</ContextualHelp>}
+            </dt>
+            <dd className="dashboard-metric-value">
+                {loading ? <span aria-hidden="true" className="dashboard-skeleton h-6 w-20 rounded-[var(--radius-sm)]" /> : value}
+            </dd>
+            <dd className="dashboard-metric-detail">
+                {loading ? <span aria-hidden="true" className="dashboard-skeleton h-3 w-28 rounded-[var(--radius-sm)]" /> : detail}
+            </dd>
         </div>
     );
 }
@@ -201,58 +195,65 @@ export default function Dashboard() {
             ) : (
                 <>
                     <header className="ui-dashboard-hero">
-                        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                             <div>
-                                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ui-success)]">Ruang belajar personal</p>
                                 <h2 id="learning-dashboard-title" className="mt-2 text-2xl font-semibold sm:text-3xl">
-                                    {loading ? 'Memuat progres...' : `Selamat belajar, ${stats?.username || 'Learner'}`}
+                                    {loading
+                                        ? 'Memuat progres...'
+                                        : stats?.username
+                                            ? `Selamat belajar, ${stats.username}`
+                                            : 'Progres belajarmu'}
                                 </h2>
-                                <p className="ui-text-muted mt-2 max-w-xl text-sm">Satu langkah kecil hari ini membawa kamu lebih dekat ke target bahasa Jepang.</p>
+                                <p className="ui-text-muted mt-2 max-w-xl text-sm">Lihat yang perlu diulang dan lanjutkan progres belajarmu.</p>
                             </div>
-                            <div className="ui-surface-muted flex w-full min-w-0 items-center gap-3 px-4 py-3 sm:min-w-64">
-                                <IconTrophy aria-hidden="true" className="h-6 w-6 text-[var(--warning)] dark:text-[var(--warning)]" />
-                                <div className="min-w-0 flex-1">
-                                    <p className="ui-text-muted flex items-center gap-1 text-xs">
-                                        <span>Total Poin TTS</span>
-                                        <ContextualHelp title="Apa itu TTS?" align="end">
-                                            TTS (Text-to-Speech) mengubah teks menjadi suara Jepang. Poin bertambah saat kamu memakai fitur suara dan permainan TTS.
-                                        </ContextualHelp>
+                            <div className="dashboard-hero-stats" aria-label="Ringkasan hasil belajar">
+                                <div className="dashboard-hero-stat">
+                                    <p className="dashboard-hero-stat-label flex items-center gap-1.5">
+                                        <IconTrophy aria-hidden="true" className="h-4 w-4 text-[var(--warning)]" />
+                                        Poin TTS
                                     </p>
-                                    <p className="text-2xl font-semibold tabular-nums" aria-live="polite">{loading ? '—' : (stats?.total_tts_points ?? 0).toLocaleString('id-ID')}</p>
+                                    <p className="dashboard-hero-stat-value" aria-live="polite">
+                                        {loading ? '—' : (stats?.total_tts_points ?? 0).toLocaleString('id-ID')}
+                                    </p>
                                 </div>
-                                <div className="border-l border-[var(--ui-border)] pl-3">
-                                    <p className="ui-text-muted text-xs">Akurasi kuis</p>
-                                    <p className="text-lg font-semibold tabular-nums" aria-live="polite">{loading ? '—' : `${(stats?.accuracy_rate ?? 0).toLocaleString('id-ID')}%`}</p>
+                                <div className="dashboard-hero-stat">
+                                    <p className="dashboard-hero-stat-label">Akurasi kuis</p>
+                                    <p className="dashboard-hero-stat-value" aria-live="polite">
+                                        {loading ? '—' : `${(stats?.accuracy_rate ?? 0).toLocaleString('id-ID')}%`}
+                                    </p>
                                 </div>
                             </div>
                         </div>
                     </header>
 
-                    <section aria-label="Review hari ini" className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--success-border)] bg-[var(--success-surface)] p-5 sm:flex-row sm:items-center sm:justify-between dark:border-[var(--success-border)] dark:bg-[var(--success-surface)]">
-                        <div>
-                            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--success)] dark:text-[var(--success)]">
-                                <span>Review Hari Ini</span>
+                    <section aria-labelledby="daily-review-heading" className="dashboard-review sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0">
+                            <h3 id="daily-review-heading" className="dashboard-review-title flex items-center gap-1.5">
+                                Review hari ini
                                 <ContextualHelp title="Apa itu review?">
                                     Review adalah pengulangan kosakata dan materi yang sudah kamu pelajari. Tujuannya memperkuat ingatan sebelum materi terlupakan.
                                 </ContextualHelp>
-                            </p>
-                            <p className="mt-1 text-sm text-[var(--success)] dark:text-[var(--success)]">
-                                {loading ? 'Menyiapkan antrean belajarmu…' : `${(stats?.due_today ?? 0).toLocaleString('id-ID')} kosakata jatuh tempo di koleksi.`}
+                            </h3>
+                            <p className="dashboard-review-copy" aria-live="polite">
+                                {loading
+                                    ? 'Menyiapkan antrean belajarmu…'
+                                    : stats?.due_today
+                                        ? `${stats.due_today.toLocaleString('id-ID')} kosakata menunggu untuk diulang.`
+                                        : 'Belum ada kosakata yang perlu diulang hari ini.'}
                                 {' '}Antrean juga mempertimbangkan kesalahan dan bookmark.
                             </p>
                         </div>
-                        <Link href="/dashboard/review" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--success)] px-4 text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--success-surface)] dark:bg-[var(--success)] dark:hover:bg-[var(--success)]">
-                            Buka antrean review
+                        <Link href="/dashboard/review" className="ui-primary-button shrink-0">
+                            Mulai review
                         </Link>
                     </section>
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <dl className="dashboard-metrics" aria-label="Statistik belajar" aria-busy={loading}>
                         <Metric
                             icon={IconBook}
                             label="Koleksi Kosakata"
                             value={(stats?.total_saved ?? 0).toLocaleString('id-ID')}
                             detail="kata tersimpan untuk diulang"
-                            color="bg-[var(--info-surface)] text-[var(--info)] dark:bg-[var(--info-surface)] dark:text-[var(--info)]"
                             loading={loading}
                         />
                         <Metric
@@ -261,7 +262,6 @@ export default function Dashboard() {
                             value={(stats?.tts_games_played ?? 0).toLocaleString('id-ID')}
                             detail="sesi permainan tercatat"
                             help={{ title: 'Apa itu sesi Game TTS?', body: 'TTS membaca kata atau kalimat menjadi suara. Sesi dihitung setiap permainan TTS yang dimulai atau diselesaikan.' }}
-                            color="bg-[var(--warning-surface)] text-[var(--warning)] dark:bg-[var(--warning-surface)] dark:text-[var(--warning)]"
                             loading={loading}
                         />
                         <Metric
@@ -270,7 +270,6 @@ export default function Dashboard() {
                             value={`${(stats?.current_streak ?? 0).toLocaleString('id-ID')} hari`}
                             detail={`Rekor ${ (stats?.longest_streak ?? 0).toLocaleString('id-ID') } hari`}
                             help={{ title: 'Apa itu streak?', body: 'Streak adalah jumlah hari berturut-turut yang memiliki aktivitas belajar. Buka latihan atau review agar streak tetap terjaga.' }}
-                            color="bg-[var(--warning-surface)] text-[var(--warning)] dark:bg-[var(--warning-surface)] dark:text-[var(--warning)]"
                             loading={loading}
                         />
                         <Metric
@@ -279,7 +278,6 @@ export default function Dashboard() {
                             value={(stats?.due_today ?? 0).toLocaleString('id-ID')}
                             detail="kosakata jatuh tempo atau terlewat"
                             help={{ title: 'Apa maksud jatuh tempo?', body: 'Kosakata ini sudah waktunya diulang menurut jadwal SRS. Semakin sering kamu mengingatnya, jadwal ulang berikutnya biasanya semakin panjang.' }}
-                            color="bg-[var(--danger-surface)] text-[var(--danger)] dark:bg-[var(--danger-surface)] dark:text-[var(--danger)]"
                             loading={loading}
                         />
                         <Metric
@@ -288,7 +286,6 @@ export default function Dashboard() {
                             value={`${(stats?.retention_rate ?? 0).toLocaleString('id-ID')}%`}
                             detail="vocab direview yang pernah naik level"
                             help={{ title: 'Apa itu retensi?', body: 'Retensi memperkirakan berapa banyak kosakata yang berhasil diingat dari kartu yang pernah naik level atau direview.' }}
-                            color="bg-[var(--success-surface)] text-[var(--success)] dark:bg-[var(--success-surface)] dark:text-[var(--success)]"
                             loading={loading}
                         />
                         <Metric
@@ -296,10 +293,9 @@ export default function Dashboard() {
                             label="Waktu Belajar"
                             value={`${Math.round((stats?.total_time_spent ?? 0) / 60).toLocaleString('id-ID')} mnt`}
                             detail="durasi sesi belajar selesai"
-                            color="bg-[var(--accent-surface)] text-[var(--accent)] dark:bg-[var(--accent-surface)] dark:text-[var(--accent)]"
                             loading={loading}
                         />
-                    </div>
+                    </dl>
 
                     <section aria-labelledby="roadmap-heading" className="ui-card rounded-[var(--radius-lg)] p-5 sm:p-6">
                         <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
@@ -325,15 +321,15 @@ export default function Dashboard() {
                                     return (
                                         <div
                                             key={stage.stage_code}
-                                            className={`rounded-[var(--radius-lg)] border p-4 transition-all duration-300 ${
+                                            className={`rounded-[var(--radius-md)] px-3 py-3 ${
                                                 isActive
-                                                    ? 'border-[var(--success-border)] bg-[var(--success-surface)] ring-1 ring-[var(--success)] dark:border-[var(--success-border)] dark:bg-[var(--success-surface)] dark:ring-[var(--success)]'
-                                                    : 'border-[var(--border-subtle)] bg-[var(--surface-raised)] opacity-60 grayscale-[0.5] dark:border-[var(--border-strong)] dark:bg-[var(--surface-overlay)]'
+                                                    ? 'bg-[var(--success-surface)]'
+                                                    : 'border-t border-[var(--border-subtle)]'
                                             }`}
                                         >
                                             <div className="flex items-center justify-between gap-4">
                                                 <div className="flex min-w-0 items-center gap-3">
-                                                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                                                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-sm font-bold ${
                                                         stage.is_available
                                                             ? 'bg-[var(--success-surface)] text-[var(--success)] dark:bg-[var(--success-surface)] dark:text-[var(--success)]'
                                                             : 'bg-[var(--surface-raised)] text-[var(--text-muted)] dark:bg-[var(--surface-overlay)] dark:text-[var(--text-muted)]'
@@ -347,7 +343,7 @@ export default function Dashboard() {
                                                             {stage.title}
                                                             {isActive && <span className="ml-2 inline-flex items-center rounded-full bg-[var(--success-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--success)] dark:bg-[var(--success-surface)] dark:text-[var(--success)]">Tahap Saat Ini</span>}
                                                         </p>
-                                                        {!stage.is_available && <p className="mt-0.5 text-xs text-[var(--text-muted)] dark:text-[var(--text-muted)]">Coming Soon</p>}
+                                                        {!stage.is_available && <p className="mt-0.5 text-xs text-[var(--text-secondary)]">Belum tersedia</p>}
                                                     </div>
                                                 </div>
                                                 {stage.is_available && (
@@ -360,10 +356,10 @@ export default function Dashboard() {
                                                 )}
                                             </div>
 
-                                            <div className={`mt-4 h-2.5 overflow-hidden rounded-full ${stage.is_available ? 'bg-[var(--surface-raised)] dark:bg-[var(--surface-overlay)]' : 'bg-[var(--surface-raised)] dark:bg-[var(--surface-overlay)]'}`}>
+                                            <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[var(--surface-muted)] dark:bg-[var(--surface-overlay)]">
                                                 <div
-                                                    className={`h-full rounded-full transition-[width] duration-1000 ease-out ${
-                                                        stage.is_available ? 'bg-[var(--success)] shadow-[0_0_8px_var(--success-glow)]' : 'bg-[var(--surface-muted)] dark:bg-[var(--surface-overlay)]'
+                                                    className={`h-full rounded-full ${
+                                                        stage.is_available ? 'bg-[var(--success)]' : 'bg-transparent'
                                                     }`}
                                                     style={{ width: `${stage.is_available ? progress : 0}%` }}
                                                 />

@@ -84,9 +84,6 @@ export default function DashboardOverviewPage() {
             {!user && (
                 <AppMessage variant="info" className="flex-col items-center justify-between md:flex-row">
                     <div className="flex items-center gap-4 text-center md:text-left">
-                        <div className="w-12 h-12 bg-[var(--accent)] rounded-[var(--radius-lg)] flex items-center justify-center text-[var(--accent-contrast)] text-2xl shadow-lg shadow-[0_0_10px_var(--accent-glow)]">
-                            👤
-                        </div>
                         <div>
                             <h3 className={`font-black ${textPrimary}`}>Mode Tamu (Guest)</h3>
                             <p className="text-xs text-[var(--accent)] font-bold uppercase tracking-wider">Data hanya tersimpan di browser ini</p>
@@ -102,7 +99,7 @@ export default function DashboardOverviewPage() {
             )}
 
             {/* Overview Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* Total Attempts */}
                 <div className={`rounded-[var(--radius-lg)] border-2 p-6 flex flex-col justify-center items-center transition-colors ${cardBase}`}>
                     <div className="w-12 h-12 bg-[var(--accent-surface)] text-[var(--accent)] rounded-[var(--radius-lg)] flex items-center justify-center mb-4">
@@ -134,30 +131,16 @@ export default function DashboardOverviewPage() {
                         </div>
                     )}
 
-                {/* CTA Card */}
-                <div className={`rounded-[var(--radius-lg)] border-2 p-6 flex flex-col justify-center items-center text-center transition-colors ${tc('bg-[var(--accent-surface)] border-[var(--accent-border)]', 'bg-[var(--accent-surface)] border-[var(--accent-border)]')}`}>
-                    <div className="text-3xl mb-3">🎯</div>
-                    <div className={`text-lg font-black mb-2 transition-colors ${tc('text-[var(--accent)]', 'text-[var(--accent)]')}`}>Tingkatkan Terus!</div>
-                    <p className={`text-sm mb-4 transition-colors ${tc('text-[var(--accent)]', 'text-[var(--accent)]')}`}>Konsisten berlatih adalah kunci menguasai Bahasa Jepang.</p>
-                    <Link href="/practice" className="bg-[var(--accent)] text-[var(--accent-contrast)] px-5 py-2 rounded-[var(--radius-lg)] text-sm font-black hover:bg-[var(--accent-hover)] hover:scale-[1.03] transition-all shadow-lg shadow-[0_0_10px_var(--accent-glow)]">
-                        Mulai Latihan →
-                    </Link>
-                </div>
             </div>
 
             {/* Akurasi per Level JLPT */}
             <div className={`p-6 rounded-[var(--radius-lg)] border-2 transition-colors ${cardBase}`}>
                 <div className="flex items-center justify-between gap-3 mb-4">
-                    <h2 className={`text-xl font-black flex items-center gap-2.5 transition-colors ${textPrimary}`}>
-                        <span className="bg-[var(--accent)] text-[var(--accent-contrast)] p-1.5 rounded-[var(--radius-lg)] shadow-sm shadow-[0_0_10px_var(--accent-glow)]">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
-                            </svg>
-                        </span>
+                    <h2 className={`text-xl font-semibold transition-colors ${textPrimary}`}>
                         Akurasi per Level JLPT
                     </h2>
-                    <Link href="/practice" className="text-xs font-black text-[var(--accent)] hover:underline">
-                        Latihan Sekarang →
+                    <Link href="/practice" className="text-sm font-semibold text-[var(--accent)] hover:underline">
+                        Mulai latihan
                     </Link>
                 </div>
 
@@ -166,7 +149,7 @@ export default function DashboardOverviewPage() {
                         {levelStats.map((stat) => (
                             <div
                                 key={stat.level}
-                                className={`p-4 rounded-[var(--radius-lg)] border transition-all flex flex-col ${tc('bg-[var(--surface)] border-[var(--accent-border)]', 'bg-[var(--surface-raised)] border-[var(--border-subtle)]')}`}
+                                className="flex min-w-0 flex-col border-t border-[var(--border-subtle)] px-2 py-3"
                             >
                                 <div className="flex items-center justify-between mb-2">
                                     <span className={`text-xs font-black uppercase tracking-widest ${textMuted}`}>
@@ -201,75 +184,44 @@ export default function DashboardOverviewPage() {
 
             {/* Insights & Learning Recommendations */}
             <div className="space-y-6">
-                <h2 className={`text-2xl font-black flex items-center gap-3 transition-colors ${textPrimary}`}>
-                    <span className="bg-[var(--info)] text-[var(--accent-contrast)] p-2 rounded-[var(--radius-lg)] shadow-lg shadow-[0_0_10px_var(--info-glow)]">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                    </span>
-                    Saran Belajar & Insight
+                <h2 className={`text-xl font-semibold transition-colors ${textPrimary}`}>
+                    Saran belajar berikutnya
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className={`p-6 rounded-[var(--radius-lg)] border-2 shadow-sm transition-all hover:shadow-md group ${cardBase}`}>
-                        <div className="w-12 h-12 rounded-[var(--radius-lg)] bg-[var(--warning-surface)] dark:bg-[var(--warning-surface)] flex items-center justify-center text-[var(--warning)] mb-4 group-hover:scale-110 transition-transform">
-                            <span className="font-black text-xl">N</span>
-                        </div>
-                        <h3 className={`font-black text-lg mb-2 transition-colors ${textPrimary}`}>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <section className="border-t border-[var(--border-subtle)] pt-4">
+                        <h3 className={`mb-2 text-lg font-semibold transition-colors ${textPrimary}`}>
                             {weakestLevel ? `Fokus JLPT N${weakestLevel.level}` : 'Siap Latihan?'}
                         </h3>
                         <p className={`text-sm leading-relaxed transition-colors ${textSecondary}`}>
                             {weakestLevel
-                                ? `Akurasi kamu di N${weakestLevel.level} masih ${Math.round(weakestLevel.accuracy)}%. Cobalah fokus pada kosa kata dasar di level ini untuk meningkatkan skor.`
-                                : 'Belum ada data yang cukup. Mulailah latihan untuk mendapatkan rekomendasi belajar yang akurat.'}
+                                ? `Akurasi latihanmu di JLPT N${weakestLevel.level} ${Math.round(weakestLevel.accuracy)}%. Ulangi latihan level ini untuk meninjau bagian yang masih sulit.`
+                                : 'Belum ada cukup jawaban untuk memilih level. Mulai latihan agar progresmu bisa ditampilkan di sini.'}
                         </p>
-                    </div>
+                        <Link
+                            href={weakestLevel ? `/practice?level=${weakestLevel.level}` : '/practice'}
+                            className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline"
+                        >
+                            {weakestLevel ? `Latihan JLPT N${weakestLevel.level}` : 'Pilih latihan'}
+                        </Link>
+                    </section>
 
-                    <div className={`p-6 rounded-[var(--radius-lg)] border-2 shadow-sm transition-all hover:shadow-md group ${cardBase}`}>
-                        <div className="w-12 h-12 rounded-[var(--radius-lg)] bg-[var(--accent-surface)] dark:bg-[var(--accent-surface)] flex items-center justify-center text-[var(--accent)] mb-4 group-hover:scale-110 transition-transform">
-                            <span className="font-black text-xl">あ</span>
-                        </div>
-                        <h3 className={`font-black text-lg mb-2 transition-colors ${textPrimary}`}>
+                    <section className="border-t border-[var(--border-subtle)] pt-4">
+                        <h3 className={`mb-2 text-lg font-semibold transition-colors ${textPrimary}`}>
                             {topMistakes[0] ? `Perbaiki "${topMistakes[0].character}"` : 'Huruf & Kana'}
                         </h3>
                         <p className={`text-sm leading-relaxed transition-colors ${textSecondary}`}>
                             {topMistakes[0]
-                                ? `Kamu sering salah pada "${topMistakes[0].character}" (${topMistakes[0].count} kali). ${topMistakes[0].type === 'kanji' ? 'Review radikal dan cara baca onyomi-nya.' : 'Pelajari kembali konteks penggunaan kata ini.'}`
-                                : 'Latihan rutin akan membantu mengidentifikasi huruf atau kana yang sulit bagi kamu.'}
+                                ? `Kesalahan pada "${topMistakes[0].character}" tercatat ${topMistakes[0].count} kali. Tinjau jawaban dan materi terkait.`
+                                : 'Belum ada pola kesalahan. Setelah berlatih, item yang paling sering keliru akan muncul di sini.'}
                         </p>
-                    </div>
+                        <Link href="/dashboard/mistakes" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--accent)] hover:underline">
+                            Buka daftar kesalahan
+                        </Link>
+                    </section>
                 </div>
             </div>
 
-            {/* Quick Link Navigation */}
-            <div className={`p-6 rounded-[var(--radius-lg)] border-2 transition-colors ${cardBase}`}>
-                <h3 className={`font-black text-lg mb-4 transition-colors ${textPrimary}`}>Menu Detail Analisis</h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <Link href="/dashboard/kakitori" className="p-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] dark:border-[var(--accent-border)] text-center hover:bg-[var(--accent-surface)] transition-colors">
-                        🎧 Analisis Dikte
-                    </Link>
-                    <Link href="/dashboard/mistakes" className="p-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] dark:border-[var(--accent-border)] text-center hover:bg-[var(--accent-surface)] transition-colors">
-                        ⚠️ Daftar Kesalahan
-                    </Link>
-                    <Link href="/dashboard/history" className="p-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] dark:border-[var(--accent-border)] text-center hover:bg-[var(--accent-surface)] transition-colors">
-                        📜 Riwayat Latihan
-                    </Link>
-                    {!user ? (
-                        <button
-                            type="button"
-                            disabled
-                            aria-disabled="true"
-                            aria-label="Login untuk mengelola data"
-                            title="Login untuk mengelola data"
-                            className="p-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] dark:border-[var(--accent-border)] text-center opacity-60 cursor-not-allowed bg-[var(--surface-raised)] dark:bg-[var(--accent-surface)]"
-                        >
-                            ⚙️ Manajemen Data
-                        </button>
-                    ) : (
-                        <Link href="/dashboard/data" className="p-4 rounded-[var(--radius-lg)] border border-[var(--border-subtle)] dark:border-[var(--accent-border)] text-center hover:bg-[var(--accent-surface)] transition-colors">
-                            ⚙️ Manajemen Data
-                        </Link>
-                    )}
-                </div>
-            </div>
         </div>
     );
 }

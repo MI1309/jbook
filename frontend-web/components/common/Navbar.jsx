@@ -18,12 +18,6 @@ const IconChevronDown = (props) => (
     </svg>
 );
 
-const IconDashboard = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-        <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
-    </svg>
-);
-
 const IconLogOut = (props) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
@@ -110,9 +104,11 @@ export default function Navbar() {
     const [pendingNav, setPendingNav] = useState(null);
     const profileMenuRef = useRef(null);
     const pathname = usePathname();
-    const navItems = !loading && !user
-        ? [...baseNavItems, { href: '/practice', label: 'Latihan' }]
-        : baseNavItems;
+    const navItems = !loading && user
+        ? [...baseNavItems, { href: '/dashboard', label: 'Dashboard' }]
+        : !loading
+            ? [...baseNavItems, { href: '/practice', label: 'Latihan' }]
+            : baseNavItems;
 
     // Detect scroll for opacity effect
     useEffect(() => {
@@ -168,7 +164,7 @@ export default function Navbar() {
 
     const getLinkClass = (path, mobile = false) => {
         const baseClass = mobile
-            ? 'block rounded-lg px-3 py-2.5 text-[15px] font-semibold transition-colors duration-200'
+            ? 'flex min-h-11 items-center rounded-lg px-3 py-2.5 text-[15px] font-semibold transition-colors duration-200'
             : 'rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors duration-200';
 
         if (!mounted) return `${baseClass} text-gray-400`;
@@ -307,18 +303,6 @@ export default function Navbar() {
                                                         <p className={`truncate text-xs ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>{user.email}</p>
                                                     </div>
                                                     <Link
-                                                        href="/dashboard"
-                                                        role="menuitem"
-                                                        onClick={(event) => {
-                                                            handleNavClick(event, '/dashboard');
-                                                            setIsProfileMenuOpen(false);
-                                                        }}
-                                                        className={`flex items-center gap-3 px-4 py-3 text-sm font-semibold transition-colors ${theme === 'dark' ? 'hover:bg-white/5' : 'hover:bg-gray-50'}`}
-                                                    >
-                                                        <IconDashboard className="h-[17px] w-[17px] text-accent-blue" aria-hidden="true" />
-                                                        Dashboard
-                                                    </Link>
-                                                    <Link
                                                         href="/profile"
                                                         role="menuitem"
                                                         onClick={(event) => {
@@ -361,7 +345,7 @@ export default function Navbar() {
                             <button
                                 type="button"
                                 onClick={toggleTheme}
-                                className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${theme === 'dark' ? 'text-amber-200 hover:bg-white/10' : 'text-accent-blue hover:bg-black/5'}`}
+                                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${theme === 'dark' ? 'text-amber-200 hover:bg-white/10' : 'text-accent-blue hover:bg-black/5'}`}
                                 aria-label={`Aktifkan tema ${theme === 'dark' ? 'terang' : 'gelap'}`}
                                 aria-pressed={theme === 'dark'}
                                 title={`Tema ${theme === 'dark' ? 'terang' : 'gelap'}`}
@@ -370,7 +354,7 @@ export default function Navbar() {
                             </button>
                             <button
                                 onClick={() => setIsMenuOpen((open) => !open)}
-                                className={`group relative inline-flex h-10 w-10 items-center justify-center rounded-xl transition-[background-color,color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${theme === 'dark' ? 'text-gray-300 hover:bg-white/10' : 'text-gray-700 hover:bg-black/5'} ${isMenuOpen ? 'bg-accent-blue/10 text-accent-blue' : ''}`}
+                                className={`group relative inline-flex h-11 w-11 items-center justify-center rounded-xl transition-[background-color,color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/60 ${theme === 'dark' ? 'text-gray-300 hover:bg-white/10' : 'text-gray-700 hover:bg-black/5'} ${isMenuOpen ? 'bg-accent-blue/10 text-accent-blue' : ''}`}
                                 aria-label={isMenuOpen ? 'Tutup menu' : 'Buka menu'}
                                 aria-expanded={isMenuOpen}
                                 aria-controls="mobile-navigation"
@@ -422,7 +406,7 @@ export default function Navbar() {
                         <div className={`pt-3 pb-4 border-t ${!mounted ? 'border-gray-100' : (theme === 'dark' ? 'border-[#212127]' : 'border-gray-100')}`}>
                             <div className="space-y-1 px-4 pb-4 sm:px-6">
                                     <div className="flex min-w-0 items-center gap-3 py-2">
-                                        <Link href="/profile" aria-label="Buka profil" onClick={(event) => handleNavClick(event, '/profile')}>
+                                        <Link href="/profile" aria-label="Buka profil" onClick={(event) => handleNavClick(event, '/profile')} className="flex min-h-11 min-w-11 items-center justify-center">
                                             <ProfileAvatar user={user} size="mobile" />
                                         </Link>
                                         <div className="min-w-0">
@@ -438,12 +422,9 @@ export default function Navbar() {
                                             Admin Dashboard
                                         </Link>
                                     )}
-                                    <Link href="/dashboard" className={getLinkClass('/dashboard', true)} onClick={(e) => handleNavClick(e, '/dashboard')}>
-                                        Dashboard
-                                    </Link>
                                     <button
                                         onClick={handleLogout}
-                                        className={`block w-full rounded-lg px-3 py-2.5 text-left text-[15px] font-semibold transition-colors ${theme === 'dark' ? 'text-gray-400 hover:bg-white/5 hover:text-gray-100' : 'text-gray-600 hover:bg-black/5 hover:text-gray-900'}`}
+                                        className={`flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-[15px] font-semibold transition-colors ${theme === 'dark' ? 'text-gray-400 hover:bg-white/5 hover:text-gray-100' : 'text-gray-600 hover:bg-black/5 hover:text-gray-900'}`}
                                     >
                                         Keluar
                                     </button>
