@@ -1,5 +1,6 @@
 'use client';
 
+import './practice.css';
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
@@ -17,7 +18,7 @@ import { appToast as toast } from '@/components/common/AppMessage';
 
 function PracticePageContent() {
     const router = useRouter();
-    const { theme, mounted } = useTheme();
+    const { theme } = useTheme();
     const { user } = useAuth();
     const searchParams = useSearchParams();
     const isPlaying = searchParams.get('play') === 'true';
@@ -47,8 +48,6 @@ function PracticePageContent() {
         if (!isPlaying) fetchStats();
     }, [user, isPlaying]);
 
-    const textColor = !mounted ? 'text-gray-900' : (theme === 'dark' ? 'text-white' : 'text-gray-900');
-
     // Resolve a content ID from its character using the API.
     const handleOpenMistake = async (mistake) => {
         try {
@@ -66,21 +65,18 @@ function PracticePageContent() {
     };
 
     return (
-        <div className="relative min-h-screen">
-            {/* Decorative Background Glows */}
-            <div className="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
-                <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-accent-blue/5 dark:bg-accent-blue/10 blur-[120px] mix-blend-multiply dark:mix-blend-screen animate-pulse duration-10000" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-accent-green/5 dark:bg-accent-green/10 blur-[150px] mix-blend-multiply dark:mix-blend-screen animate-pulse duration-7000 delay-1000" />
-            </div>
-
-            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-8 relative z-10">
+        <div className="practice-page-shell relative min-h-screen">
+            <div className="practice-page-content w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-5 sm:py-9">
                 {!isPlaying && (
-                    <div className="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[var(--border-color)] pb-6 text-center md:text-left">
-                        <div>
-                            <h1 className={`text-3xl sm:text-4xl md:text-6xl font-japanese font-black mb-2 tracking-tight transition-colors ${textColor}`}>
-                                練習 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-blue to-accent-green drop-shadow-sm">Latihan</span>
+                    <div className="practice-page-header mb-8 sm:mb-10 border-b border-[var(--border-color)] pb-6">
+                        <div className="text-center md:text-left">
+                            <p className="practice-page-kanji font-japanese text-base font-bold" lang="ja">練習</p>
+                            <h1 className="practice-page-heading mt-1 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
+                                Latihan Bahasa Jepang
                             </h1>
-                            <div className="h-1.5 w-24 bg-gradient-to-r from-accent-blue to-accent-green rounded-full mt-3 sm:mt-4 mx-auto md:mx-0"></div>
+                            <p className="practice-page-description mt-2 max-w-2xl text-sm sm:text-base">
+                                Pilih materi dan cara berlatih sesuai tujuanmu.
+                            </p>
                         </div>
                     </div>
                 )}
@@ -96,7 +92,7 @@ function PracticePageContent() {
                         <PracticeRunner />
                     )
                 ) : (
-                    <div className="space-y-8 sm:space-y-12">
+                    <div className="space-y-8">
                         <PracticeConfig />
                     </div>
                 )}
@@ -132,7 +128,7 @@ function PracticePageContent() {
 
 export default function PracticePage() {
     return (
-        <Suspense fallback={<div className="container mx-auto px-4 py-32 text-center animate-pulse tracking-widest text-gray-400 font-bold uppercase">Memuat Latihan...</div>}>
+        <Suspense fallback={<div className="practice-loading-state container mx-auto px-4 py-32 text-center text-sm font-semibold">Memuat halaman latihan...</div>}>
             <PracticePageContent />
         </Suspense>
     );

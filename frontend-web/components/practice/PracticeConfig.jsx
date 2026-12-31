@@ -6,6 +6,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { getBunpoLevelVisibility, getKanjiLevelVisibility, getVocabLevelVisibility } from '@/lib/api';
 import { getSRSStats, seedSRSFromAnalytics } from '@/lib/srs';
 import AppMessage from '@/components/common/AppMessage';
+import { AlignLeft, BookOpen, Brain, Clock3, Headphones, Languages, Link2, ListChecks, LockKeyhole } from 'lucide-react';
 
 export default function PracticeConfig() {
     const { theme, mounted } = useTheme();
@@ -127,11 +128,11 @@ export default function PracticeConfig() {
     }, []);
 
     const types = [
-        { id: 'kana', label: 'Kana', icon: 'あ', sub: 'Hiragana & Katakana' },
-        { id: 'kanji', label: 'Kanji', icon: '🈁', sub: 'Onyomi & Kunyomi' },
-        { id: 'vocab', label: 'Kotoba', icon: '📖', sub: 'Kosakata' },
-        { id: 'grammar', label: 'Bunpo', icon: '📝', sub: 'Tata Bahasa' },
-        { id: 'particle', label: 'Partikel', icon: '🔗', sub: 'は, が, を' },
+        { id: 'kana', label: 'Kana', icon: Languages, sub: 'Hiragana & Katakana' },
+        { id: 'kanji', label: 'Kanji', icon: BookOpen, sub: 'Onyomi & Kunyomi' },
+        { id: 'vocab', label: 'Kotoba', icon: BookOpen, sub: 'Kosakata' },
+        { id: 'grammar', label: 'Bunpo', icon: AlignLeft, sub: 'Tata Bahasa' },
+        { id: 'particle', label: 'Partikel', icon: Link2, sub: 'は, が, を' },
     ];
 
     const toggleType = (id) => {
@@ -219,35 +220,34 @@ export default function PracticeConfig() {
     const borderStyle = !mounted ? 'border-gray-100' : (theme === 'dark' ? 'border-white/5' : 'border-white/60');
 
     return (
-        <div className={`${glassBg} backdrop-blur-2xl p-4 sm:p-6 md:p-10 rounded-2xl sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-7xl mx-auto border ${borderStyle} relative overflow-hidden transition-colors`}>
-            <div className="absolute top-0 right-0 p-4 opacity-5 text-[8rem] sm:text-[12rem] font-serif select-none pointer-events-none text-blue-900 leading-none">
+        <div className={`practice-config-panel ${glassBg} backdrop-blur-2xl p-4 sm:p-6 md:p-10 rounded-2xl sm:rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.12)] w-full max-w-7xl mx-auto border ${borderStyle} relative overflow-hidden transition-colors`}>
+            <div className="practice-watermark absolute top-0 right-0 p-4 opacity-5 text-[8rem] sm:text-[12rem] font-serif select-none pointer-events-none text-blue-900 leading-none">
                 学
             </div>
 
             <div className="relative z-10">
-                <h2 className={`text-3xl sm:text-4xl md:text-5xl font-black mb-2 tracking-tight transition-colors ${textColor}`}>
+                <h2 className={`practice-config-title text-3xl sm:text-4xl md:text-5xl font-black mb-2 tracking-tight transition-colors ${textColor}`}>
                     Atur <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">Latihanmu</span>
                 </h2>
-                <p className={`mb-6 sm:mb-10 text-sm sm:text-base md:text-lg transition-colors ${subTextColor}`}>Pilih materi, level, dan target waktu kuis hari ini.</p>
+                <p className={`practice-config-description mb-6 sm:mb-10 text-sm sm:text-base md:text-lg transition-colors ${subTextColor}`}>Pilih materi, level, dan target waktu kuis hari ini.</p>
 
                 {/* SRS Quick Banner */}
-                <div className={`mb-6 sm:mb-8 p-5 rounded-3xl border-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all ${
+                <div className={`practice-srs-banner mb-6 sm:mb-8 p-5 rounded-3xl border-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all ${
                     (srsStats?.dueCount || 0) > 0
                         ? 'bg-gradient-to-r from-amber-500/10 via-blue-500/10 to-transparent border-amber-500/40 shadow-lg shadow-amber-500/5'
                         : 'bg-black/5 dark:bg-white/5 border-[var(--border-color)]'
                 }`}>
                     <div className="flex items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl font-bold shadow-md shadow-blue-500/20 shrink-0">
-                            🧠
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-surface)] text-[var(--accent)]">
+                            <Brain aria-hidden="true" size={21} />
                         </div>
                         <div>
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="font-black text-sm text-foreground">Sistem Pengulangan Berjarak (Anki SM-2)</span>
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-blue-500/15 text-blue-500 border border-blue-500/20">SRS Active</span>
                             </div>
                             <p className={`text-xs mt-0.5 ${subTextColor}`}>
                                 {(srsStats?.dueCount || 0) > 0
-                                    ? `🔥 Ada ${srsStats.dueCount} kartu Kanji & Kotoba jatuh tempo untuk di-review hari ini!`
+                                    ? `Ada ${srsStats.dueCount} kartu Kanji dan Kotoba yang perlu di-review hari ini.`
                                     : 'Semua kartu terjadwal sudah kamu review hari ini. Hebat!'}
                             </p>
                         </div>
@@ -256,14 +256,13 @@ export default function PracticeConfig() {
                     <button
                         type="button"
                         onClick={() => router.push('/practice?play=true&mode=srs')}
-                        className={`px-5 py-2.5 rounded-xl text-xs transition-all flex items-center gap-2 shrink-0 ${
+                        className={`practice-primary-action px-5 py-2.5 rounded-xl text-xs transition-all flex items-center gap-2 shrink-0 ${
                             (srsStats?.dueCount || 0) > 0
                                 ? 'bg-amber-500 hover:bg-amber-600 text-black shadow-lg shadow-amber-500/25 font-black'
                                 : 'bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md'
                         }`}
                     >
                         <span>{(srsStats?.dueCount || 0) > 0 ? `Review Sekarang (${srsStats.dueCount} Kartu)` : 'Buka Flashcard SRS'}</span>
-                        <span>&rarr;</span>
                     </button>
                 </div>
 
@@ -271,7 +270,7 @@ export default function PracticeConfig() {
                     {/* JLPT Specific Fields */}
                             {/* Materi Selection */}
                             <div>
-                                <label className={`block text-xs sm:text-sm font-black uppercase tracking-widest mb-3 sm:mb-4 transition-colors ${subTextColor}`}>
+                                <label className={`practice-section-label block text-xs sm:text-sm font-black uppercase tracking-widest mb-3 sm:mb-4 transition-colors ${subTextColor}`}>
                                     Materi Latihan
                                 </label>
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-4">
@@ -298,7 +297,8 @@ export default function PracticeConfig() {
                                                 onClick={() => !typeDisabled && toggleType(t.id)}
                                                 disabled={typeDisabled}
                                                 title={disabledTitle}
-                                                className={`flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-2xl border-2 transition-all duration-300 ${
+                                                aria-pressed={isSelected}
+                                                className={`practice-choice-card flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-2xl border-2 transition-all duration-300 ${
                                                     typeDisabled
                                                         ? `${cardBg} ${borderStyle} opacity-35 cursor-not-allowed grayscale`
                                                         : isSelected
@@ -306,7 +306,11 @@ export default function PracticeConfig() {
                                                             : `${cardBg} ${borderStyle} hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-md transform hover:scale-[1.03] cursor-pointer`
                                                 }`}
                                             >
-                                                <span className="text-2xl sm:text-3xl mb-1">{typeDisabled ? '🔒' : t.icon}</span>
+                                                {typeDisabled ? (
+                                                    <LockKeyhole aria-hidden="true" className="mb-1 h-6 w-6 sm:h-7 sm:w-7" />
+                                                ) : (
+                                                    <t.icon aria-hidden="true" className="mb-1 h-6 w-6 sm:h-7 sm:w-7" />
+                                                )}
                                                 <span className={`font-bold text-xs sm:text-sm transition-colors ${
                                                     typeDisabled ? subTextColor : isSelected ? 'text-blue-700 dark:text-blue-400' : textColor
                                                 }`}>
@@ -323,19 +327,20 @@ export default function PracticeConfig() {
 
                             {/* Mode Latihan Selection */}
                             <div>
-                                <label className={`block text-sm font-black uppercase tracking-widest mb-4 transition-colors ${subTextColor}`}>
+                                <label className={`practice-section-label block text-sm font-black uppercase tracking-widest mb-4 transition-colors ${subTextColor}`}>
                                     Mode Latihan
                                 </label>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <button
                                         onClick={() => setMode('choice')}
-                                        className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] ${
+                                        aria-pressed={mode === 'choice'}
+                                        className={`practice-choice-card flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] ${
                                             mode === 'choice'
                                                 ? 'bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/30 dark:to-sky-950/10 border-blue-500 shadow-lg shadow-blue-500/20'
                                                 : `${cardBg} ${borderStyle} hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-md`
                                         }`}
                                     >
-                                        <span className="text-3xl">🔠</span>
+                                        <ListChecks aria-hidden="true" className="h-6 w-6 shrink-0" />
                                         <div className="text-left">
                                             <span className={`block font-bold transition-colors ${mode === 'choice' ? 'text-blue-700 dark:text-blue-400' : textColor}`}>
                                                 Pilihan Ganda
@@ -354,7 +359,8 @@ export default function PracticeConfig() {
                                         }}
                                         disabled={!vocabAvailable}
                                         title={!vocabAvailable ? 'Kotoba dinonaktifkan oleh admin' : ''}
-                                        className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] ${
+                                        aria-pressed={mode === 'kakitori'}
+                                        className={`practice-choice-card flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] ${
                                             !vocabAvailable
                                                 ? `${cardBg} ${borderStyle} opacity-35 cursor-not-allowed grayscale`
                                                 : mode === 'kakitori'
@@ -362,7 +368,11 @@ export default function PracticeConfig() {
                                                     : `${cardBg} ${borderStyle} hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-md cursor-pointer`
                                         }`}
                                     >
-                                        <span className="text-3xl">{!vocabAvailable ? '🔒' : '🎧'}</span>
+                                        {!vocabAvailable ? (
+                                            <LockKeyhole aria-hidden="true" className="h-6 w-6 shrink-0" />
+                                        ) : (
+                                            <Headphones aria-hidden="true" className="h-6 w-6 shrink-0" />
+                                        )}
                                         <div className="text-left">
                                             <span className={`block font-bold transition-colors ${!vocabAvailable ? subTextColor : mode === 'kakitori' ? 'text-blue-700 dark:text-blue-400' : textColor}`}>
                                                 Kakitori (Dikte / Tulis Suara)
@@ -375,13 +385,14 @@ export default function PracticeConfig() {
 
                                     <button
                                         onClick={() => setMode('srs')}
-                                        className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] cursor-pointer ${
+                                        aria-pressed={mode === 'srs'}
+                                        className={`practice-choice-card flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] cursor-pointer ${
                                             mode === 'srs'
                                                 ? 'bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/30 dark:to-sky-950/10 border-blue-500 shadow-lg shadow-blue-500/20'
                                                 : `${cardBg} ${borderStyle} hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-md`
                                         }`}
                                     >
-                                        <span className="text-3xl">🧠</span>
+                                        <Brain aria-hidden="true" className="h-6 w-6 shrink-0" />
                                         <div className="text-left">
                                             <span className={`block font-bold transition-colors ${mode === 'srs' ? 'text-blue-700 dark:text-blue-400' : textColor}`}>
                                                 Review SRS (Anki SM-2)
@@ -394,13 +405,14 @@ export default function PracticeConfig() {
 
                                     <button
                                         onClick={() => setMode('mock-exam')}
-                                        className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] cursor-pointer ${
+                                        aria-pressed={mode === 'mock-exam'}
+                                        className={`practice-choice-card flex items-center gap-4 p-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-[1.01] cursor-pointer ${
                                             mode === 'mock-exam'
                                                 ? 'bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/30 dark:to-sky-950/10 border-blue-500 shadow-lg shadow-blue-500/20'
                                                 : `${cardBg} ${borderStyle} hover:border-blue-300 dark:hover:border-blue-800 hover:shadow-md`
                                         }`}
                                     >
-                                        <span className="text-3xl">⏱️</span>
+                                        <Clock3 aria-hidden="true" className="h-6 w-6 shrink-0" />
                                         <div className="text-left">
                                             <span className={`block font-bold transition-colors ${mode === 'mock-exam' ? 'text-blue-700 dark:text-blue-400' : textColor}`}>
                                                 Simulasi Ujian JLPT
@@ -416,7 +428,7 @@ export default function PracticeConfig() {
                         {/* JLPT Levels */}
                         {!unrestrictedOnly && (
                             <div>
-                                <label className={`block text-sm font-black uppercase tracking-widest mb-4 transition-colors ${subTextColor}`}>
+                                <label className={`practice-section-label block text-sm font-black uppercase tracking-widest mb-4 transition-colors ${subTextColor}`}>
                                     JLPT Level
                                 </label>
                                 <div className="flex flex-wrap gap-3">
@@ -429,7 +441,8 @@ export default function PracticeConfig() {
                                             onClick={() => toggleLevel(l.id)}
                                             disabled={levelDisabled}
                                             title={levelDisabled ? 'Level ini dinonaktifkan oleh admin' : ''}
-                                            className={`w-12 h-12 rounded-xl border-2 font-black transition-all duration-300 ${
+                                            aria-pressed={isSelected}
+                                            className={`practice-choice-card practice-level-choice w-12 h-12 rounded-xl border-2 font-black transition-all duration-300 ${
                                                 levelDisabled
                                                     ? `${cardBg} ${borderStyle} ${subTextColor} opacity-35 cursor-not-allowed grayscale`
                                                     : isSelected
@@ -443,7 +456,8 @@ export default function PracticeConfig() {
                                     })}
                                     <button
                                         onClick={() => setSelectedLevels([])}
-                                        className={`px-4 h-12 rounded-xl border-2 font-bold transition-all duration-300 transform hover:scale-105 ${
+                                        aria-pressed={selectedLevels.length === 0}
+                                        className={`practice-choice-card practice-level-choice px-4 h-12 rounded-xl border-2 font-bold transition-all duration-300 transform hover:scale-105 ${
                                             selectedLevels.length === 0
                                                 ? 'bg-gradient-to-br from-gray-800 to-gray-900 border-transparent text-white shadow-lg shadow-gray-900/20'
                                                 : `${cardBg} ${borderStyle} ${subTextColor} hover:bg-gray-50 dark:hover:bg-gray-900`
@@ -459,7 +473,7 @@ export default function PracticeConfig() {
                         <div className={`space-y-6 ${unrestrictedOnly ? 'col-span-2' : ''}`}>
                             <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 sm:gap-6">
                                 <div className="min-w-0">
-                                    <label className={`block text-sm font-black uppercase tracking-widest mb-2 transition-colors ${subTextColor}`}>
+                                    <label className={`practice-section-label block text-sm font-black uppercase tracking-widest mb-2 transition-colors ${subTextColor}`}>
                                         Jumlah Soal
                                     </label>
                                     <div className="flex items-center gap-3">
@@ -468,13 +482,13 @@ export default function PracticeConfig() {
                                             value={limit}
                                             onChange={(e) => setLimit(e.target.value)}
                                             placeholder="10"
-                                            className={`h-12 w-full ${inputBg} border-2 ${borderStyle} rounded-xl px-4 font-bold transition-all outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 ${textColor}`}
+                                            className={`practice-input h-12 w-full ${inputBg} border-2 ${borderStyle} rounded-xl px-4 font-bold transition-all outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 ${textColor}`}
                                         />
                                         <span className={`font-bold transition-colors ${subTextColor}`}>Soal</span>
                                     </div>
                                 </div>
                                 <div className="min-w-0">
-                                    <label className={`block text-sm font-black uppercase tracking-widest mb-2 transition-colors ${subTextColor}`}>
+                                    <label className={`practice-section-label block text-sm font-black uppercase tracking-widest mb-2 transition-colors ${subTextColor}`}>
                                         Waktu
                                     </label>
                                     <div className="flex flex-col gap-2">
@@ -485,7 +499,7 @@ export default function PracticeConfig() {
                                                 onChange={(e) => setTimer(e.target.value)}
                                                 disabled={isUnlimitedTime}
                                                 placeholder="5"
-                                                className={`h-12 w-full ${inputBg} border-2 ${borderStyle} rounded-xl px-4 font-bold transition-all outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 ${textColor}`}
+                                                className={`practice-input h-12 w-full ${inputBg} border-2 ${borderStyle} rounded-xl px-4 font-bold transition-all outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 ${textColor}`}
                                             />
                                             <span className={`font-bold transition-colors ${subTextColor}`}>Menit</span>
                                         </div>
@@ -513,11 +527,9 @@ export default function PracticeConfig() {
 
                 <button
                     onClick={handleStart}
-                    className="w-full mt-6 relative overflow-hidden bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white font-black py-5 rounded-2xl text-xl shadow-[0_0_40px_rgba(37,99,235,0.28)] transition-all transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 group border border-white/20"
+                    className="practice-primary-action w-full mt-6 relative overflow-hidden text-base sm:text-lg font-bold py-4 transition-all flex items-center justify-center gap-3"
                 >
-                    <span className="relative z-10">Mulai Latihan Sekarang</span>
-                    <span className="text-2xl transition-transform group-hover:translate-x-2 relative z-10">→</span>
-                    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
+                    Mulai Latihan Sekarang
                 </button>
             </div>
         </div>

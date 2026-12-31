@@ -16,7 +16,7 @@ import BunpoDetailModal from '@/components/bunpo/BunpoDetailModal';
 import { hasKanji } from '@/lib/utils';
 import * as wanakana from 'wanakana';
 import { appToast as toast } from '@/components/common/AppMessage';
-import { Volume2 } from 'lucide-react';
+import { AlertTriangle, BookOpen, CheckCircle2, ClipboardList, Clock3, Headphones, Inbox, Volume2, XCircle } from 'lucide-react';
 
 /**
  * Sanitizes reading text to ensure it's Japanese Kana.
@@ -477,8 +477,8 @@ function PracticeContent() {
 
     if (error && !finished) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[50vh] text-center px-4">
-                <div className="text-6xl mb-4">⚠️</div>
+            <div className="practice-state-panel flex flex-col items-center justify-center min-h-[50vh] text-center px-4">
+                <AlertTriangle aria-hidden="true" className="mb-4 h-10 w-10 text-[var(--warning)]" />
                 <h3 className={`text-2xl font-bold mb-2 transition-colors ${textColor}`}>Terjadi Kesalahan</h3>
                 <p className={`mb-6 max-w-md transition-colors ${subTextColor}`}>{error}</p>
                 <div className="flex gap-4">
@@ -504,7 +504,7 @@ function PracticeContent() {
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[50vh]">
+            <div className="practice-state-panel flex flex-col items-center justify-center min-h-[50vh]">
                 <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-600 mb-6"></div>
                 <div className={`text-xl font-black uppercase tracking-[0.2em] animate-pulse transition-colors ${subTextColor}`}>Memuat pertanyaan...</div>
             </div>
@@ -513,12 +513,12 @@ function PracticeContent() {
 
     if (finished) {
         return (
-            <div className="container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-[60vh] relative z-10">
-                <div className={`${theme === 'dark' ? 'bg-[#0a0a0a]/80' : 'bg-white/80'} backdrop-blur-2xl rounded-[2.5rem] sm:rounded-[3rem] shadow-[0_8px_40px_rgb(0,0,0,0.12)] p-4 sm:p-8 max-w-2xl w-full text-center border ${theme === 'dark' ? 'border-white/5' : 'border-white/60'} relative overflow-hidden transition-colors`}>
+            <div className="practice-state-panel container mx-auto px-4 py-8 flex flex-col items-center justify-center min-h-[60vh] relative z-10">
+                <div className={`practice-summary-panel ${theme === 'dark' ? 'bg-[#0a0a0a]/80' : 'bg-white/80'} backdrop-blur-2xl rounded-[2.5rem] sm:rounded-[3rem] shadow-[0_8px_40px_rgb(0,0,0,0.12)] p-4 sm:p-8 max-w-2xl w-full text-center border ${theme === 'dark' ? 'border-white/5' : 'border-white/60'} relative overflow-hidden transition-colors`}>
                     <div className="absolute top-0 inset-x-0 h-2 bg-blue-600"></div>
 
                     <div className="mb-6">
-                        <div className="text-6xl mb-2">🎉</div>
+                        <CheckCircle2 aria-hidden="true" className="mx-auto mb-2 h-10 w-10 text-[var(--success)]" />
                         <h2 className={`text-3xl font-black mb-1 transition-colors ${textColor}`}>Latihan Selesai!</h2>
                         <p className={`text-sm transition-colors ${subTextColor}`}>Kerja bagus hari ini!</p>
                         {user && (
@@ -535,7 +535,8 @@ function PracticeContent() {
                         )}
                         {mode === 'kakitori' && (
                             <div className={`mt-3 text-xs px-3 py-2 rounded-lg font-bold ${theme === 'dark' ? 'bg-blue-950/30 border border-blue-900/40 text-blue-300' : 'bg-blue-50 border border-blue-100 text-blue-700'}`}>
-                                🎧 Sesi Kakitori telah dicatat ke statistik dikte kamu.
+                                <Headphones aria-hidden="true" className="mr-1 inline h-4 w-4" />
+                                Sesi Kakitori telah dicatat ke statistik dikte kamu.
                             </div>
                         )}
                     </div>
@@ -549,7 +550,8 @@ function PracticeContent() {
 
                     <div className="mb-8 text-left">
                         <h3 className={`text-lg font-black mb-4 flex items-center gap-2 transition-colors ${textColor}`}>
-                            <span>📋</span> Ringkasan Jawaban
+                            <ClipboardList aria-hidden="true" className="h-5 w-5" />
+                            Ringkasan Jawaban
                         </h3>
                         <div className="space-y-3 pr-2">
                             {results.map((res, idx) => (
@@ -639,7 +641,7 @@ function PracticeContent() {
                             >
                                 ×
                             </button>
-                            <div className="mb-3 text-4xl" aria-hidden="true">📚</div>
+                            <BookOpen aria-hidden="true" className="mx-auto mb-3 h-9 w-9 text-blue-600" />
                             <h2 id="guest-register-title" className="mb-2 text-xl font-black">Simpan progres latihanmu</h2>
                             <p className={`mb-6 text-sm leading-relaxed ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                                 Sesi guest ini tersimpan di perangkat ini. Daftar agar progres latihan berikutnya tersimpan di akunmu.
@@ -669,7 +671,7 @@ function PracticeContent() {
     if (questions.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center min-h-[50vh] text-center px-4">
-                <div className="text-6xl mb-4 grayscale opacity-30">📭</div>
+                <Inbox aria-hidden="true" className="mb-4 h-10 w-10 text-[var(--text-muted)] opacity-60" />
                 <h3 className={`text-2xl font-black mb-2 transition-colors ${textColor}`}>Tidak ada soal ditemukan</h3>
                 <p className={`mb-6 transition-colors ${subTextColor}`}>Coba ubah filter level atau materi latihan.</p>
                 <button
@@ -686,18 +688,31 @@ function PracticeContent() {
     }
 
     const currentQuestion = questions[currentIndex];
+    const canRevealReading = !isAnswered && (
+        (currentQuestion.type === 'kanji' && Boolean(currentQuestion.reading)) ||
+        (currentQuestion.type === 'vocab' && Boolean(currentQuestion.reading) && hasKanji(currentQuestion.character))
+    );
+    const toggleReading = () => {
+        if (!canRevealReading) return;
+
+        if (currentQuestion.type === 'kanji') {
+            setShowKanjiReadings((visible) => !visible);
+        } else {
+            setShowReadingManual((visible) => !visible);
+        }
+    };
     const progressPercent = ((currentIndex + 1) / questions.length) * 100;
 
     return (
-        <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 py-3 sm:py-6 min-h-[calc(100dvh-5rem)] flex flex-col justify-between">
+        <div className="practice-session-shell w-full max-w-5xl mx-auto px-2 sm:px-4 py-3 sm:py-6 min-h-[calc(100dvh-5rem)] flex flex-col justify-between">
             {/* Header / Progress */}
-            <div className="mb-4 sm:mb-8">
+            <div className="practice-session-header mb-4 sm:mb-8">
                 <div className="flex justify-between items-end mb-2">
                     <span className={`text-[10px] sm:text-xs font-black uppercase tracking-widest transition-colors ${subTextColor}`}>Progress Latihan</span>
                     <div className="flex items-center gap-2 sm:gap-3">
                         {initialTimer !== null && (
                             <span className={`font-mono font-black text-base sm:text-lg flex items-center gap-1.5 sm:gap-2 ${timeLeft < 30 ? 'text-blue-600 animate-pulse' : textColor}`}>
-                                <span>⏱️</span> {formatTime(timeLeft)}
+                                <Clock3 aria-hidden="true" className="h-4 w-4" /> {formatTime(timeLeft)}
                             </span>
                         )}
                         <span className="bg-blue-600 text-white px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-tighter">
@@ -705,9 +720,9 @@ function PracticeContent() {
                         </span>
                     </div>
                 </div>
-                <div className={`h-2.5 sm:h-3 rounded-full overflow-hidden transition-colors shadow-inner ${theme === 'dark' ? 'bg-black/40 border border-white/5' : 'bg-gray-100 border border-gray-200'}`}>
+                <div className={`practice-progress-track h-2.5 sm:h-3 rounded-full overflow-hidden transition-colors shadow-inner ${theme === 'dark' ? 'bg-black/40 border border-white/5' : 'bg-gray-100 border border-gray-200'}`}>
                     <div
-                        className="h-full bg-gradient-to-r from-blue-600 to-sky-500 transition-all duration-500 ease-out relative"
+                        className="practice-progress-fill h-full bg-gradient-to-r from-blue-600 to-sky-500 transition-all duration-500 ease-out relative"
                         style={{ width: `${progressPercent}%` }}
                     >
                         <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
@@ -716,14 +731,14 @@ function PracticeContent() {
             </div>
 
             {/* Question Card */}
-            <div className={`${theme === 'dark' ? 'bg-[#0a0a0a]/70' : 'bg-white/70'} backdrop-blur-2xl rounded-2xl sm:rounded-[3rem] shadow-[0_8px_30px_rgb(0,0,0,0.08)] p-4 sm:p-6 md:p-8 mb-4 sm:mb-8 text-center border ${theme === 'dark' ? 'border-white/5' : 'border-white/60'} relative flex-grow flex flex-col justify-center transition-all`}>
+            <div className={`practice-question-panel ${theme === 'dark' ? 'bg-[#0a0a0a]/70' : 'bg-white/70'} backdrop-blur-2xl rounded-2xl sm:rounded-[3rem] shadow-[0_8px_30px_rgb(0,0,0,0.08)] p-4 sm:p-6 md:p-8 mb-4 sm:mb-8 text-center border ${theme === 'dark' ? 'border-white/5' : 'border-white/60'} relative flex-grow flex flex-col justify-center transition-all`}>
                 {mode === 'kakitori' ? (
                     <div className="mb-4 sm:mb-8 relative p-2 sm:p-4 flex flex-col items-center group transition-all duration-300">
                         <span className={`text-[10px] font-black uppercase tracking-[0.2em] mb-3 sm:mb-4 block transition-colors ${currentQuestion.type === 'kana' ? 'text-blue-600 dark:text-blue-400 font-bold' : subTextColor}`}>
                             {currentQuestion.type === 'kana' ? 'Latihan Kana' : `Kakitori (Latihan Dikte) • N${currentQuestion.level || '5'}`}
                         </span>
 
-                        <div className="flex flex-col items-center justify-center p-4 sm:p-6 bg-blue-500/5 rounded-2xl sm:rounded-3xl border border-dashed border-blue-500/20 max-w-sm mx-auto mb-4 w-full">
+                        <div className="practice-audio-panel flex flex-col items-center justify-center p-4 sm:p-6 bg-blue-500/5 rounded-2xl sm:rounded-3xl border border-dashed border-blue-500/20 max-w-sm mx-auto mb-4 w-full">
                             <button
                                 onClick={() => playQuestionAudio(currentQuestion)}
                                 className={`p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] transition-all duration-300 ${
@@ -757,16 +772,17 @@ function PracticeContent() {
                     </div>
                 ) : (
                     <div
-                        onClick={() => {
-                            if (!isAnswered) {
-                                if (currentQuestion.type === 'kanji') {
-                                    setShowKanjiReadings(!showKanjiReadings);
-                                } else {
-                                    setShowReadingManual(!showReadingManual);
-                                }
-                            }
+                        role={canRevealReading ? 'button' : undefined}
+                        tabIndex={canRevealReading ? 0 : undefined}
+                        aria-expanded={canRevealReading ? (currentQuestion.type === 'kanji' ? showKanjiReadings : showReadingManual) : undefined}
+                        aria-controls={canRevealReading && currentQuestion.type === 'kanji' ? 'kanji-reading-panel' : undefined}
+                        onClick={toggleReading}
+                        onKeyDown={(event) => {
+                            if (!canRevealReading || event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
+                            event.preventDefault();
+                            toggleReading();
                         }}
-                        className={`mb-4 sm:mb-8 relative p-2 sm:p-4 flex flex-col items-center group transition-all duration-300 ${!isAnswered ? 'cursor-pointer hover:bg-blue-500/5 rounded-2xl sm:rounded-3xl' : ''}`}
+                        className={`mb-4 sm:mb-8 relative p-2 sm:p-4 flex flex-col items-center group transition-all duration-300 ${canRevealReading ? 'cursor-pointer hover:bg-blue-500/5 active:scale-[0.99] rounded-2xl sm:rounded-3xl' : ''}`}
                     >
                         <span className={`text-[10px] font-black uppercase tracking-[0.2em] mb-3 sm:mb-4 block transition-colors ${currentQuestion.type === 'kana' ? 'text-blue-600 dark:text-blue-400 font-bold' : subTextColor}`}>
                             {source === 'minna' 
@@ -806,34 +822,41 @@ function PracticeContent() {
 
                         {/* Onyomi & Kunyomi popup for Kanji questions */}
                         {currentQuestion.type === 'kanji' && currentQuestion.reading && (
-                         showKanjiReadings && !isAnswered
-                        ) && (
-                            <div className={`mt-2 mb-2 px-5 py-3 rounded-2xl border-2 border-dashed transition-all duration-300 animate-fade-in-up ${
-                                theme === 'dark' ? 'bg-blue-950/30 border-blue-800/40' : 'bg-blue-50/80 border-blue-200'
-                            }`}>
-                                {(() => {
-                                    const readingStr = currentQuestion.reading;
-                                    const onMatch = readingStr.match(/On:\s*(.+?)(?:\s*\||$)/);
-                                    const kunMatch = readingStr.match(/Kun:\s*(.+?)$/);
-                                    const onReading = onMatch ? onMatch[1].trim() : null;
-                                    const kunReading = kunMatch ? kunMatch[1].trim() : null;
-                                    return (
-                                        <div className="flex w-full flex-row items-center justify-center gap-3 sm:gap-6">
-                                            {onReading && onReading !== '-' && (
-                                                <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-                                                    <span className={`text-[10px] font-black uppercase tracking-widest ${theme === 'dark' ? 'text-red-400' : 'text-red-500'}`}>On</span>
-                                                    <span className={`min-w-0 break-words text-lg md:text-xl font-bold font-japanese ${theme === 'dark' ? 'text-red-300' : 'text-red-600'}`}>{onReading}</span>
+                            <div
+                                id="kanji-reading-panel"
+                                className="practice-kanji-reading-reveal"
+                                data-open={showKanjiReadings && !isAnswered}
+                                aria-hidden={!showKanjiReadings || isAnswered}
+                            >
+                                <div className="practice-kanji-reading-reveal-inner">
+                                    <div className={`mt-2 mb-2 px-5 py-3 rounded-2xl border-2 border-dashed ${
+                                        theme === 'dark' ? 'bg-blue-950/30 border-blue-800/40' : 'bg-blue-50/80 border-blue-200'
+                                    }`}>
+                                        {(() => {
+                                            const readingStr = currentQuestion.reading;
+                                            const onMatch = readingStr.match(/On:\s*(.+?)(?:\s*\||$)/);
+                                            const kunMatch = readingStr.match(/Kun:\s*(.+?)$/);
+                                            const onReading = onMatch ? onMatch[1].trim() : null;
+                                            const kunReading = kunMatch ? kunMatch[1].trim() : null;
+                                            return (
+                                                <div className="flex w-full flex-row items-center justify-center gap-3 sm:gap-6">
+                                                    {onReading && onReading !== '-' && (
+                                                        <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
+                                                            <span className={`text-[10px] font-black uppercase tracking-widest ${theme === 'dark' ? 'text-red-400' : 'text-red-500'}`}>On</span>
+                                                            <span className={`min-w-0 break-words text-lg md:text-xl font-bold font-japanese ${theme === 'dark' ? 'text-red-300' : 'text-red-600'}`}>{onReading}</span>
+                                                        </div>
+                                                    )}
+                                                    {kunReading && kunReading !== '-' && (
+                                                        <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
+                                                            <span className={`text-[10px] font-black uppercase tracking-widest ${theme === 'dark' ? 'text-sky-400' : 'text-sky-600'}`}>Kun</span>
+                                                            <span className={`min-w-0 break-words text-lg md:text-xl font-bold font-japanese ${theme === 'dark' ? 'text-sky-300' : 'text-sky-600'}`}>{kunReading}</span>
+                                                        </div>
+                                                    )}
                                                 </div>
-                                            )}
-                                            {kunReading && kunReading !== '-' && (
-                                                <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
-                                                    <span className={`text-[10px] font-black uppercase tracking-widest ${theme === 'dark' ? 'text-sky-400' : 'text-sky-600'}`}>Kun</span>
-                                                    <span className={`min-w-0 break-words text-lg md:text-xl font-bold font-japanese ${theme === 'dark' ? 'text-sky-300' : 'text-sky-600'}`}>{kunReading}</span>
-                                                </div>
-                                            )}
-                                        </div>
-                                    );
-                                })()}
+                                            );
+                                        })()}
+                                    </div>
+                                </div>
                             </div>
                         )}
 
@@ -878,13 +901,13 @@ function PracticeContent() {
                             <div className={`w-full max-w-md mx-auto p-6 rounded-3xl border-2 border-dashed ${results[currentIndex]?.is_correct ? (theme === 'dark' ? 'bg-green-950/20 border-green-900/40 text-green-400' : 'bg-green-50 border-green-200 text-green-800') : (theme === 'dark' ? 'bg-blue-950/20 border-blue-900/40 text-blue-300' : 'bg-blue-50 border-blue-200 text-blue-800')} flex flex-col items-center justify-center transition-all animate-fade-in-up`}>
                                 {results[currentIndex]?.is_correct ? (
                                     <div className="text-center">
-                                        <span className="text-5xl block mb-2">🎉</span>
+                                        <CheckCircle2 aria-hidden="true" className="mx-auto mb-2 h-9 w-9 text-[var(--success)]" />
                                         <span className="text-lg font-black uppercase tracking-wider">Benar!</span>
                                         <p className={`text-sm mt-1 font-bold ${textColor}`}>Ketikan Anda: <span className="font-black text-green-600 dark:text-green-400">{results[currentIndex]?.answer_given}</span></p>
                                     </div>
                                 ) : (
                                     <div className="text-center">
-                                        <span className="text-5xl block mb-2">😢</span>
+                                        <XCircle aria-hidden="true" className="mx-auto mb-2 h-9 w-9 text-[var(--warning)]" />
                                         <span className="text-lg font-black uppercase tracking-wider">Kurang Tepat</span>
                                         <p className={`text-sm mt-1 font-bold ${textColor}`}>Ketikan Anda: <span className="font-black text-blue-600 dark:text-blue-300">{results[currentIndex]?.answer_given || '(kosong)'}</span></p>
                                         <p className={`text-xs mt-2 ${subTextColor}`}>Jawaban benar: <span className="font-black text-green-600 dark:text-green-400">{results[currentIndex]?.correct_answer}</span></p>
@@ -921,7 +944,8 @@ function PracticeContent() {
                                             key={idx}
                                             disabled={isAnswered}
                                             onClick={() => handleOptionSelect(option)}
-                                            className={btnClass}
+                                            aria-pressed={selectedOption === option && !isAnswered}
+                                            className={`practice-answer-option ${btnClass}`}
                                         >
                                             <span className="relative z-10">
                                                 {option.text}
@@ -947,7 +971,7 @@ function PracticeContent() {
                     <div className="animate-fade-in-up w-full max-w-sm px-4">
                         <button
                             onClick={handleNext}
-                            className={`w-full py-4 rounded-xl font-bold text-white shadow-xl transition-all transform hover:scale-[1.02] active:scale-[0.98] relative overflow-hidden group ${
+                            className={`practice-primary-action w-full py-4 rounded-xl font-bold text-white shadow-xl transition-all transform hover:scale-[1.02] active:scale-[0.98] relative overflow-hidden group ${
                                 (mode === 'kakitori' ? results[currentIndex]?.is_correct : selectedOption?.is_correct)
                                     ? "bg-gradient-to-r from-green-500 to-emerald-600 shadow-green-500/30"
                                     : "bg-gradient-to-r from-blue-500 to-sky-600 shadow-blue-500/30"

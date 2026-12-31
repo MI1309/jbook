@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import Link from 'next/link';
 import { useTheme } from '@/context/ThemeContext';
 import { getMockExamQuestions, evaluateMockExamResults, JLPT_LEVEL_SPECS } from '@/lib/jlptMockExam';
+import { AlertTriangle, BookOpen, CheckCircle2, ClipboardList, Flag, Headphones, Landmark, Lightbulb, Play, Square, Timer, XCircle, Zap } from 'lucide-react';
 
 export default function MockExamRunner({ onBack, initialLevel = 5 }) {
     const { theme } = useTheme();
@@ -170,7 +170,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
     // ──────────────────────────────────────────────
     if (!examStarted) {
         return (
-            <div className="max-w-2xl mx-auto my-6 px-4">
+            <div className="practice-exam-setup max-w-2xl mx-auto my-6 px-4">
                 <button
                     onClick={onBack}
                     className={`inline-flex items-center gap-1.5 text-xs font-bold transition mb-4 hover:text-blue-500 ${subTextColor}`}
@@ -178,9 +178,9 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                     &larr; Kembali ke Menu Latihan
                 </button>
 
-                <div className={`p-8 rounded-3xl border-2 shadow-2xl ${cardBg}`}>
+                <div className={`practice-mode-panel p-8 rounded-3xl border-2 shadow-2xl ${cardBg}`}>
                     <div className="flex items-center gap-3 mb-4">
-                        <span className="text-3xl">⏱️</span>
+                        <Timer aria-hidden="true" className="h-7 w-7 text-[var(--accent)]" />
                         <div>
                             <h2 className={`text-2xl font-black ${textColor}`}>Simulasi Ujian JLPT Berwaktu</h2>
                             <p className={`text-xs uppercase font-bold tracking-wider text-blue-500`}>
@@ -204,7 +204,8 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                     key={lvl}
                                     type="button"
                                     onClick={() => setSelectedLevel(lvl)}
-                                    className={`py-3 rounded-2xl border-2 font-black text-sm transition-all ${
+                                    aria-pressed={selectedLevel === lvl}
+                                    className={`practice-choice-card py-3 rounded-2xl border-2 font-black text-sm transition-all ${
                                         selectedLevel === lvl
                                             ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-500/30 scale-105'
                                             : `border-[var(--border-color)] hover:border-blue-400 ${textColor}`
@@ -225,34 +226,45 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                             <button
                                 type="button"
                                 onClick={() => setDurationMode('mini')}
-                                className={`p-4 rounded-2xl border-2 text-left transition-all ${
+                                aria-pressed={durationMode === 'mini'}
+                                className={`practice-choice-card p-4 rounded-2xl border-2 text-left transition-all ${
                                     durationMode === 'mini'
                                         ? 'border-blue-600 bg-blue-600/10'
                                         : 'border-[var(--border-color)] hover:border-blue-400'
                                 }`}
                             >
-                                <div className="font-bold text-sm text-foreground mb-1">⚡ Format Mini Mock</div>
+                                <div className="mb-1 flex items-center gap-2 font-bold text-sm text-foreground">
+                                    <Zap aria-hidden="true" className="h-4 w-4 text-[var(--accent)]" />
+                                    Format Mini Mock
+                                </div>
                                 <div className={`text-xs ${subTextColor}`}>15-20 menit ringkas dengan proporsi soal berbobot</div>
                             </button>
 
                             <button
                                 type="button"
                                 onClick={() => setDurationMode('standard')}
-                                className={`p-4 rounded-2xl border-2 text-left transition-all ${
+                                aria-pressed={durationMode === 'standard'}
+                                className={`practice-choice-card p-4 rounded-2xl border-2 text-left transition-all ${
                                     durationMode === 'standard'
                                         ? 'border-blue-600 bg-blue-600/10'
                                         : 'border-[var(--border-color)] hover:border-blue-400'
                                 }`}
                             >
-                                <div className="font-bold text-sm text-foreground mb-1">🏛️ Format Standar Penuh</div>
+                                <div className="mb-1 flex items-center gap-2 font-bold text-sm text-foreground">
+                                    <Landmark aria-hidden="true" className="h-4 w-4 text-[var(--accent)]" />
+                                    Format Standar Penuh
+                                </div>
                                 <div className={`text-xs ${subTextColor}`}>Waktu resmi penuh (45 - 80 menit) seperti ujian nyata</div>
                             </button>
                         </div>
                     </div>
 
                     {/* Exam Specs Info Card */}
-                    <div className={`p-4 rounded-2xl border mb-8 text-xs ${isDark ? 'bg-black/20 border-gray-800' : 'bg-gray-50 border-gray-100'}`}>
-                        <div className="font-bold text-blue-500 mb-2">📋 Aturan Kelulusan:</div>
+                    <div className={`practice-summary-panel p-4 rounded-2xl border mb-8 text-xs ${isDark ? 'bg-black/20 border-gray-800' : 'bg-gray-50 border-gray-100'}`}>
+                        <div className="mb-2 flex items-center gap-2 font-bold text-blue-500">
+                            <ClipboardList aria-hidden="true" className="h-4 w-4" />
+                            Aturan Kelulusan
+                        </div>
                         <ul className={`list-disc pl-4 space-y-1 ${subTextColor}`}>
                             <li>Total Nilai Maksimal: 180 Poin</li>
                             <li>Ambang Kelulusan Total: Min. {JLPT_LEVEL_SPECS[selectedLevel]?.passScore || 80} / 180</li>
@@ -265,7 +277,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                         type="button"
                         onClick={startExam}
                         disabled={loading}
-                        className="w-full py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-base shadow-lg shadow-blue-500/25 transition flex items-center justify-center gap-2"
+                        className="practice-primary-action w-full py-4 rounded-2xl font-bold text-base transition flex items-center justify-center gap-2"
                     >
                         {loading ? 'Menyiapkan Soal...' : `Mulai Simulasi JLPT N${selectedLevel}`}
                     </button>
@@ -281,10 +293,10 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
         const isPass = results.isPassed;
 
         return (
-            <div className="max-w-2xl mx-auto my-6 px-4">
-                <div className={`p-8 rounded-3xl border-2 shadow-2xl relative overflow-hidden ${cardBg}`}>
+            <div className="practice-exam-results max-w-2xl mx-auto my-6 px-4">
+                <div className={`practice-mode-panel p-8 rounded-3xl border-2 shadow-2xl relative overflow-hidden ${cardBg}`}>
                     {/* Background Stamp Watermark */}
-                    <div className={`absolute top-6 right-6 font-japanese font-black text-7xl select-none opacity-10 pointer-events-none ${isPass ? 'text-emerald-500' : 'text-red-500'}`}>
+                    <div className={`practice-watermark absolute top-6 right-6 font-japanese font-black text-7xl select-none opacity-10 pointer-events-none ${isPass ? 'text-emerald-500' : 'text-red-500'}`}>
                         {isPass ? '合格' : '不合格'}
                     </div>
 
@@ -359,7 +371,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                         <button
                             type="button"
                             onClick={() => setExamStarted(false)}
-                            className="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition"
+                            className="practice-primary-action flex-1 py-3 rounded-xl font-bold text-xs transition"
                         >
                             Coba Simulasi Lagi
                         </button>
@@ -388,7 +400,17 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                         <div className="flex items-center justify-between mb-2">
                                             <span className="font-bold text-blue-500">Soal #{idx + 1} ({q.sectionTitle})</span>
                                             <span className={`font-bold ${isUserCorrect ? 'text-emerald-500' : 'text-red-500'}`}>
-                                                {isUserCorrect ? 'Benar ✅' : 'Salah ❌'}
+                                                {isUserCorrect ? (
+                                                    <span className="inline-flex items-center gap-1">
+                                                        <CheckCircle2 aria-hidden="true" className="h-4 w-4" />
+                                                        Benar
+                                                    </span>
+                                                ) : (
+                                                    <span className="inline-flex items-center gap-1">
+                                                        <XCircle aria-hidden="true" className="h-4 w-4" />
+                                                        Salah
+                                                    </span>
+                                                )}
                                             </span>
                                         </div>
                                         {q.passage && (
@@ -398,7 +420,8 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                         )}
                                         {q.audioScript && (
                                             <p className="font-japanese bg-blue-500/5 border border-blue-500/20 p-2 rounded mb-2 leading-relaxed">
-                                                🎧 Transkrip Audio: {q.audioScript}
+                                                <Headphones aria-hidden="true" className="mr-1 inline h-4 w-4" />
+                                                Transkrip Audio: {q.audioScript}
                                             </p>
                                         )}
                                         <p className="font-japanese font-bold text-sm mb-2">{q.question}</p>
@@ -419,7 +442,10 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                             ))}
                                         </div>
                                         {q.explanation && (
-                                            <p className={`italic ${subTextColor}`}>💡 {q.explanation}</p>
+                                            <p className={`italic ${subTextColor}`}>
+                                                <Lightbulb aria-hidden="true" className="mr-1 inline h-4 w-4" />
+                                                {q.explanation}
+                                            </p>
                                         )}
                                     </div>
                                 );
@@ -440,9 +466,9 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
     const isTimeLow = timeLeftSeconds <= 180; // < 3 mins warning
 
     return (
-        <div className="max-w-3xl mx-auto my-4 px-4">
+        <div className="practice-session-shell practice-exam-session max-w-3xl mx-auto my-4 px-4">
             {/* Exam Header: Title, Level, Live Countdown */}
-            <div className={`p-4 rounded-2xl border-2 mb-4 flex items-center justify-between shadow-lg ${cardBg}`}>
+            <div className={`practice-exam-toolbar p-4 rounded-2xl border-2 mb-4 flex items-center justify-between shadow-lg ${cardBg}`}>
                 <div className="flex items-center gap-2">
                     <span className="px-2.5 py-1 rounded-xl text-xs font-black bg-blue-600 text-white shadow-sm">
                         JLPT N{selectedLevel}
@@ -453,12 +479,12 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                 </div>
 
                 {/* Countdown Timer */}
-                <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 font-mono font-black text-sm transition-all ${
+                <div className={`practice-timer flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 font-mono font-black text-sm transition-all ${
                     isTimeLow
                         ? 'border-red-500 bg-red-500/10 text-red-500 animate-pulse'
                         : 'border-blue-500/40 bg-blue-500/10 text-blue-500'
                 }`}>
-                    <span>⏱️</span>
+                    <Timer aria-hidden="true" className="h-4 w-4" />
                     <span>{formatTime(timeLeftSeconds)}</span>
                 </div>
 
@@ -473,12 +499,15 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
             </div>
 
             {/* Question Quick Navigator Grid Drawer */}
-            <div className={`p-3 rounded-2xl border mb-4 ${isDark ? 'bg-black/20 border-gray-800' : 'bg-gray-50 border-gray-100'}`}>
+            <div className={`practice-exam-navigator p-3 rounded-2xl border mb-4 ${isDark ? 'bg-black/20 border-gray-800' : 'bg-gray-50 border-gray-100'}`}>
                 <div className="flex items-center justify-between mb-2">
                     <span className={`text-[10px] font-black uppercase tracking-wider ${subTextColor}`}>
                         Nomor Soal ({answeredCount} / {questions.length} Dijawab)
                     </span>
-                    <span className="text-[10px] text-amber-500 font-bold">🚩 = Ragu-ragu</span>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-600">
+                        <Flag aria-hidden="true" className="h-3 w-3" />
+                        Ditandai ragu
+                    </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                     {questions.map((q, i) => {
@@ -491,7 +520,9 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                 key={q.id}
                                 type="button"
                                 onClick={() => setCurrentIdx(i)}
-                                className={`w-8 h-8 rounded-lg font-bold text-xs transition relative ${
+                                aria-current={isCur ? 'step' : undefined}
+                                aria-label={`Soal ${i + 1}${isAns ? ', sudah dijawab' : ', belum dijawab'}${isFlg ? ', ditandai ragu' : ''}`}
+                                className={`practice-exam-nav-button w-8 h-8 rounded-lg font-bold text-xs transition relative ${
                                     isCur
                                         ? 'border-2 border-blue-500 text-blue-500 font-black'
                                         : isAns
@@ -501,7 +532,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                             >
                                 {i + 1}
                                 {isFlg && (
-                                    <span className="absolute -top-1 -right-1 text-[8px]">🚩</span>
+                                    <Flag aria-hidden="true" className="absolute -right-1 -top-1 h-3 w-3 fill-current text-amber-500" />
                                 )}
                             </button>
                         );
@@ -511,14 +542,15 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
 
             {/* Active Question Box */}
             {currentQ && (
-                <div className={`p-6 sm:p-8 rounded-3xl border-2 shadow-xl mb-4 ${cardBg}`}>
+                <div className={`practice-exam-question p-6 sm:p-8 rounded-3xl border-2 shadow-xl mb-4 ${cardBg}`}>
                     {/* Dokkai Passage if exists */}
                     {currentQ.passage && (
                         <div className={`p-4 rounded-2xl border border-dashed mb-6 font-japanese text-sm sm:text-base leading-loose ${
                             isDark ? 'bg-black/30 border-gray-800' : 'bg-blue-50/50 border-blue-200'
                         }`}>
                             <div className="text-[10px] font-black uppercase tracking-widest text-blue-500 mb-2">
-                                📖 Teks Bacaan:
+                                <BookOpen aria-hidden="true" className="mr-1 inline h-4 w-4" />
+                                Teks Bacaan:
                             </div>
                             {currentQ.passage}
                         </div>
@@ -526,12 +558,13 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
 
                     {/* Choukai Audio Player if exists */}
                     {currentQ.audioScript && (
-                        <div className={`p-4 rounded-2xl border mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
+                        <div className={`practice-audio-panel p-4 rounded-2xl border mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
                             isDark ? 'bg-blue-950/20 border-blue-900/50' : 'bg-blue-50/70 border-blue-200'
                         }`}>
                             <div>
                                 <div className="text-[10px] font-black uppercase tracking-widest text-blue-500 mb-1">
-                                    🎧 Audio Choukai (Listening)
+                                    <Headphones aria-hidden="true" className="mr-1 inline h-4 w-4" />
+                                    Audio Choukai (Listening)
                                 </div>
                                 <div className={`text-xs ${subTextColor}`}>
                                     Sisa pemutaran: {Math.max(0, (currentQ.maxPlays || 2) - (audioPlayCounts[currentQ.id] || 0))} dari {currentQ.maxPlays || 2} kali
@@ -550,7 +583,9 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                             : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
                                     }`}
                                 >
-                                    <span>{isSpeaking ? '⏹️' : '▶️'}</span>
+                                    {isSpeaking
+                                        ? <Square aria-hidden="true" className="h-4 w-4" />
+                                        : <Play aria-hidden="true" className="h-4 w-4" />}
                                     <span>
                                         {isSpeaking
                                             ? 'Hentikan Audio'
@@ -582,7 +617,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                     : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-200'
                             }`}
                         >
-                            <span>🚩</span>
+                            <Flag aria-hidden="true" className="h-4 w-4" />
                             <span>{isFlagged ? 'Ditandai Ragu' : 'Tandai Ragu (F)'}</span>
                         </button>
                     </div>
@@ -611,7 +646,8 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                                             [currentQ.id]: opt.id,
                                         }))
                                     }
-                                    className={`p-4 rounded-2xl border-2 text-left transition flex items-center gap-3 ${
+                                    aria-pressed={isSelected}
+                                    className={`practice-answer-option p-4 rounded-2xl border-2 text-left transition flex items-center gap-3 ${
                                         isSelected
                                             ? 'border-blue-600 bg-blue-600/10 shadow-md shadow-blue-500/10'
                                             : 'border-[var(--border-color)] hover:border-blue-400'
@@ -651,7 +687,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                     <button
                         type="button"
                         onClick={() => setCurrentIdx((prev) => prev + 1)}
-                        className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md transition"
+                        className="practice-primary-action px-6 py-3 rounded-xl text-xs font-bold transition"
                     >
                         Soal Berikutnya &rarr;
                     </button>
@@ -669,12 +705,13 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
             {/* Submit Confirmation Modal */}
             {showSubmitConfirm && (
                 <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className={`max-w-md w-full p-6 rounded-3xl border-2 shadow-2xl animate-in zoom-in-95 duration-150 ${cardBg}`}>
+                    <div className={`practice-mode-panel max-w-md w-full p-6 rounded-3xl border-2 shadow-2xl animate-in zoom-in-95 duration-150 ${cardBg}`}>
                         <h3 className={`text-xl font-black mb-2 ${textColor}`}>Kumpulkan Ujian Sekarang?</h3>
                         <p className={`text-xs leading-relaxed mb-4 ${subTextColor}`}>
                             {answeredCount < questions.length ? (
                                 <span className="text-amber-500 font-bold">
-                                    ⚠️ Perhatian: Kamu baru menjawab {answeredCount} dari {questions.length} soal. Masih ada {questions.length - answeredCount} soal yang belum terisi!
+                                    <AlertTriangle aria-hidden="true" className="mr-1 inline h-4 w-4" />
+                                    Perhatian: Kamu baru menjawab {answeredCount} dari {questions.length} soal. Masih ada {questions.length - answeredCount} soal yang belum terisi!
                                 </span>
                             ) : (
                                 'Semua soal telah kamu jawab. Setelah dikumpulkan, nilaimu akan dihitung secara resmi.'
@@ -691,7 +728,7 @@ export default function MockExamRunner({ onBack, initialLevel = 5 }) {
                             <button
                                 type="button"
                                 onClick={finishExam}
-                                className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700"
+                                className="practice-primary-action px-5 py-2.5 rounded-xl text-xs font-bold"
                             >
                                 Ya, Kumpulkan Sekarang
                             </button>

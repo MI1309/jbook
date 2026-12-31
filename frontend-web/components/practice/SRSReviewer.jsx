@@ -6,6 +6,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { useFurigana } from '@/context/FuriganaContext';
 import { getDueSRSItems, recordSRSRating, previewNextIntervals, getSRSStats, seedSRSFromAnalytics } from '@/lib/srs';
 import KanjiStrokeViewer from '@/components/kanji/KanjiStrokeViewer';
+import { CircleCheck, PenLine, Volume2 } from 'lucide-react';
 
 export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = null }) {
     const { theme } = useTheme();
@@ -114,7 +115,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
 
     if (loading) {
         return (
-            <div className="py-24 text-center">
+            <div className="practice-state-panel py-24 text-center">
                 <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
                 <p className={`text-sm font-bold ${subTextColor}`}>Menyiapkan jadwal review SRS...</p>
             </div>
@@ -123,9 +124,9 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
 
     if (deck.length === 0) {
         return (
-            <div className={`max-w-xl mx-auto my-12 p-8 rounded-3xl border text-center shadow-lg ${cardBg}`}>
-                <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-4 text-3xl">
-                    🎉
+            <div className={`practice-state-panel max-w-xl mx-auto my-12 p-8 rounded-3xl border text-center shadow-lg ${cardBg}`}>
+                <div className="w-16 h-16 rounded-2xl bg-[var(--success-surface)] text-[var(--success)] flex items-center justify-center mx-auto mb-4">
+                    <CircleCheck aria-hidden="true" size={30} />
                 </div>
                 <h2 className={`text-2xl font-black mb-2 ${textColor}`}>Tidak Ada Review Hari Ini!</h2>
                 <p className={`text-sm leading-relaxed mb-6 ${subTextColor}`}>
@@ -134,7 +135,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                     <button
                         onClick={onBack}
-                        className="px-6 py-3 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-md hover:bg-blue-700 transition"
+                        className="practice-primary-action px-6 py-3 rounded-xl font-bold text-sm transition"
                     >
                         Kembali ke Menu Latihan
                     </button>
@@ -155,7 +156,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
         const retentionRate = Math.round((rememberedCount / (total || 1)) * 100);
 
         return (
-            <div className={`max-w-xl mx-auto my-8 p-8 rounded-3xl border text-center shadow-2xl ${cardBg}`}>
+            <div className={`practice-state-panel practice-summary-panel max-w-xl mx-auto my-8 p-8 rounded-3xl border text-center shadow-2xl ${cardBg}`}>
                 <div className="w-16 h-16 rounded-2xl bg-blue-600/10 text-blue-500 flex items-center justify-center mx-auto mb-4 text-3xl font-japanese font-black">
                     完
                 </div>
@@ -211,7 +212,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
 
                 <button
                     onClick={onBack}
-                    className="w-full py-3.5 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition"
+                    className="practice-primary-action w-full py-3.5 rounded-xl font-bold text-sm transition"
                 >
                     Selesai & Kembali
                 </button>
@@ -222,7 +223,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
     const intervals = previewNextIntervals(currentCard);
 
     return (
-        <div className="max-w-xl mx-auto my-4 px-4">
+        <div className="practice-session-shell practice-srs-shell max-w-xl mx-auto my-4 px-4">
             {/* Header info */}
             <div className="flex items-center justify-between mb-4">
                 <button
@@ -242,9 +243,9 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
             </div>
 
             {/* Progress bar */}
-            <div className="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden mb-6">
+            <div className="practice-progress-track w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden mb-6">
                 <div
-                    className="h-full bg-blue-500 transition-all duration-300"
+                    className="practice-progress-fill h-full bg-blue-500 transition-all duration-300"
                     style={{ width: `${((currentIndex + 1) / deck.length) * 100}%` }}
                 />
             </div>
@@ -252,7 +253,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
             {/* Flashcard container */}
             <div
                 onClick={() => !isFlipped && setIsFlipped(true)}
-                className={`relative rounded-3xl border-2 p-8 min-h-[340px] flex flex-col justify-between transition-all duration-300 cursor-pointer shadow-xl ${cardBg} ${
+                className={`practice-question-panel practice-srs-card relative rounded-3xl border-2 p-8 min-h-[340px] flex flex-col justify-between transition-all duration-300 cursor-pointer shadow-xl ${cardBg} ${
                     !isFlipped ? 'hover:border-blue-500/50' : ''
                 }`}
             >
@@ -277,7 +278,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
                             className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-blue-500 transition"
                             title="Dengarkan pelafalan"
                         >
-                            🔊
+                            <Volume2 aria-hidden="true" size={18} />
                         </button>
                         {kanjiSvg && (
                             <button
@@ -289,7 +290,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
                                 className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-blue-500 transition text-xs font-bold"
                                 title="Lihat urutan goresan"
                             >
-                                ✍️
+                                <PenLine aria-hidden="true" size={16} />
                             </button>
                         )}
                     </div>
@@ -336,7 +337,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
                             e.stopPropagation();
                             setIsFlipped(true);
                         }}
-                        className="w-full mt-4 py-3 rounded-2xl bg-blue-600 text-white font-bold text-sm shadow-md hover:bg-blue-700 transition"
+                        className="practice-primary-action w-full mt-4 py-3 rounded-2xl font-bold text-sm transition"
                     >
                         Tampilkan Jawaban (Spasi)
                     </button>
@@ -349,12 +350,12 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
                     <p className={`text-[11px] font-bold text-center mb-2 uppercase tracking-wider ${subTextColor}`}>
                         Seberapa baik kamu mengingat kata ini?
                     </p>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="practice-rating-grid grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {/* 1: Lupa */}
                         <button
                             type="button"
                             onClick={() => handleRating(1)}
-                            className="flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-500 transition group"
+                            className="practice-rating-button flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-500 transition group"
                         >
                             <span className="text-xs font-black">Lupa (1)</span>
                             <span className="text-[10px] opacity-80 mt-0.5">{intervals[1].intervalText}</span>
@@ -364,7 +365,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
                         <button
                             type="button"
                             onClick={() => handleRating(3)}
-                            className="flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 transition group"
+                            className="practice-rating-button flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 transition group"
                         >
                             <span className="text-xs font-black">Sulit (2)</span>
                             <span className="text-[10px] opacity-80 mt-0.5">{intervals[3].intervalText}</span>
@@ -374,7 +375,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
                         <button
                             type="button"
                             onClick={() => handleRating(4)}
-                            className="flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 transition group"
+                            className="practice-rating-button flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 transition group"
                         >
                             <span className="text-xs font-black">Ingat (3)</span>
                             <span className="text-[10px] opacity-80 mt-0.5">{intervals[4].intervalText}</span>
@@ -384,7 +385,7 @@ export default function SRSReviewer({ onBack, filterType = 'all', filterLevel = 
                         <button
                             type="button"
                             onClick={() => handleRating(5)}
-                            className="flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 transition group"
+                            className="practice-rating-button flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 transition group"
                         >
                             <span className="text-xs font-black">Mudah (4)</span>
                             <span className="text-[10px] opacity-80 mt-0.5">{intervals[5].intervalText}</span>
