@@ -13,6 +13,7 @@ class User(AbstractUser):
         N1 = 1, 'N1'
 
     level_target = models.IntegerField(choices=JLPTLevel.choices, default=JLPTLevel.N5)
+    display_name = models.CharField(max_length=150, blank=True, default="")
     profile_image = models.URLField(blank=True, max_length=500)
     tts_points = models.PositiveIntegerField(default=0)
     email_ciphertext = models.TextField(blank=True, default="")

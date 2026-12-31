@@ -32,6 +32,7 @@ class AuthBearer(JWTAuth):
 class UserSchema(BaseModel):
     id: int
     username: str = Field(..., min_length=3, max_length=150)
+    display_name: str = ""
     email: str
     level_target: int = Field(..., ge=1, le=5)
     is_staff: bool = False
@@ -60,6 +61,7 @@ class TokenRefreshResponse(BaseModel):
 
 class ProfileUpdateSchema(BaseModel):
     profile_image: Optional[str] = Field(default=None, max_length=500)
+    display_name: Optional[str] = Field(default=None, min_length=1, max_length=150)
 
     @field_validator("profile_image")
     @classmethod
@@ -68,6 +70,16 @@ class ProfileUpdateSchema(BaseModel):
             return value or ""
         if not value.startswith("https://"):
             raise ValueError("Profile image URL must use HTTPS")
+        return value
+
+    @field_validator("display_name")
+    @classmethod
+    def validate_display_name(cls, value):
+        if value is None:
+            return value
+        value = value.strip()
+        if not value:
+            raise ValueError("Display name must not be blank")
         return value
 
 
@@ -123,6 +135,7 @@ def serialize_user(user):
     return {
         "id": user.id,
         "username": user.username,
+        "display_name": user.display_name,
         "email": mask_email(user.get_private_email()),
         "level_target": user.level_target,
         "is_staff": user.is_staff,
@@ -268,8 +281,15 @@ def me(request):
 @router.patch("/me/profile", response=UserSchema, auth=JWTAuth())
 @rate_limit(key='user', rate='30/m')
 def update_profile(request, data: ProfileUpdateSchema):
-    request.auth.profile_image = data.profile_image or ""
-    request.auth.save(update_fields=["profile_image"])
+    update_fields = []
+    if "profile_image" in data.model_fields_set:
+        request.auth.profile_image = data.profile_image or ""
+        update_fields.append("profile_image")
+    if "display_name" in data.model_fields_set:
+        request.auth.display_name = data.display_name
+        update_fields.append("display_name")
+    if update_fields:
+        request.auth.save(update_fields=update_fields)
     return serialize_user(request.auth)
 
 

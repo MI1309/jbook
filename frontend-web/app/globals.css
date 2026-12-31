@@ -1266,18 +1266,25 @@ html.hide-furigana ruby {
 }
 
 .dashboard-profile {
+  min-height: 2.75rem;
   border-top: 1px solid var(--border-subtle);
   padding: 1rem 0.25rem 0;
 }
 
 .dashboard-profile-avatar {
+  position: relative;
   width: 2.25rem;
   height: 2.25rem;
+  overflow: hidden;
   border: 1px solid var(--accent-border);
   border-radius: 50%;
   background: var(--accent-surface);
   color: var(--accent);
   font-size: 0.9rem;
+}
+
+.dashboard-profile:hover .dashboard-profile-copy strong {
+  color: var(--accent);
 }
 
 .dashboard-main {

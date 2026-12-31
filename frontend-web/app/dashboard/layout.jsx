@@ -14,6 +14,7 @@ import {
     TriangleAlert,
     X,
 } from 'lucide-react';
+import Image from 'next/image';
 import { useAuth } from '@/context/AuthContext';
 import { useFurigana } from '@/context/FuriganaContext';
 import { usePathname, useRouter } from 'next/navigation';
@@ -103,6 +104,33 @@ function DashboardNavigation({ pathname, user, onNavigate }) {
                 </div>
             ))}
         </nav>
+    );
+}
+
+function DashboardProfileLink({ user, onNavigate }) {
+    const displayName = user.display_name || user.username;
+
+    return (
+        <Link href="/profile" onClick={onNavigate} className="dashboard-profile" aria-label={`Profil akun ${displayName}`}>
+            <span className="dashboard-profile-avatar" aria-hidden="true">
+                {user.profile_image ? (
+                    <Image
+                        src={user.profile_image}
+                        alt=""
+                        fill
+                        sizes="36px"
+                        unoptimized
+                        className="object-cover"
+                    />
+                ) : (
+                    displayName?.charAt(0)?.toUpperCase() || 'J'
+                )}
+            </span>
+            <span className="dashboard-profile-copy">
+                <strong>{displayName}</strong>
+                <small>Profil akun</small>
+            </span>
+        </Link>
     );
 }
 
@@ -209,15 +237,7 @@ export default function DashboardLayout({ children }) {
 
                     <div className="dashboard-sidebar-footer">
                         <FuriganaToggle showFurigana={showFurigana} toggleFurigana={toggleFurigana} />
-                        <div className="dashboard-profile">
-                            <span className="dashboard-profile-avatar" aria-hidden="true">
-                                {user.username?.charAt(0)?.toUpperCase() || 'J'}
-                            </span>
-                            <span className="dashboard-profile-copy">
-                                <strong>{user.username}</strong>
-                                <small>Personal workspace</small>
-                            </span>
-                        </div>
+                        <DashboardProfileLink user={user} />
                         <Link href="/" className="dashboard-exit-link">
                             <ArrowLeft aria-hidden="true" />
                             <span>Menu belajar utama</span>
@@ -275,15 +295,7 @@ export default function DashboardLayout({ children }) {
                     </div>
                     <DashboardNavigation pathname={pathname} user={user} onNavigate={closeMobileNav} />
                     <div className="dashboard-drawer-footer">
-                        <div className="dashboard-profile">
-                            <span className="dashboard-profile-avatar" aria-hidden="true">
-                                {user.username?.charAt(0)?.toUpperCase() || 'J'}
-                            </span>
-                            <span className="dashboard-profile-copy">
-                                <strong>{user.username}</strong>
-                                <small>Personal workspace</small>
-                            </span>
-                        </div>
+                        <DashboardProfileLink user={user} onNavigate={closeMobileNav} />
                         <Link href="/" className="dashboard-exit-link" onClick={closeMobileNav} tabIndex={mobileNavOpen ? 0 : -1}>
                             <ArrowLeft aria-hidden="true" />
                             <span>Menu belajar utama</span>

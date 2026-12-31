@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { useAuth } from '@/context/AuthContext';
 import { API_URL } from '@/lib/api';
 import ContextualHelp from '@/components/common/ContextualHelp';
 
@@ -119,6 +120,7 @@ function Metric({ icon: Icon, label, value, detail, loading, help }) {
 
 export default function Dashboard() {
     const router = useRouter();
+    const { user } = useAuth();
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -200,8 +202,8 @@ export default function Dashboard() {
                                 <h2 id="learning-dashboard-title" className="mt-2 text-2xl font-semibold sm:text-3xl">
                                     {loading
                                         ? 'Memuat progres...'
-                                        : stats?.username
-                                            ? `Selamat belajar, ${stats.username}`
+                                        : user?.display_name || stats?.username
+                                            ? `Selamat belajar, ${user?.display_name || stats.username}`
                                             : 'Progres belajarmu'}
                                 </h2>
                                 <p className="ui-text-muted mt-2 max-w-xl text-sm">Lihat yang perlu diulang dan lanjutkan progres belajarmu.</p>

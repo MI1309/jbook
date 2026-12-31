@@ -142,6 +142,37 @@ class ProfileImageApiTests(TestCase):
 		self.user.refresh_from_db()
 		self.assertEqual(self.user.profile_image, "https://example.com/avatar.webp")
 
+	def test_user_can_update_display_name_without_changing_username_or_avatar(self):
+		self.user.profile_image = "https://example.com/avatar.webp"
+		self.user.save(update_fields=["profile_image"])
+
+		response = self.client.patch(
+			"/api/auth/me/profile",
+			data=json.dumps({"display_name": "Nama Belajar"}),
+			content_type="application/json",
+			secure=True,
+			**self.auth_headers,
+		)
+
+		self.assertEqual(response.status_code, 200)
+		self.assertEqual(response.json()["display_name"], "Nama Belajar")
+		self.assertEqual(response.json()["username"], "profile-user")
+		self.assertEqual(response.json()["profile_image"], "https://example.com/avatar.webp")
+		self.user.refresh_from_db()
+		self.assertEqual(self.user.display_name, "Nama Belajar")
+		self.assertEqual(self.user.profile_image, "https://example.com/avatar.webp")
+
+	def test_display_name_cannot_be_blank(self):
+		response = self.client.patch(
+			"/api/auth/me/profile",
+			data=json.dumps({"display_name": "   "}),
+			content_type="application/json",
+			secure=True,
+			**self.auth_headers,
+		)
+
+		self.assertEqual(response.status_code, 422)
+
 	def test_profile_image_must_use_https(self):
 		response = self.client.patch(
 			"/api/auth/me/profile",
