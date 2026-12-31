@@ -346,9 +346,8 @@ def deduct_tts_points(request, data: TTSPointsDeductSchema):
 @router.post("/me/tts-points/reset-session", response=UserSchema, auth=JWTAuth())
 @rate_limit(key='user', rate='30/m')
 def reset_tts_session(request, data: TTSPointsResetSchema):
-    user = type(request.auth).objects.select_for_update().get(pk=request.auth.pk)
-
     with transaction.atomic():
+        user = type(request.auth).objects.select_for_update().get(pk=request.auth.pk)
         session = TTSPointSession.objects.select_for_update().filter(
             user=user,
             session_id=data.session_id,
