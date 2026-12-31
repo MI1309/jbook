@@ -263,7 +263,7 @@ export default function Dashboard() {
                             label="Sesi Game TTS"
                             value={(stats?.tts_games_played ?? 0).toLocaleString('id-ID')}
                             detail="sesi permainan tercatat"
-                            help={{ title: 'Apa itu sesi Game TTS?', body: 'TTS membaca kata atau kalimat menjadi suara. Sesi dihitung setiap permainan TTS yang dimulai atau diselesaikan.' }}
+                            help={{ title: 'Apa itu sesi teka-teki silang?', body: 'Sesi dihitung setiap permainan teka-teki silang yang dimulai atau diselesaikan.' }}
                             loading={loading}
                         />
                         <Metric

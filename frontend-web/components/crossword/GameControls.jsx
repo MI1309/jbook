@@ -14,7 +14,7 @@ export const GameControls = () => {
 
   const saveAndCloseDialog = () => {
     setShowExitConfirm(false);
-    toast.success('Progres TTS tersimpan di perangkat ini.');
+    toast.success('Progres teka-teki silang tersimpan di perangkat ini.');
   };
 
   const exitAndReset = async () => {
@@ -25,7 +25,11 @@ export const GameControls = () => {
       }
       resetGame();
       setShowExitConfirm(false);
-      toast.success('Sesi TTS dihapus dan poin dikembalikan ke saldo semula.');
+      toast.success(
+        user
+          ? 'Sesi teka-teki silang dihapus dan poin dikembalikan ke jumlah poin semula.'
+          : 'Sesi teka-teki silang dihapus.'
+      );
       router.push('/');
     } catch (error) {
       toast.error(error.message || 'Poin sesi gagal direset.');
@@ -82,7 +86,11 @@ export const GameControls = () => {
             </div>
             <div className="p-5">
               <p className="text-sm leading-relaxed text-[var(--foreground)]/70">
-                <strong>Simpan</strong> mempertahankan progres dan poin sesi. <strong>Keluar</strong> menghapus sesi ini dan mengembalikan poin hint serta poin hasil penyelesaian ke saldo semula.
+                <strong>Simpan</strong> mempertahankan progres dan poin sesi.{' '}
+                <strong>Keluar</strong>{' '}
+                {user
+                  ? 'menghapus sesi ini dan mengembalikan poin hint serta poin hasil penyelesaian ke jumlah poin semula.'
+                  : 'menghapus sesi ini.'}
               </p>
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <button
